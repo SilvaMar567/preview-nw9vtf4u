@@ -615,6 +615,15 @@ footer{background:var(--asph);color:var(--mut);padding:36px var(--pad);font-size
 @media (max-width:760px){.hero__top{top:auto;bottom:calc(150px + 13cqi)}.hero__top p.sub{color:#fff;font-size:16px}.hero__photo::after{background:linear-gradient(0deg,rgba(20,20,20,.95),rgba(20,20,20,.78) 45%,rgba(20,20,20,.15) 72%)}.faq summary{grid-template-columns:1fr 30px}.faq .a{padding:0 0 24px}}
 @media (min-width:761px) and (max-width:1099px){.hero__bot{bottom:176px}}
 </style>
+<style>
+/* ===== small "made with AI" notes (Dec 2026) ===== */
+.ain{position:absolute;left:10px;bottom:10px;z-index:4;max-width:min(calc(100% - 20px),40em);margin:0;padding:6px 10px 7px;background:rgb(16 16 15/.82);color:#fff;font:400 12.5px/1.35 "Inter",Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:left;text-shadow:none;border-radius:4px;pointer-events:none;width:auto;height:auto;display:block;opacity:1}
+p.ain.ain--bar{max-width:none!important;color:#fff!important}
+.ain--bar{position:relative;left:auto;bottom:auto;max-width:none;width:100%;box-sizing:border-box;border-radius:0;padding:9px 14px 10px;background:#141413;font-size:13.5px;line-height:1.4}
+.ain--tiny{left:0;right:0;bottom:0;max-width:none;padding:3px 4px 4px;font-size:11px;text-align:center;border-radius:0}
+.ain--top{bottom:auto;top:10px}
+.ain-w{width:100%}
+#ba+.ain--bar{width:auto;margin:0 calc(var(--pad)*-1)}</style>
 </head>
 <body>
 <div class="pre" aria-hidden="true"><i></i><p class="lbl">Laying the first line</p></div>
@@ -761,7 +770,7 @@ footer{background:var(--asph);color:var(--mut);padding:36px var(--pad);font-size
       <div class="ba__h" id="baH" role="slider" tabindex="0" aria-label="Before and after: drag or use the arrow keys" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Half before, half after"><span aria-hidden="true">◂ ▸</span></div>
     </div>
     <figcaption><h3>Orléans</h3><p class="lbl">Double · Asphalt · 720 sq ft · 2 days · Example project</p></figcaption>
-  </figure>
+  </figure><p class="ain ain--bar">Both pictures were made with AI because we don’t have real ones to show here. On your website, we’d use your own photos.</p>
   <div class="pjRow"><figure><img src="assets/drive-westboro.webp" srcset="assets/drive-westboro-s.webp 800w, assets/drive-westboro.webp 1300w" sizes="(max-width:860px) 92vw, 31vw" alt="New black asphalt in front of a blue house with two garage doors" style="object-position:40% 100%" loading="lazy"><figcaption><h3>Westboro</h3><p>Fresh asphalt</p></figcaption></figure><figure><img src="assets/drive-stittsville.webp" srcset="assets/drive-stittsville-s.webp 800w, assets/drive-stittsville.webp 1300w" sizes="(max-width:860px) 92vw, 31vw" alt="Dark interlock driveway with a car parked in front of a bungalow" style="object-position:50% 60%" loading="lazy"><figcaption><h3>Stittsville</h3><p>Interlock</p></figcaption></figure><figure><img src="assets/drive-kanata.webp" srcset="assets/drive-kanata-s.webp 800w, assets/drive-kanata.webp 1300w" sizes="(max-width:860px) 92vw, 31vw" alt="Curved red and grey interlock driveway in front of a large house" style="object-position:50% 60%" loading="lazy"><figcaption><h3>Kanata</h3><p>Interlock</p></figcaption></figure></div>
 </section>
 <!-- UNDER IT -->
@@ -922,7 +931,7 @@ footer{background:var(--asph);color:var(--mut);padding:36px var(--pad);font-size
       </tbody>
       <tfoot><tr><td colspan="3" class="wh" style="padding-top:18px">Before HST: a $390 seal is about $441 with it. You get one fixed price in writing, and you pay after the work is done. <a href="#quote" data-quote style="text-decoration:underline;text-underline-offset:3px">Get a sealing quote →</a></td></tr></tfoot>
     </table>
-    <figure class="ph" data-rv="rise"><img src="assets/sealing.jpg" srcset="assets/m/sealing-640.jpg 640w, assets/m/sealing-960.jpg 960w, assets/sealing.jpg 1353w" sizes="(max-width:600px) 67vw, (max-width:1000px) 85vw, 30vw" alt="A squeegee pulling fresh sealer across an asphalt driveway, low summer sun." loading="lazy" onerror="this.remove()"></figure>
+    <figure class="ph" data-rv="rise"><img src="assets/sealing.jpg" srcset="assets/m/sealing-640.jpg 640w, assets/m/sealing-960.jpg 960w, assets/sealing.jpg 1353w" sizes="(max-width:600px) 67vw, (max-width:1000px) 85vw, 30vw" alt="A squeegee pulling fresh sealer across an asphalt driveway, low summer sun." loading="lazy" onerror="this.remove()"><span class="ain ">Made with AI for this sample. On your website, we’d use your own photos.</span></figure>
   </div>
 </section>
 
@@ -1015,12 +1024,12 @@ footer{background:var(--asph);color:var(--mut);padding:36px var(--pad);font-size
     <p class="sx__i" data-rv>No sales rep and no subcontracted crew. The person who measures your driveway is on site the day it's rolled.</p>
   </header>
   <div class="owner">
-    <figure class="ph owner__ph" data-rv="rise"><img src="assets/owner.jpg" srcset="assets/m/owner-640.jpg 640w, assets/m/owner-960.jpg 960w, assets/owner.jpg 1120w" sizes="(max-width:600px) 67vw, (max-width:1000px) 47vw, 39vw" alt="Nick P., owner of Blackline Paving, beside a freshly paved, still steaming driveway at dusk, a red roller parked behind." loading="lazy" onerror="this.remove()"></figure>
+    <figure class="ph owner__ph" data-rv="rise"><img src="assets/owner.jpg" srcset="assets/m/owner-640.jpg 640w, assets/m/owner-960.jpg 960w, assets/owner.jpg 1120w" sizes="(max-width:600px) 67vw, (max-width:1000px) 47vw, 39vw" alt="Nick P., owner of Blackline Paving, beside a freshly paved, still steaming driveway at dusk, a red roller parked behind." loading="lazy" onerror="this.remove()"><span class="ain ">Made with AI for this sample. On your website, we’d use your own photos.</span></figure>
     <div class="owner__txt">
       <blockquote data-rv>Most driveways I tear out failed from the bottom, not the top. Someone saved a day on the dig and the clay did the rest. So we dig to the depth on your quote, I show you the tape before any stone goes in, and I'm there the day we roll the surface.</blockquote>
       <p class="sig" data-rv><b>Nick P.</b><span class="lbl mutd">Owner · measures every job</span></p>
       <figure class="crew">
-        <div class="ph" data-rv="wipe"><img src="assets/crew-paving.jpg" srcset="assets/m/crew-paving-640.jpg 640w, assets/m/crew-paving-960.jpg 960w, assets/m/crew-paving-1400.jpg 1400w, assets/crew-paving.jpg 1800w" sizes="(max-width:600px) 67vw, (max-width:1000px) 85vw, 47vw" alt="The Blackline crew raking hot asphalt on an Ottawa driveway, a small drum roller close behind." loading="lazy" onerror="this.remove()"></div>
+        <div class="ph" data-rv="wipe"><img src="assets/crew-paving.jpg" srcset="assets/m/crew-paving-640.jpg 640w, assets/m/crew-paving-960.jpg 960w, assets/m/crew-paving-1400.jpg 1400w, assets/crew-paving.jpg 1800w" sizes="(max-width:600px) 67vw, (max-width:1000px) 85vw, 47vw" alt="The Blackline crew raking hot asphalt on an Ottawa driveway, a small drum roller close behind." loading="lazy" onerror="this.remove()"><span class="ain ">Made with AI for this sample. On your website, we’d use your own photos.</span></div>
         <figcaption><span class="lbl" style="color:var(--yel)">The crew</span><span>Five people, two rollers and a sweeper truck. The same faces on every job, May to November.</span></figcaption>
       </figure>
     </div>

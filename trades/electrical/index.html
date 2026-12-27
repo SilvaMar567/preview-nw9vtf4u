@@ -634,6 +634,15 @@ html,body{overflow-x:clip}
 .mut,.hint,.engr{letter-spacing:0}
 @media (max-width:860px){.rv:nth-child(n){grid-column:1/-1}.who{grid-template-columns:1fr}.svPics{grid-template-columns:1fr 1fr;gap:16px 14px}.bk__body p{padding-left:4px}}
 </style>
+<style>
+/* ===== small "made with AI" notes (Dec 2026) ===== */
+.ain{position:absolute;left:10px;bottom:10px;z-index:4;max-width:min(calc(100% - 20px),40em);margin:0;padding:6px 10px 7px;background:rgb(16 16 15/.82);color:#fff;font:400 12.5px/1.35 "Inter",Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:left;text-shadow:none;border-radius:4px;pointer-events:none;width:auto;height:auto;display:block;opacity:1}
+p.ain.ain--bar{max-width:none!important;color:#fff!important}
+.ain--bar{position:relative;left:auto;bottom:auto;max-width:none;width:100%;box-sizing:border-box;border-radius:0;padding:9px 14px 10px;background:#141413;font-size:13.5px;line-height:1.4}
+.ain--tiny{left:0;right:0;bottom:0;max-width:none;padding:3px 4px 4px;font-size:11px;text-align:center;border-radius:0}
+.ain--top{bottom:auto;top:10px}
+.ain-w{width:100%}
+.ain--hero{bottom:auto;top:92px;left:auto;right:var(--pad)}@media(max-width:860px){.ain--hero{top:70px;left:var(--pad);max-width:none;width:fit-content}}</style>
 </head>
 <body>
 <div class="pre" aria-hidden="true"><div><i></i><p class="lbl">Warming up</p></div></div>
@@ -669,7 +678,7 @@ html,body{overflow-x:clip}
 <svg id="traces" aria-hidden="true" focusable="false"></svg>
 
 <!-- HERO -->
-<section class="hero" id="hero" aria-labelledby="h1">
+<section class="hero" id="hero" aria-labelledby="h1"><span class="ain ain--hero">Made with AI for this sample. On your website, we’d use your own photos.</span>
   <div class="hero__img"><img src="assets/hero.jpg" srcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" sizes="(max-width:600px) 144vw, (max-width:1000px) 105vw, 107vw" alt="An open residential electrical panel in a dark room, neatly dressed wires running to rows of breakers, lit by a warm side light." fetchpriority="high"></div>
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="hero__main">
@@ -848,7 +857,7 @@ html,body{overflow-x:clip}
         <div class="ph bb"><img src="assets/before.jpg" srcset="assets/m/before-640.jpg 640w, assets/m/before-960.jpg 960w, assets/m/before-1400.jpg 1400w, assets/before.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 55vw" alt="Before: the same basement wall with an old 60A fuse panel and loose, unlabelled wiring." loading="lazy" draggable="false" onerror="this.remove()"></div>
         <span class="bal l" aria-hidden="true">Before</span><span class="bal r" aria-hidden="true">After</span>
         <div class="bah"><div class="bak" id="bak" role="slider" tabindex="0" aria-label="Before and after: drag to compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% before"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M8 6 L3 11 L8 16 M14 6 L19 11 L14 16"/></svg></div></div>
-      </div>
+      </div><p class="ain ain--bar">Both pictures were made with AI because we don’t have real ones to show here. On your website, we’d use your own photos.</p>
       <p class="lbl baCap"><span>Kanata · panel upgrade · March</span><span class="ex">Example job</span></p>
     </div>
   </div>
@@ -857,7 +866,7 @@ html,body{overflow-x:clip}
 <!-- 04 EV -->
 <section class="sec" id="ev" data-node data-bg="#0C0C0A" aria-labelledby="evH">
   <div class="ev lum2">
-    <figure class="ph rev"><img src="assets/ev-charger.jpg" srcset="assets/m/ev-charger-640.jpg 640w, assets/m/ev-charger-960.jpg 960w, assets/ev-charger.jpg 1440w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 42vw" alt="A wall-mounted Level 2 EV charger in a clean Ottawa garage at night, cable coiled, a car's headlight edge in soft focus." loading="lazy" onerror="this.remove()"></figure>
+    <figure class="ph rev"><img src="assets/ev-charger.jpg" srcset="assets/m/ev-charger-640.jpg 640w, assets/m/ev-charger-960.jpg 960w, assets/ev-charger.jpg 1440w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 42vw" alt="A wall-mounted Level 2 EV charger in a clean Ottawa garage at night, cable coiled, a car's headlight edge in soft focus." loading="lazy" onerror="this.remove()"><span class="ain ">Made with AI for this sample. On your website, we’d use your own photos.</span></figure>
     <div>
       <p class="lbl kicker"><i></i>EV charging</p>
       <h2 class="h2" id="evH" data-rv>Full by morning.</h2>
@@ -1024,7 +1033,7 @@ html,body{overflow-x:clip}
           <li>A breaker that trips again after you reset it</li>
           <li>A burning or fishy smell near an outlet</li>
         </ul>
-        <div class="ph sfph rev"><img src="assets/crew-panel.jpg" srcset="assets/m/crew-panel-640.jpg 640w, assets/m/crew-panel-960.jpg 960w, assets/crew-panel.jpg 1440w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 29vw" alt="An electrician's gloved hands torquing a breaker into an open panel, tester clipped to the bus, warm work-light against a dark basement." loading="lazy" onerror="this.remove()"></div>
+        <div class="ph sfph rev"><img src="assets/crew-panel.jpg" srcset="assets/m/crew-panel-640.jpg 640w, assets/m/crew-panel-960.jpg 960w, assets/crew-panel.jpg 1440w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 29vw" alt="An electrician's gloved hands torquing a breaker into an open panel, tester clipped to the bus, warm work-light against a dark basement." loading="lazy" onerror="this.remove()"><span class="ain ">Made with AI for this sample. On your website, we’d use your own photos.</span></div>
       </div>
       <div class="nt" data-rv><h3>Knob-and-tube</h3><p>Common in Ottawa homes built before about 1950: the Glebe, Old Ottawa South, Westboro. Many insurers won't cover it. We replace it room by room.</p></div>
       <div class="nt" data-rv style="--d:1"><h3>Aluminum wiring</h3><p>Found in some homes from the late '60s and '70s. It can be made safe with approved connectors at every device, without a full rewire. Selling? A check with a written report is $325, usually within three business days.</p></div>
@@ -1039,9 +1048,9 @@ html,body{overflow-x:clip}
     <p class="lbl kicker"><i></i>Reviews</p>
     <h2 class="h2" id="rvH" data-rv>Lights on in Ottawa.</h2>
     <div class="revs">
-      <figure class="rv" data-rv><div class="ph rvph rev"><img src="assets/job-kanata.jpg" srcset="assets/m/job-kanata-640.jpg 640w, assets/m/job-kanata-960.jpg 960w, assets/m/job-kanata-1400.jpg 1400w, assets/job-kanata.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 55vw" alt="A new 200A panel with neatly dressed, labelled circuits in a Kanata basement, the door open, a work light on the floor." loading="lazy" onerror="this.remove()"></div><span class="pill">Example review</span><span class="dots" aria-label="5 out of 5, example rating"><i></i><i></i><i></i><i></i><i></i></span><blockquote>“Panel upgrade and EV charger in one day. The inspector came the next week and signed it off without a note.”</blockquote><figcaption><cite>Hannah W. · Kanata</cite></figcaption></figure>
-      <figure class="rv" data-rv style="--d:1"><div class="ph rvph rev"><img src="assets/job-glebe.jpg" srcset="assets/m/job-glebe-640.jpg 640w, assets/m/job-glebe-960.jpg 960w, assets/m/job-glebe-1400.jpg 1400w, assets/job-glebe.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 37vw" alt="A Glebe hallway mid-rewire: old knob-and-tube cleats beside new cable, a small neat access hole in the plaster, drop sheet on the floor." loading="lazy" onerror="this.remove()"></div><span class="pill">Example review</span><span class="dots" aria-label="5 out of 5, example rating"><i></i><i></i><i></i><i></i><i></i></span><blockquote>“Our insurer gave us 60 days to get rid of the knob-and-tube. They did it in two weeks, then patched every hole.”</blockquote><figcaption><cite>Sam K. · The Glebe · photo taken mid-job</cite></figcaption></figure>
-      <figure class="rv" data-rv style="--d:2"><div class="ph rvph rev"><img src="assets/job-orleans.jpg" srcset="assets/m/job-orleans-640.jpg 640w, assets/m/job-orleans-960.jpg 960w, assets/m/job-orleans-1400.jpg 1400w, assets/job-orleans.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 44vw" alt="An Orléans living room at dusk with new slim LED pot lights glowing warm in a clean white ceiling." loading="lazy" onerror="this.remove()"></div><span class="pill">Example review</span><span class="dots" aria-label="5 out of 5, example rating"><i></i><i></i><i></i><i></i><i></i></span><blockquote>“Twelve pot lights, zero dust on the couch. The quote was the bill.”</blockquote><figcaption><cite>Louis-Philippe R. · Orléans</cite></figcaption></figure>
+      <figure class="rv" data-rv><div class="ph rvph rev"><img src="assets/job-kanata.jpg" srcset="assets/m/job-kanata-640.jpg 640w, assets/m/job-kanata-960.jpg 960w, assets/m/job-kanata-1400.jpg 1400w, assets/job-kanata.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 55vw" alt="A new 200A panel with neatly dressed, labelled circuits in a Kanata basement, the door open, a work light on the floor." loading="lazy" onerror="this.remove()"><span class="ain ">Made with AI for this sample. On your website, we’d use your own photos.</span></div><span class="pill">Example review</span><span class="dots" aria-label="5 out of 5, example rating"><i></i><i></i><i></i><i></i><i></i></span><blockquote>“Panel upgrade and EV charger in one day. The inspector came the next week and signed it off without a note.”</blockquote><figcaption><cite>Hannah W. · Kanata</cite></figcaption></figure>
+      <figure class="rv" data-rv style="--d:1"><div class="ph rvph rev"><img src="assets/job-glebe.jpg" srcset="assets/m/job-glebe-640.jpg 640w, assets/m/job-glebe-960.jpg 960w, assets/m/job-glebe-1400.jpg 1400w, assets/job-glebe.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 37vw" alt="A Glebe hallway mid-rewire: old knob-and-tube cleats beside new cable, a small neat access hole in the plaster, drop sheet on the floor." loading="lazy" onerror="this.remove()"><span class="ain ">Made with AI for this sample. On your website, we’d use your own photos.</span></div><span class="pill">Example review</span><span class="dots" aria-label="5 out of 5, example rating"><i></i><i></i><i></i><i></i><i></i></span><blockquote>“Our insurer gave us 60 days to get rid of the knob-and-tube. They did it in two weeks, then patched every hole.”</blockquote><figcaption><cite>Sam K. · The Glebe · photo taken mid-job</cite></figcaption></figure>
+      <figure class="rv" data-rv style="--d:2"><div class="ph rvph rev"><img src="assets/job-orleans.jpg" srcset="assets/m/job-orleans-640.jpg 640w, assets/m/job-orleans-960.jpg 960w, assets/m/job-orleans-1400.jpg 1400w, assets/job-orleans.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 44vw" alt="An Orléans living room at dusk with new slim LED pot lights glowing warm in a clean white ceiling." loading="lazy" onerror="this.remove()"><span class="ain ">Made with AI for this sample. On your website, we’d use your own photos.</span></div><span class="pill">Example review</span><span class="dots" aria-label="5 out of 5, example rating"><i></i><i></i><i></i><i></i><i></i></span><blockquote>“Twelve pot lights, zero dust on the couch. The quote was the bill.”</blockquote><figcaption><cite>Louis-Philippe R. · Orléans</cite></figcaption></figure>
     </div>
   </div>
 </section>

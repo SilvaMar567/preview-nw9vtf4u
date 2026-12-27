@@ -720,6 +720,15 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 .plate small,.plate .mono{letter-spacing:0;color:#A9AFB6}
 @media (max-width:860px){.team-g,.jobs{grid-template-columns:1fr}#air{opacity:0}}
 </style>
+<style>
+/* ===== small "made with AI" notes (Dec 2026) ===== */
+.ain{position:absolute;left:10px;bottom:10px;z-index:4;max-width:min(calc(100% - 20px),40em);margin:0;padding:6px 10px 7px;background:rgb(16 16 15/.82);color:#fff;font:400 12.5px/1.35 "Inter",Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:left;text-shadow:none;border-radius:4px;pointer-events:none;width:auto;height:auto;display:block;opacity:1}
+p.ain.ain--bar{max-width:none!important;color:#fff!important}
+.ain--bar{position:relative;left:auto;bottom:auto;max-width:none;width:100%;box-sizing:border-box;border-radius:0;padding:9px 14px 10px;background:#141413;font-size:13.5px;line-height:1.4}
+.ain--tiny{left:0;right:0;bottom:0;max-width:none;padding:3px 4px 4px;font-size:11px;text-align:center;border-radius:0}
+.ain--top{bottom:auto;top:10px}
+.ain-w{width:100%}
+</style>
 </head>
 <body>
 <div id="pre" aria-hidden="true"><div class="pin"><div class="pt"><span id="preT">−30</span>°</div><div class="pbar"><i id="preB"></i></div><div class="mono">Northlight · warming up</div></div></div>
@@ -1082,7 +1091,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
         <div class="hdl" id="baH" tabindex="0" role="slider" aria-label="Before and after comparison, percent of the before photo shown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent before">
           <span class="knob" aria-hidden="true"><svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 1 2 6l5 5M19 1l5 5-5 5M2 6h22"/></svg></span>
         </div>
-      </div>
+      </div><p class="ain ain--bar">Both pictures were made with AI because we don’t have real ones to show here. On your website, we’d use your own photos.</p>
       <div class="ba-cap">
         <span class="mono">Kanata · two days apart</span>
         <h3>Off oil, same basement.</h3>
@@ -1217,7 +1226,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
       <div></div>
     </div>
     <div class="own">
-      <div class="own-p"><div class="ph" data-cap="PHOTO · owner.jpg" data-clip="c"><img src="assets/owner.jpg" srcset="assets/m/owner-640.jpg 640w, assets/m/owner-960.jpg 960w, assets/owner.jpg 1120w" sizes="(max-width:600px) 51vw, (max-width:1000px) 65vw, 38vw" alt="Ray D., owner of Northlight Heating and Air, in a customer's basement beside a furnace" loading="lazy" onerror="this.remove()"></div></div>
+      <div class="own-p"><div class="ph" data-cap="PHOTO · owner.jpg" data-clip="c"><img src="assets/owner.jpg" srcset="assets/m/owner-640.jpg 640w, assets/m/owner-960.jpg 960w, assets/owner.jpg 1120w" sizes="(max-width:600px) 51vw, (max-width:1000px) 65vw, 38vw" alt="Ray D., owner of Northlight Heating and Air, in a customer's basement beside a furnace" loading="lazy" onerror="this.remove()"><span class="ain ">Made with AI for this sample. On your website, we’d use your own photos.</span></div></div>
       <div class="own-t">
         <h2 id="ow-h" style="font-size:clamp(30px,3.3vw,54px);max-width:20ch">“I'd rather fix the cold bedroom than sell you a bigger furnace.”</h2>
         <p class="note">I spent eleven winters on no-heat calls for other companies, and most of them traced back to a furnace that was the wrong size for the house. At Northlight nobody gets a price until we've measured every room. If your upstairs is cold, I want to know why before I sell you anything.</p>

@@ -630,6 +630,15 @@ body{font-weight:400}
 @media (max-width:760px){.work4{grid-template-columns:1fr 1fr;gap:16px 14px}.water figcaption{grid-template-columns:1fr;gap:8px}}
 .hero::before{z-index:2}@media (min-width:768px){.hero .ph{left:26%}.hero::before{background:linear-gradient(90deg,#050505 0%,#050505 26%,rgba(5,5,5,.82) 40%,rgba(5,5,5,0) 64%)}}
 </style>
+<style>
+/* ===== small "made with AI" notes (Dec 2026) ===== */
+.ain{position:absolute;left:10px;bottom:10px;z-index:4;max-width:min(calc(100% - 20px),40em);margin:0;padding:6px 10px 7px;background:rgb(16 16 15/.82);color:#fff;font:400 12.5px/1.35 "Inter",Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:left;text-shadow:none;border-radius:4px;pointer-events:none;width:auto;height:auto;display:block;opacity:1}
+p.ain.ain--bar{max-width:none!important;color:#fff!important}
+.ain--bar{position:relative;left:auto;bottom:auto;max-width:none;width:100%;box-sizing:border-box;border-radius:0;padding:9px 14px 10px;background:#141413;font-size:13.5px;line-height:1.4}
+.ain--tiny{left:0;right:0;bottom:0;max-width:none;padding:3px 4px 4px;font-size:11px;text-align:center;border-radius:0}
+.ain--top{bottom:auto;top:10px}
+.ain-w{width:100%}
+#baBox+.ain--bar{width:min(100%,calc(80vh*1.5));margin-inline:auto}.ain--stage{left:50%;transform:translateX(-50%);bottom:22px}@media(max-width:1000px){.ain--stage{left:var(--gut);transform:none;bottom:auto;top:58px;max-width:calc(100% - 2*var(--gut))}}</style>
 </head>
 <body>
 <div id="pre" aria-hidden="true"><div><div class="pw">Mirror Lab</div><div class="pl"></div></div></div>
@@ -748,7 +757,7 @@ body{font-weight:400}
       </div>
     </div>
     <div class="tools"><button class="tbtn" id="auto" type="button">Auto-polish</button><button class="tbtn" id="reset" type="button">Reset</button></div>
-  </div>
+  <span class="ain ain--stage">Made with AI for this sample. On your website, we’d use your own photos.</span></div>
   <div class="wrap split">
     <p><span class="mono" style="display:block;margin-bottom:10px">How much paint we take</span>A typical clear coat is 35 to 50 microns, thinner than a sheet of paper. A full correction removes about 2 to 5 of them. We measure every panel with a paint-depth gauge before the polisher touches it.</p>
     <p><span class="mono" style="display:block;margin-bottom:10px">What it can't fix</span>If a scratch catches your fingernail, it's through the clear coat. Polishing makes it less visible, not gone. We'll tell you that before we start, not after. One door or panel polished on its own is $149. Rust, dents and repainting are work for a body shop.</p>
@@ -828,7 +837,7 @@ body{font-weight:400}
       <div class="ba-b" id="baB"><div class="ph"><img src="assets/before.jpg" srcset="assets/m/before-640.jpg 640w, assets/m/before-960.jpg 960w, assets/m/before-1400.jpg 1400w, assets/before.jpg 1800w" sizes="(max-width:600px) 65vw, (max-width:1000px) 83vw, 76vw" alt="The same hood before correction: dull, hazy and covered in fine swirl marks" loading="lazy" onerror="this.remove()"></div></div>
       <span class="ba-l l mono">Before</span><span class="ba-l r mono">After</span>
       <div class="ba-h" id="baH" role="slider" tabindex="0" aria-label="Before and after divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% before"><i></i></div>
-    </div>
+    </div><p class="ain ain--bar">Both pictures were made with AI because we don’t have real ones to show here. On your website, we’d use your own photos.</p>
     <div class="ba-cap"><span><b>Black coupe · Rockcliffe Park</b>Stage 2 correction, then a 7-year coating</span><span class="ex">Example</span></div>
   </div>
 </section>
