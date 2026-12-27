@@ -158,11 +158,11 @@ h3{font:italic 600 clamp(26px,2.3vw,36px)/1.1 var(--fd);letter-spacing:-.01em}
 .m-note{margin-top:24px;font-size:15px;color:var(--mut)}.m-note .ex{margin-right:6px}
 
 /* looks */
-.l-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 6vw;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
-.l-dye{max-width:360px}.l-dye p{margin-bottom:16px}
+#lT{margin-bottom:clamp(40px,5vw,72px)}
+.room{margin:0}.room img{display:block;width:100%;height:clamp(300px,43vw,720px);object-fit:cover;object-position:55% 62%}
 .l-grid{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,12fr);gap:clamp(24px,4.6vw,80px)}
 .lk-f{position:relative}
-.lk-f canvas{display:block;width:100%;height:auto;touch-action:pan-y}
+.lk-f img,.tm img,.n-mid img,.hrs img{display:block;width:100%;height:auto;background:var(--soft)}
 .l-grid{align-items:start}.lcol{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,5vw,84px) clamp(10px,1.4vw,24px)}
 .lk-f{grid-column:1/-1}.l2 .lk-f:nth-child(1){grid-column:1/7}.l2 .lk-f:nth-child(2){grid-column:7/13;margin-top:clamp(40px,8vw,130px)}.l2 .lk-f:nth-child(3){grid-column:1/12}.l2 .lk-f:nth-child(4){grid-column:5/13}.l1 .lk-f:nth-child(2){margin-top:clamp(20px,3vw,50px)}
 .lk-c{margin-top:16px}
@@ -173,7 +173,8 @@ h3{font:italic 600 clamp(26px,2.3vw,36px)/1.1 var(--fd);letter-spacing:-.01em}
 /* nails */
 .nails{background:var(--soft);padding:var(--sec) 0 clamp(64px,7vw,110px);overflow:clip}
 .n-top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:32px 5vw;align-items:end}
-.hands{display:flex;justify-content:center;gap:0;margin:clamp(20px,3vw,48px) auto 0;max-width:1500px;padding:0 1vw}
+.n-mid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end;margin-top:clamp(32px,4vw,64px);margin-bottom:clamp(32px,4vw,56px)}
+.hands{display:flex;justify-content:center}
 .hands svg{flex:1;min-width:0;display:block;overflow:visible}
 .fg{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .fg .mv{transition:transform .5s cubic-bezier(.3,1.7,.4,1)}
@@ -201,7 +202,7 @@ legend{font-size:15px;color:var(--mut)}.ring legend{color:var(--ink)}legend b{fo
 /* team */
 .t-row{display:grid;grid-template-columns:1.12fr .94fr 1.06fr .9fr;gap:clamp(14px,1.8vw,30px);margin-top:clamp(44px,5vw,80px);align-items:start}
 .tm:nth-child(2){margin-top:clamp(30px,7vw,120px)}.tm:nth-child(3){margin-top:clamp(0px,2.4vw,40px)}.tm:nth-child(4){margin-top:clamp(40px,9.5vw,160px)}
-.tm canvas{display:block;width:100%;height:auto;touch-action:pan-y}
+.t-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 32px;flex-wrap:wrap}.t-top .ex{margin-bottom:14px}
 .tm h3{font-size:clamp(38px,4.4vw,74px);letter-spacing:-.03em;line-height:1;margin-top:16px}
 .tm p{margin-top:12px;max-width:24em}.tm .d{font-size:15px;color:var(--mut);margin-top:6px}
 
@@ -219,6 +220,7 @@ legend{font-size:15px;color:var(--mut)}.ring legend{color:var(--ink)}legend b{fo
 .b-pan .ph h3{outline-offset:8px}.b-pan .ph span{font-size:15px;color:var(--odm)}
 .bs-g{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.bs-g h4{margin:20px 0 2px;font:500 15px/1 var(--ft);color:var(--odm)}
 .bo{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:12px;min-height:52px;padding:14px 0 12px;border:0;border-bottom:1px solid var(--odh);background:none;text-align:left;font-size:17px;line-height:1.3;transition:padding .4s var(--ease)}
+.bs-t{display:none}
 .bo small{font-size:14px;color:var(--odm);white-space:nowrap}
 @media (hover:hover){.bo:hover{padding-left:10px}}
 .bo[aria-pressed=true]{font-weight:600}.bo[aria-pressed=true]::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--h2);flex:none;align-self:center;margin-right:-2px}
@@ -246,10 +248,7 @@ legend{font-size:15px;color:var(--mut)}.ring legend{color:var(--ink)}legend b{fo
 .f-top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:32px 5vw;align-items:end;margin-bottom:clamp(40px,5vw,72px)}.f-top .ex{margin-right:6px}
 .f-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:dense;gap:4px}
 .ti{position:relative;aspect-ratio:1;overflow:hidden;background:var(--h1);color:#fff}
-.ti.x2{grid-column:span 2;grid-row:span 2}
-.ti canvas,.ti svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ti p{position:absolute;inset:0;padding:clamp(14px,1.6vw,26px);display:flex;align-items:flex-end;font:italic 600 clamp(20px,2.05vw,37px)/1.04 var(--fd);letter-spacing:-.02em}
-.ti p.up{align-items:flex-start}
+.ti img{display:block;width:100%;height:100%;object-fit:cover}
 /* reviews */
 .rev{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(48px,6vw,96px) 24px;padding-top:0}
 .rev h2{grid-column:1/-1}
@@ -264,7 +263,7 @@ legend{font-size:15px;color:var(--mut)}.ring legend{color:var(--ink)}legend b{fo
 .faq summary::after{content:"";width:26px;height:14px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14'%3E%3Cpath d='M1 2c6 0 6 10 12 10S19 2 25 2' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14'%3E%3Cpath d='M1 2c6 0 6 10 12 10S19 2 25 2' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .5s var(--ease)}
 .faq details[open] summary::after{transform:scaleY(-1)}
 .faq details p{padding:0 60px 26px 0;max-width:40em}
-.hrs h3{margin-bottom:12px}.hrs dl{margin-bottom:44px}.hrs dl div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--hair)}.hrs .td{font-weight:600}.v-c{margin:10px 0 14px}
+.hrs img{margin-bottom:36px}.hrs h3{margin-bottom:12px}.hrs dl{margin-bottom:44px}.hrs dl div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--hair)}.hrs .td{font-weight:600}.v-c{margin:10px 0 14px}
 /* footer */
 .ft{background:var(--deep);color:var(--ond);padding:clamp(64px,8vw,130px) 0 40px}
 .ft .btn{background:var(--ond);color:var(--deep)}.ft .btn::before{background:var(--h3)}
@@ -290,28 +289,29 @@ legend{font-size:15px;color:var(--mut)}.ring legend{color:var(--ink)}legend b{fo
 @media (max-height:520px){.phm{padding-top:84px;gap:12px}.phm nav{display:grid;grid-template-columns:1fr 1fr 1fr}.phm nav a{font-size:36px;transform:none}}
 @media (max-width:980px){
   .hd{position:sticky;top:0;transition:transform .45s var(--ease),background-color .3s}.hd.stuck{background:var(--page)}.hd.hide{transform:translateY(-101%)}
-  .m-top,.n-top,.f-top,.l-top,.b-in,.v-in{grid-template-columns:minmax(0,1fr)}
+  .m-top,.n-top,.f-top,.b-in,.v-in{grid-template-columns:minmax(0,1fr)}
   .n-ctl{grid-template-columns:repeat(3,auto)}.n-pol{grid-column:1/-1}
   .b-pan{min-height:0}
   .t-row{grid-template-columns:1fr 1fr;gap:56px 18px}.tm:nth-child(n){margin-top:0}.tm:nth-child(even){margin-top:64px}
   .r1{grid-column:1/12}.r2{grid-column:5/13}.r3{grid-column:1/11}
-  .f-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ti p{font-size:clamp(19px,4vw,34px)}
+  .f-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:759px){
   .mbar{display:flex}.ft{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
   h2{font-size:clamp(54px,17.6vw,96px)}
   .m-cols{grid-template-columns:minmax(0,1fr)}.m-n{padding-top:0}
   .mi{grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}.mi span{grid-column:1;grid-row:2}
-  .l-dye{max-width:none}
-  .l-grid{grid-template-columns:minmax(0,1fr);gap:48px}.l1 .lk-f:nth-child(n),.l2 .lk-f:nth-child(n){margin-top:0}.l1 .lk-f:nth-child(1){grid-column:1/12}.l1 .lk-f:nth-child(2){grid-column:1/-1}.l2{column-gap:14px}.l2 .lk-f:nth-child(2){margin-top:56px}.l2 .lk-f:nth-child(3){grid-column:2/13}.l2 .lk-f:nth-child(4){grid-column:1/10}
-  .hands{flex-direction:column;gap:8px;padding:0 10px}
+  #looks{display:flex;flex-direction:column}.l-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);margin:0 calc(var(--gut)*-1);padding:0 var(--gut);scrollbar-width:none}.l-grid::-webkit-scrollbar{display:none}
+  .lcol{display:contents}.l1 .lk-f:nth-child(n),.l2 .lk-f:nth-child(n){flex:0 0 74%;margin:0;scroll-snap-align:start}.lk-f img{aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+  .l2 .lk-f{order:1}.pull{order:2;flex:0 0 74%;align-self:center;padding:0 0 90px;scroll-snap-align:start}
+  .n-mid{grid-template-columns:minmax(0,1fr);gap:28px}.n-mid img{order:-1;aspect-ratio:5/4;object-fit:cover;object-position:50% 45%}
   .n-ctl{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px}.opts label{font-size:18px;padding-right:0}
   .pols{justify-content:space-between;gap:4px 0}.pols label{width:19%}.pols i{left:50%;right:auto;width:34px;margin-left:-17px}
   .n-sum .btn{width:100%}
-  .bs-g{grid-template-columns:minmax(0,1fr)}
+  .bs-g{grid-template-columns:minmax(0,1fr)}.bs-g[data-g="0"]>:last-child,.bs-g[data-g="1"]>:first-child,.bs-g h4{display:none}.bs-t{display:flex;gap:8px;margin:18px 0 6px}.bs-t button{flex:1;min-height:48px;border:1px solid var(--odh);border-radius:99px;background:none;font-weight:600}.bs-t button[aria-pressed=true]{background:var(--ond);color:var(--deep);border-color:var(--ond)}
   .bl{font-size:clamp(36px,11.1vw,76px)}
   .r1,.r2,.r3{grid-column:1/-1}.r2{padding-left:12vw}
-  .f-grid{grid-template-columns:1fr 1fr}.ti p{font-size:clamp(20px,5.7vw,34px)}
+  .f-grid{grid-template-columns:1fr 1fr}
   .faq details p{padding-right:0}
   .tm p{font-size:16px}.tm h3{font-size:12vw}
 }
@@ -357,6 +357,7 @@ legend{font-size:15px;color:var(--mut)}.ring legend{color:var(--ink)}legend b{fo
     <fieldset class="ring"><legend class="now"><b class="shN">Copper</b><span class="shC">7.44</span><span class="sr"> is the shade on. Pick a shade to dye the hair and the page</span></legend><div class="sw" data-ring="a"></div></fieldset>
   </div>
 </section>
+<figure class="room"><img src="assets/room.webp" srcset="assets/room-s.webp 900w, assets/room.webp 2000w" sizes="100vw" width="2000" height="1290" loading="lazy" alt="A bright salon with a row of round lit mirrors, black chairs and two pink ones"></figure>
 <section class="sec wrap" id="menu" aria-labelledby="mT">
   <div class="m-top"><h2 id="mT">Prices, out loud.</h2><p class="lead">What it costs and how long you’ll be in the chair. Tap a line to book it. “From” means long or thick hair can take more, and you’ll hear that before we start.</p></div>
   <div class="m-cols"><div><h3>Hair</h3><ul id="mHair"></ul></div><div class="m-n"><h3>Nails</h3><ul id="mNails"></ul><p class="m-note"><span class="ex">Example prices</span> Tax is extra. Fringe trims are free if we cut it. New to our colour? You’ll need a free five-minute patch test 48 hours before. Nail art starts at $4 a nail.</p></div></div>
@@ -364,14 +365,13 @@ legend{font-size:15px;color:var(--mut)}.ring legend{color:var(--ink)}legend b{fo
 <svg class="hr" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke"/></svg>
 
 <section class="sec wrap" id="looks" aria-labelledby="lT">
-  <div class="l-top"><h2 id="lT">Six ways to leave.</h2>
-    <div class="l-dye"><p>Pick a shade and dye the lot. Give any of them a swish.</p><fieldset class="ring"><legend class="now"><b class="shN">Copper</b><span class="shC">7.44</span></legend><div class="sw" data-ring="b"></div></fieldset></div></div>
+  <h2 id="lT">Six ways to leave.</h2>
   <div class="l-grid" id="lGrid"></div>
 </section>
 
 <section class="nails" id="nails" aria-labelledby="nT">
   <div class="wrap n-top"><h2 id="nT">Ten little opinions.</h2><p class="lead">Build the set you’d ask for. Pick a polish and all ten change. Tap one nail to give it a colour of its own.</p></div>
-  <div class="hands" id="hands"></div>
+  <div class="wrap n-mid"><div class="hands" id="hands"></div><img src="assets/nails.webp" width="1100" height="1050" loading="lazy" alt="Two hands with fresh red polish on a white towel"></div>
   <div class="wrap n-ctl">
     <fieldset class="n-pol"><legend>Polish: <b id="polN"></b></legend><div class="pols" id="pols"></div><p class="tl" id="tl">Hands</p><div class="tones" id="tones" role="radiogroup" aria-labelledby="tl"></div></fieldset>
     <fieldset><legend>Shape</legend><div class="opts" data-o="shape"></div></fieldset>
@@ -382,7 +382,7 @@ legend{font-size:15px;color:var(--mut)}.ring legend{color:var(--ink)}legend b{fo
 </section>
 
 <section class="sec wrap" id="team" aria-labelledby="tT">
-  <h2 id="tT">Pick your person.</h2>
+  <div class="t-top"><h2 id="tT">Pick your person.</h2><span class="ex">Example team</span></div>
   <div class="t-row" id="tRow"></div>
 </section>
 
@@ -424,13 +424,13 @@ legend{font-size:15px;color:var(--mut)}.ring legend{color:var(--ink)}legend b{fo
       <details><summary>I don’t like it. Now what?</summary><p>Say so, in the chair or within ten days. We’ll fix the cut, the tone or the chipped nail at no charge.</p></details>
       <details><summary>Can I get hair and nails at once?</summary><p>Yes. Gel manicures happen while your colour develops. Put it in the note when you book and we’ll line up two people.</p></details>
     </div>
-    <div class="hrs"><h3>Hours</h3><dl id="hrs"></dl><h3>Find us</h3><p>Hintonburg, a few minutes on foot from Bayview station, with street parking out front. Easy from Westboro, the Glebe, Centretown and Little Italy.</p><p class="v-c"><a class="lk" href="tel:+16135550164">(613) 555-0164</a><br><a class="lk" href="mailto:hello@flyaway.example">hello@flyaway.example</a></p><p style="margin-top:14px">Closed December 25 and 26 and January 1.</p><span class="ex">Example hours and location</span></div>
+    <div class="hrs"><img src="assets/room-2.webp" width="1100" height="718" loading="lazy" alt="Three lit mirrors and black chairs along one wall of the salon"><h3>Hours</h3><dl id="hrs"></dl><h3>Find us</h3><p>Hintonburg, a few minutes on foot from Bayview station, with street parking out front. Easy from Westboro, the Glebe, Centretown and Little Italy.</p><p class="v-c"><a class="lk" href="tel:+16135550164">(613) 555-0164</a><br><a class="lk" href="mailto:hello@flyaway.example">hello@flyaway.example</a></p><p style="margin-top:14px">Closed December 25 and 26 and January 1.</p><span class="ex">Example hours and location</span></div>
   </div>
 </section>
 </main>
 <footer class="ft"><div class="wrap">
   <div class="ft-a"><p class="ft-w" aria-hidden="true">See you in the chair.</p><a class="btn" href="#book">Book a chair <span class="ar" aria-hidden="true">→</span></a></div>
-  <div class="ft-b"><p>Flyaway, hair and nails in Hintonburg, Ottawa.</p><p>Concept site designed by <a href="/preview-nw9vtf4u/">Ottawa Web SEO</a>. Flyaway is fictional. Prices, times, reviews and ratings are examples.</p><p><a class="lk" href="/preview-nw9vtf4u/#start">Want one like it? →</a></p></div>
+  <div class="ft-b"><p>Flyaway, hair and nails in Hintonburg, Ottawa.</p><p>Concept site designed by <a href="/preview-nw9vtf4u/">Ottawa Web SEO</a>. Flyaway is fictional. Prices, times, team, reviews and ratings are examples. Photos are stock photos from Pexels.</p><p><a class="lk" href="/preview-nw9vtf4u/#start">Want one like it? →</a></p></div>
 </div></footer>
 <nav class="mbar" id="mbar" aria-label="Call or book" inert><a href="tel:+16135550164">Call</a><a class="p" href="#book">Book a chair</a></nav>
 <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -604,125 +604,22 @@ function loopSvg(p){var s='',i,c=[p[6],p[7],p[8],p[7],p[9]],R=rng(4);for(i=0;i<3
   return '<svg viewBox="0 0 50 78" fill="none" aria-hidden="true">'+s+'<rect x="18" y="4" width="14" height="9" rx="2" fill="var(--ink)"/><circle cx="25" cy="3" r="3.2" stroke="var(--ink)" stroke-width="1.6"/></svg>'}
 $$('.sw').forEach(function(w){w.innerHTML=SHADES.map(function(s,i){return '<label title="'+s.n+'"><input type="radio" name="sh-'+w.dataset.ring+'" value="'+i+'"'+(i?'':' checked')+' aria-label="'+s.n+'">'+loopSvg(s.p)+'</label>'}).join('');
   w.addEventListener('change',function(e){setShade(+e.target.value)})});
-/* ---------- drawn people: every head of hair below is the same strand engine as the hero ---------- */
-var PI=Math.PI,rad=function(d){return d*PI/180};
-function slerp(a,b,t){var d=clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1),o=Math.acos(d),s=Math.sin(o)||1,p=Math.sin((1-t)*o)/s,q=Math.sin(t*o)/s;return [a[0]*p+b[0]*q,a[1]*p+b[1]*q,a[2]*p+b[2]*q]}
-function nrm(v){var l=Math.hypot(v[0],v[1],v[2]);return [v[0]/l,v[1]/l,v[2]/l]}
-function onHead(h,v){return [h[0]+v[0]*h[2],h[1]+v[1]*h[3],v[2]*h[2]]}
-function taper(w,t0,end,start){return function(t){return w*lerp(start==null?.6:start,1,sst(0,.3,t))*lerp(1,end,sst(t0,1,t))}}
-/* hair that starts at a parting, follows the skull, then hangs: o={n,from,to,part,y0,end,out,wave,w,ns,...} */
-function hang(h,o,R){var L=[],i,j;for(i=0;i<o.n;i++){var k=(i+.5)/o.n,a=rad(lerp(o.from,o.to,k)+(R()-.5)*4),C=nrm(o.part),E=nrm([Math.sin(a),(o.lat==null?.22:o.lat)+(R()-.5)*(o.lj==null?.34:o.lj),Math.cos(a)*(o.zs||1)]),c=[];
-    for(j=0;j<=5;j++){var q=onHead(h,slerp(C,E,j/5));q[2]+=.012;c.push(q)}
-    var p=c[5],ey=typeof o.end==='function'?o.end(Math.sin(a),R):o.end+(R()-.5)*(o.jit||0),ph=R()*6.28,m=o.seg||6,wv=o.wave||0;
-    if(ey>p[1]+.02)for(j=1;j<=m;j++){var t=j/m,ox=Math.sin(a)*(o.out||.04)*Math.sin(t*PI*.62)+(o.curl?o.curl(t,Math.sin(a)):0);c.push([p[0]+ox+Math.sin(ph+t*5.6)*wv*t,lerp(p[1],ey,t),p[2]*(1-.35*t)+Math.cos(ph+t*5.6)*wv*1.4*t+Math.sin(t*PI)*.03])}
-    var w=(o.w||.03)*(.8+R()*.4);L.push({p:spline(c,taper(w,o.t0||.7,o.tip==null?.25:o.tip)),n:o.ns||70,tw:(R()-.5)*(o.tw||1),fz:o.fz||.1,fly:o.fly==null?.02:o.fly,jag:o.jag==null?.1:o.jag,lay:o.lay||0,k:o.k||1})}
-  return L}
-function coil(h,o,R){var L=[],i,j;for(i=0;i<o.n;i++){var a=rad(lerp(o.from,o.to,R())),el=lerp(o.e0,o.e1,Math.pow(R(),.8)),E=nrm([Math.sin(a)*Math.cos(el),Math.sin(el),Math.cos(a)*Math.cos(el)*(o.zs||1)]),s=onHead(h,E),len=o.len*(.7+R()*.5),ph=R()*6.28,tn=o.turns*(.8+R()*.4),c=[],dir=R()<.5?-1:1;
-    for(j=0;j<=36;j++){var t=j/36,am=o.r*(.35+.65*sst(0,.2,t))*(1-.25*t),b=ph+dir*t*tn*6.28,ox=E[0]*len*Math.sin(t*1.5)*.8,oy=E[1]*len*.55*Math.sin(t*2.2)+len*(o.drop||.75)*t*t;
-      c.push([s[0]+ox+Math.cos(b)*am,s[1]+oy+Math.sin(b)*am*.45,s[2]+E[2]*len*.5*t+Math.sin(b)*am+.01])}
-    L.push({p:spline(c,taper(o.w*(.8+R()*.5),.75,.3)),n:o.ns,tw:(R()-.5)*.8,fz:.12,fly:.05,lay:o.lay||0,k:1.3})}return L}
-function tube(pts,w,o){return {p:spline(pts,o.f||taper(w,o.t0||.8,o.tip==null?.3:o.tip,o.start)),n:o.n||120,tw:o.tw||0,fz:o.fz||.08,fly:o.fly==null?.015:o.fly,jag:o.jag==null?.08:o.jag,lay:o.lay||0,k:o.k||1}}
-
-var SK={a:['#7A4A33','#5B3222','#9B6549'],b:['#E3B79B','#C08C70','#F3D2BB'],c:['#B57C57','#8E5638','#D09B76'],d:['#4C2C21','#331B14','#6C4434'],e:['#F0CDB8','#CF9C86','#FBE4D5'],f:['#CB946F','#A56A49','#E3B492']};
-function blob(x,c,fill){x.beginPath();x.moveTo(c[0],c[1]);for(var i=2;i<c.length;i+=6)x.bezierCurveTo(c[i],c[i+1],c[i+2],c[i+3],c[i+4],c[i+5]);x.closePath();if(fill){x.fillStyle=fill;x.fill()}}
-function lg(x,a,b,c,d,s){var g=x.createLinearGradient(a,b,c,d);s.forEach(function(q){g.addColorStop(q[0],q[1])});return g}
-/* neck and shoulders, front or back */
-function bust(x,sk,cloth,o){o=o||{};var H=o.H||1.25,y=o.y||.52,nw=o.nw||.062,sy=o.sy||.80,cx=o.cx||.5;
-  blob(x,[cx-nw,y-.16, cx-nw,y, cx-nw*1.02,sy-.13, cx-nw*1.5,sy-.085, cx-.2,sy-.04, cx-.40,sy-.02, cx-.44,sy+.16, cx-.47,sy+.3, cx-.47,H, cx-.47,H+.02, cx,H+.02, cx+.2,H+.02, cx+.47,H+.02, cx+.47,H, cx+.47,sy+.3, cx+.44,sy+.16, cx+.40,sy-.02, cx+.2,sy-.04, cx+nw*1.5,sy-.085, cx+nw*1.02,sy-.13, cx+nw,y, cx+nw,y-.16],lg(x,cx-.45,0,cx+.45,0,[[0,sk[1]],[.3,sk[0]],[.42,sk[2]],[.56,sk[0]],[1,sk[1]]]));
-  x.save();x.clip();x.fillStyle=lg(x,0,y-.1,0,y+.17,[[0,sk[1]],[1,'rgba(0,0,0,0)']]);x.globalAlpha=.75;x.fillRect(cx-.3,y-.16,.6,.33);x.restore();
-  if(cloth){var n=o.neck||.1,d=sy+(o.dip||.02);x.beginPath();x.moveTo(cx-.52,H+.02);x.bezierCurveTo(cx-.5,sy+.2,cx-.47,sy-.014,cx-.33,sy-.049);x.lineTo(cx-n-.03,sy-.078);x.bezierCurveTo(cx-n,d,cx-n*.5,d+.035,cx,d+.035);x.bezierCurveTo(cx+n*.5,d+.035,cx+n,d,cx+n+.03,sy-.078);x.lineTo(cx+.33,sy-.049);x.bezierCurveTo(cx+.47,sy-.014,cx+.5,sy+.2,cx+.52,H+.02);x.closePath();
-    x.fillStyle=lg(x,cx-.5,0,cx+.5,0,[[0,cloth[1]],[.42,cloth[0]],[.55,cloth[0]],[1,cloth[1]]]);x.fill()}}
-function backHead(x,h0,sk,ears,cap){var h=[h0[0],h0[1]+.004,h0[2]*.95,h0[3]*.95];blob(x,[h[0]-h[2],h[1], h[0]-h[2],h[1]-h[3]*1.3,h[0]+h[2],h[1]-h[3]*1.3,h[0]+h[2],h[1], h[0]+h[2],h[1]+h[3]*.8,h[0]+h[2]*.6,h[1]+h[3],h[0],h[1]+h[3], h[0]-h[2]*.6,h[1]+h[3],h[0]-h[2],h[1]+h[3]*.8,h[0]-h[2],h[1]],lg(x,0,h[1]-h[3],0,h[1]+h[3],[[0,cap],[.76,cap],[.86,sk[1]],[1,sk[0]]]));
-  if(ears)ears2(x,h0,sk)}
-function ears2(x,h,sk){[-1,1].forEach(function(s){x.save();x.translate(h[0]+s*h[2]*1.0,h[1]+h[3]*.18);x.scale(s,1);blob(x,[-.012,-.045, .02,-.066,.045,-.04,.03,-.005, .025,.018,.018,.042,-.008,.04],lg(x,-.01,0,.04,0,[[0,sk[1]],[1,sk[0]]]));x.strokeStyle=sk[1];x.lineWidth=.004;x.beginPath();x.moveTo(.004,-.03);x.quadraticCurveTo(.03,-.03,.012,.01);x.stroke();x.restore()})}
-function hoop(x,X,Y,r,c){x.lineWidth=.0085;x.strokeStyle=c||'#C98F3C';x.beginPath();x.ellipse(X,Y+r,r*.8,r,0,0,7);x.stroke();x.lineWidth=.0022;x.strokeStyle='rgba(255,240,205,.9)';x.beginPath();x.ellipse(X-.002,Y+r,r*.8,r,0,2,3.6);x.stroke()}
-var HD=[.5,.34,.132,.165];
-var CROWN=[.12,-.8,.6];
+/* ---------- hair looks and team: photos live in assets/ ---------- */
 var LOOKS=[
- {n:'The long one',d:'Long layers and a loose wave',s:'cut',sh:0,r:1.5,z:1.14,zy:-.045,sp:.8,bg:['#8FA3A0','#5F7876'],sk:SK.b,cl:['#1F2B33','#121A20'],mk:function(){var R=rng(3);return hang(HD,{n:46,from:-112,to:112,part:CROWN,lat:.3,end:function(s,R){return 1.12-Math.abs(s)*.13+(R()-.5)*.11},out:.085,wave:.034,w:.028,ns:84,tw:1.8,tip:.3,t0:.7,fly:.04,jag:.3,curl:function(t,s){return s*.02*t}},R)}},
- {n:'The blunt bob',d:'One length, no apologies',s:'cut',sh:2,r:1.25,z:1.42,zy:-.17,bg:['#D9A441','#B47E22'],sk:SK.e,cl:['#7A1F2B','#4F1119'],mk:function(){var R=rng(5);return hang(HD,{n:40,from:-108,to:108,part:CROWN,lat:.3,end:.615,jit:.004,out:.05,wave:.002,w:.021,ns:84,tw:.3,tip:.95,fz:.05,fly:.004,jag:.006,seg:4,curl:function(t,s){return -s*.03*t*t}},R)}},
- {n:'The crop',d:'Short, neat, out of your way',s:'crop',sh:3,r:1.25,z:1.5,zy:-.17,sp:.4,nk:.39,bg:['#A65A49','#7C3A2D'],sk:SK.d,cl:['#E9DCC6','#C9B797'],mk:function(){var R=rng(8),L=[];/* a whorl: short pieces growing out from the crown, tighter toward the neck */var C=nrm([.12,-.74,.66]),U=nrm([.66,0,-.12]),W=[C[1]*U[2]-C[2]*U[1],C[2]*U[0]-C[0]*U[2],C[0]*U[1]-C[1]*U[0]];for(var i=0;i<330;i++){var th=i*2.39996,s0=1.95*Math.sqrt((i+.5)/330),ln=.62-.2*s0/2,c=[],bad=false;for(var j=0;j<=5;j++){var s=s0+ln*j/5,t=th+s*.42,v=[0,1,2].map(function(k){return C[k]*Math.cos(s)+(U[k]*Math.cos(t)+W[k]*Math.sin(t))*Math.sin(s)}),up=1.015+(.055-.022*s0)*Math.sin(j/5*2.3);if(v[1]>.80||v[2]<-.42)bad=j<3;c.push(onHead([HD[0],HD[1],HD[2]*up,HD[3]*up],v))}if(!bad)L.push(tube(c,.022,{n:36,tip:.1,t0:.3,start:.8,jag:.35,tw:.25,fz:.05,fly:.02,k:3}))}return L},top:function(x){ears2(x,HD,SK.d)}},
- {n:'The curls',d:'Cut dry, one curl at a time',s:'curl',sh:1,r:1.16,z:1.1,zy:-.03,sp:.5,bg:['#4B2545','#2E1230'],sk:SK.a,cl:['#D8643C','#A8421F'],mk:function(){var R=rng(11);return coil([.5,.36,.125,.15],{n:150,from:-130,to:130,e0:-1.35,e1:.5,len:.27,r:.021,turns:3.1,w:.0125,ns:30,drop:.85},R)}},
- {n:'The braid',d:'Holds through a whole wedding',s:'updo',sh:5,r:1.42,z:1.12,zy:-.02,sp:.8,bg:['#E6D2BE','#CDB193'],sk:SK.f,cl:['#2F4A3B','#1C3026'],mk:function(){var R=rng(6),L=hang(HD,{n:34,from:-104,to:104,part:CROWN,lat:.25,end:.52,w:.02,ns:58,tw:.3,tip:.6,seg:4,fly:.02,wave:0,out:0,jag:.02,curl:function(t,s){return -s*.105*Math.pow(t,1.25)}},R);
-   for(var i=0;i<3;i++){var c=[];for(var j=0;j<=34;j++){var t=j/34,f=t*PI*2*2.35+i*PI*2/3,g=1-.38*t;c.push([.5+Math.sin(f)*.040*g+Math.sin(t*2.6)*.018,.50+t*.55,.075+Math.sin(2*f)*.030*g])}L.push(tube(c,.031,{n:250,tw:1.3,f:function(t){return .031*(1-.36*t)*lerp(.6,1,sst(0,.08,t))},fly:.03,fz:.06}))}
-   for(i=0;i<9;i++){var o=(i-4)*.006;L.push(tube([[.514+o*.5,1.045,.09],[.517+o,1.09,.1],[.515+o*2.4,1.15,.08],[.512+o*3+(R()-.5)*.02,1.215,.06]],.012,{n:40,tip:.1,t0:.3,start:.7,jag:.3}))}return L},
-   top:function(x){x.fillStyle='#2F4A3B';x.beginPath();x.ellipse(.516,1.052,.033,.012,.06,0,7);x.fill()}},
- {n:'The high pony',d:'For days with somewhere to be',s:'blow',sh:4,r:.94,sp:.8,z:1.06,zy:-.02,bg:['#C9C3E0','#9C93C2'],sk:SK.c,cl:['#1B1720','#0E0B12'],h:[.42,.40,.115,.143],cx:.42,ears:1,mk:function(){var R=rng(14),h=[.42,.40,.115,.143],L=[],i,j,tie=[.436,.276,.085];
-   for(i=0;i<40;i++){var a=rad(-100+200*(i+.5)/40),E=nrm([Math.sin(a),.34+1.02*Math.cos(a),Math.cos(a)]),C=nrm([.12,-.84,.62]),c=[];for(j=0;j<=5;j++){var q=onHead([h[0],h[1],h[2]*1.03,h[3]*1.03],slerp(E,C,j/5*.96));c.push(q)}L.push(tube(c,.018,{n:54,tip:.55,start:.4,jag:.02,fly:.012,k:4}))}
-   for(i=0;i<34;i++){var u=(i+.5)/34*2-1,ph=R()*6.28,b=1+(R()-.5)*.2,w=.016;c=[tie,[.468+u*.012,.212-u*.02*b,.12],[.575+u*.012,.165-u*.055*b,.1+Math.sin(ph)*.03],[.69-u*.03,.255-u*.055*b,.09+Math.cos(ph)*.04],[.755-u*.062,.42-u*.02+Math.sin(ph)*.01,.07],[.80-u*.075+Math.sin(ph)*.012,.60,.06+Math.sin(ph)*.05],[.875-u*.07+(R()-.5)*.03,.735+(R()-.5)*.06+Math.abs(u)*-.03,.05]];L.push(tube(c,w*1.5,{n:66,tip:.08,t0:.55,start:.35,jag:.22,tw:(R()-.5)*1.4,fly:.05,k:.7}))}return L},
-   top:function(x){x.save();x.translate(.448,.247);x.rotate(.62);x.fillStyle='#1B1720';x.beginPath();x.ellipse(0,0,.034,.014,0,0,7);x.fill();x.fillStyle='rgba(255,255,255,.25)';x.beginPath();x.ellipse(-.006,-.004,.018,.003,0,0,7);x.fill();x.restore()}}
+ {n:'The long one',d:'Long layers and a loose wave',s:'cut',f:'long',w:1200,h:1800,a:'Long copper hair with loose waves, from behind'},
+ {n:'The pony',d:'For days with somewhere to be',s:'blow',f:'pony',w:1100,h:1375,a:'Sleek dark ponytail, from behind'},
+ {n:'The blunt bob',d:'One length, no apologies',s:'cut',f:'bob',w:800,h:1000,a:'Light brown bob cut to one length, from behind'},
+ {n:'The crop',d:'Short, neat, out of your way',s:'crop',f:'crop',w:800,h:1000,a:'Short blonde crop, from the side'},
+ {n:'The curls',d:'Cut dry, one curl at a time',s:'curl',f:'curls',w:1200,h:1392,a:'Shoulder-length copper curls, from behind'},
+ {n:'The braid',d:'Holds through a whole wedding',s:'updo',f:'braid',w:900,h:1278,a:'Long blonde hair with a braid across the back'}
 ];
-
-/* a face, drawn with as few lines as it will stand */
-function face(x,o){var sk=o.sk,cx=.5,cy=o.cy||.50,w=o.fw||.142,h=o.fh||.19,j=o.jaw||.62,ln=o.ln||'#2B1024';x.lineCap='round';x.lineJoin='round';
-  [-1,1].forEach(function(s){x.save();x.translate(cx+s*w*.98,cy+.012);x.scale(s,1);blob(x,[-.012,-.04, .02,-.06,.036,-.03,.022,.0, .02,.02,.012,.036,-.01,.03],sk[1]);x.restore()});
-  var F=[cx-w,cy-.03, cx-w*1.02,cy-h*.75, cx-w*.7,cy-h*1.18, cx,cy-h*1.18, cx+w*.7,cy-h*1.18, cx+w*1.02,cy-h*.75, cx+w,cy-.03, cx+w*.99,cy+h*.42, cx+w*j,cy+h*.78, cx+w*.24,cy+h*.985, cx+w*.1,cy+h*1.03, cx-w*.1,cy+h*1.03, cx-w*.24,cy+h*.985, cx-w*j,cy+h*.78, cx-w*.99,cy+h*.42, cx-w,cy-.03];
-  blob(x,F,lg(x,cx-w,0,cx+w,0,[[0,sk[0]],[.32,sk[2]],[.6,sk[0]],[1,sk[1]]]));
-  x.save();blob(x,F);x.clip();
-  [-1,1].forEach(function(s){var g=x.createRadialGradient(cx+s*w*.6,cy+h*.28,0,cx+s*w*.6,cy+h*.28,w*.5);g.addColorStop(0,o.bl||'rgba(200,70,60,.38)');g.addColorStop(1,'rgba(200,70,60,0)');x.fillStyle=g;x.fillRect(cx-w,cy-h,w*2,h*2.1)});
-  x.fillStyle=lg(x,0,cy-h*1.1,0,cy-h*.35,[[0,sk[1]],[1,'rgba(0,0,0,0)']]);x.globalAlpha=.75;x.fillRect(cx-w,cy-h*1.2,w*2,h);x.globalAlpha=1;x.restore();
-  var ey=cy-.004,ex=w*.46,ew=w*.25;
-  [-1,1].forEach(function(s){x.save();x.translate(cx+s*ex,ey);x.scale(s,1);
-    var st=o.eye==='wink'&&s>0?'shut':o.eye;
-    if(st==='shut'){x.strokeStyle=ln;x.lineWidth=.0062;x.beginPath();x.moveTo(-ew,0);x.quadraticCurveTo(0,ew*.62,ew*1.08,-ew*.08);x.stroke();x.lineWidth=.0034;[.25,.62,.98].forEach(function(q){x.beginPath();x.moveTo(ew*q,ew*.26*(1-q*q));x.lineTo(ew*(q+.24),ew*(.52-q*.3));x.stroke()})}
-    else{var sh=o.lid||.42;x.beginPath();x.moveTo(-ew,ew*.12);x.quadraticCurveTo(-ew*.1,-ew*.72,ew,-ew*.10);x.quadraticCurveTo(ew*.2,ew*.52,-ew,ew*.12);x.closePath();x.fillStyle='#FFF7F1';x.fill();x.save();x.clip();x.fillStyle=o.iris||'#4A2A1C';x.beginPath();x.arc(o.look||0,-ew*.06,ew*.40,0,7);x.fill();x.fillStyle='#140810';x.beginPath();x.arc(o.look||0,-ew*.06,ew*.2,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc((o.look||0)-s*ew*.13,-ew*.2,ew*.085,0,7);x.fill();x.fillStyle=sk[1];x.globalAlpha=.9;x.fillRect(-ew,-ew,ew*2,ew*sh*1.35);x.restore();
-      x.strokeStyle=ln;x.lineWidth=.0072;x.beginPath();x.moveTo(-ew,ew*.12);x.quadraticCurveTo(-ew*.1,-ew*(.72-sh*.62),ew,-ew*.12);x.lineTo(ew*1.3,-ew*.42);x.stroke();
-      x.lineWidth=.0026;x.globalAlpha=.6;x.beginPath();x.moveTo(-ew*.75,-ew*.42);x.quadraticCurveTo(0,-ew*1.08,ew*1.0,-ew*.5);x.stroke();x.globalAlpha=1}
-    x.fillStyle=o.brow||ln;x.beginPath();var by=-ew*(o.bh||1.35),bt=ew*(o.bt||.26);x.moveTo(-ew*1.05,by+ew*.22);x.quadraticCurveTo(ew*.1,by-ew*.5,ew*1.4,by+ew*.12);x.quadraticCurveTo(ew*.1,by-ew*.5+bt,-ew*1.02,by+ew*.22+bt*1.15);x.closePath();x.fill();x.restore()});
-  x.strokeStyle=sk[1];x.lineWidth=.0052;x.beginPath();x.moveTo(cx+w*.10,cy-.004);x.bezierCurveTo(cx+w*.12,cy+h*.2,cx+w*.24,cy+h*.33,cx+w*.17,cy+h*.375);x.bezierCurveTo(cx+w*.12,cy+h*.41,cx+w*.05,cy+h*.40,cx-w*.02,cy+h*.405);x.stroke();
-  x.strokeStyle=ln;x.globalAlpha=.75;x.lineWidth=.0042;x.beginPath();x.moveTo(cx-w*.13,cy+h*.375);x.quadraticCurveTo(cx-w*.08,cy+h*.40,cx-w*.03,cy+h*.385);x.stroke();x.globalAlpha=1;
-  var ly=cy+h*.64,lw=w*(o.lw||.36),lh=h*(o.lh||.085),L=o.lip||'#A32A3A';
-  x.fillStyle=L;x.beginPath();x.moveTo(cx-lw,ly);x.quadraticCurveTo(cx-lw*.45,ly-lh*1.35,cx-lw*.14,ly-lh*1.2);x.quadraticCurveTo(cx,ly-lh*.82,cx+lw*.14,ly-lh*1.2);x.quadraticCurveTo(cx+lw*.45,ly-lh*1.35,cx+lw,ly-(o.smirk||0));x.quadraticCurveTo(cx+lw*.5,ly+lh*1.7,cx,ly+lh*1.7);x.quadraticCurveTo(cx-lw*.5,ly+lh*1.7,cx-lw,ly);x.fill();
-  if(o.grin){x.fillStyle='#FFF8F2';x.beginPath();x.moveTo(cx-lw*.8,ly-lh*.1);x.quadraticCurveTo(cx,ly+lh*.25,cx+lw*.8,ly-lh*.1);x.quadraticCurveTo(cx,ly+lh*1.5,cx-lw*.8,ly-lh*.1);x.fill()}
-  else{x.strokeStyle='rgba(40,8,20,.7)';x.lineWidth=.0038;x.beginPath();x.moveTo(cx-lw,ly);x.quadraticCurveTo(cx-lw*.3,ly+lh*.22,cx,ly-lh*.05);x.quadraticCurveTo(cx+lw*.3,ly+lh*.22,cx+lw,ly-(o.smirk||0));x.stroke();x.fillStyle='rgba(255,255,255,.32)';x.beginPath();x.ellipse(cx-lw*.2,ly+lh*.85,lw*.24,lh*.2,-.1,0,7);x.fill()}
-  if(o.freck){var R=rng(2);x.fillStyle=sk[1];for(var i=0;i<34;i++){var s=i%2?1:-1;x.globalAlpha=.35+R()*.4;x.beginPath();x.arc(cx+s*(w*.14+R()*w*.56),cy+h*(.14+R()*.26),.0016+R()*.0016,0,7);x.fill()}x.globalAlpha=1}
-  if(o.mole){x.fillStyle=ln;x.beginPath();x.arc(cx+w*.42,cy+h*.52,.0036,0,7);x.fill()}}
 var TEAM=[
- {n:'Noor',r:'Colour',d:'Lived-in blondes, rich brunettes, and talking you out of box dye. Kindly.',w:'Tuesday to Saturday',sh:4,ra:1.24,bg:['#E3A98E','#CC8468'],mk:function(){var R=rng(31),h=[.5,.455,.158,.215];
-    return hang(h,{n:16,from:-150,to:150,part:[-.34,-.95,.12],lat:.2,end:function(s,R){return 1.02+(R()-.5)*.14},out:.05,wave:.045,w:.04,ns:80,tw:1.4,tip:.15,zs:-1},R).concat(
-      hang(h,{n:15,from:58,to:108,part:[-.34,-.92,.34],lat:.1,end:function(s,R){return .98+(R()-.5)*.16},out:.09,wave:.046,w:.028,ns:76,tw:1.5,tip:.12,t0:.6,lay:1,fly:.04},R),hang(h,{n:10,from:-108,to:-66,part:[-.36,-.92,.30],lat:.1,end:function(s,R){return .96+(R()-.5)*.16},out:.08,wave:.046,w:.026,ns:76,tw:1.5,tip:.12,t0:.6,lay:1,fly:.04},R))},
-   body:function(x){bust(x,SK.c,['#2B1024','#1A0816'],{H:1.24,y:.70,sy:.90,neck:.13,dip:.06,nw:.058});x.strokeStyle='#D9A95B';x.lineWidth=.004;x.beginPath();x.moveTo(.418,.80);x.quadraticCurveTo(.5,.975,.582,.80);x.stroke();face(x,{sk:SK.c,lip:'#8E2447',eye:'open',lid:.36,bt:.34,lh:.092,smirk:.006,look:.004})},top:function(x){}},
- {n:'Odile',r:'Cuts, long and short',d:'Bobs, fringes, clipper fades and very straight lines. Will ask how you actually dry it.',w:'Tuesday to Friday',sh:0,ra:1.24,bg:['#B9C4A6','#8E9C78'],mk:function(){var R=rng(32),h=[.5,.455,.156,.212],L=hang(h,{n:18,from:-150,to:150,part:[0,-1,.1],lat:.2,end:.735,jit:.004,out:.03,w:.034,ns:80,tw:.2,tip:.95,jag:.005,zs:-1,seg:4,fly:.004},R);
-    [-1,1].forEach(function(s){L=L.concat(hang(h,{n:11,from:s*72,to:s*108,part:[-s*.07,-.99,.2],lat:.1,end:.745,jit:.004,out:.055,w:.022,ns:86,tw:.2,tip:.95,jag:.006,lay:1,seg:4,fly:.006,curl:function(t){return -s*.028*t*t}},R))});
-    for(var i=0;i<22;i++){var a=rad(-62+124*(i+.5)/22),c=[];for(var j=0;j<=5;j++)c.push(onHead([h[0],h[1],h[2]*1.03,h[3]*1.02],slerp(nrm([-Math.sin(a)*.2,-1,.12]),nrm([Math.sin(a),-.24,Math.cos(a)]),j/5)));L.push(tube(c,.014,{n:60,tip:.95,jag:.006,lay:1,fly:.004,k:3}))}return L},
-   body:function(x){bust(x,SK.e,['#EFE6D8','#CFC2AC'],{H:1.24,y:.70,sy:.90,neck:.075,dip:-.035,nw:.055});face(x,{sk:SK.e,lip:'#B3202E',eye:'open',lid:.5,look:-.006,bh:1.2,bt:.2,iris:'#4F6B52',lw:.31,lh:.098,jaw:.56,freck:1,brow:'#7A3516',bl:'rgba(214,92,70,.34)'})}},
- {n:'Dez',r:'Curls, texture and short cuts',d:'Cuts curls dry, in their natural shape. Knows what humidity does in July.',w:'Wednesday to Saturday',sh:2,z:1.2,zy:-.075,sp:.6,ra:1.24,bg:['#7E93B8','#566D96'],mk:function(){var R=rng(33);return coil([.5,.42,.15,.185],{n:150,from:-180,to:180,e0:-1.4,e1:.45,len:.21,r:.018,turns:2.8,w:.0125,ns:26,drop:.7,zs:.5},R).concat(coil([.5,.40,.148,.19],{n:74,from:-96,to:96,e0:-1.4,e1:-.56,len:.13,r:.018,turns:2.1,w:.0125,ns:26,drop:.22,lay:1},R))},
-   body:function(x){bust(x,SK.d,['#E2B33C','#B98A1C'],{H:1.24,y:.70,sy:.90,neck:.09,dip:0,nw:.066});x.save();x.globalCompositeOperation='source-atop';x.strokeStyle='#8E2F1D';x.lineWidth=.02;[1.0,1.075,1.15].forEach(function(y){x.beginPath();x.moveTo(.02,y+.05);x.quadraticCurveTo(.5,y-.02,.98,y+.05);x.stroke()});x.restore();face(x,{sk:SK.d,lip:'#7A3038',eye:'open',lid:.3,bt:.42,lw:.40,lh:.1,grin:1,jaw:.70,fw:.146,bl:'rgba(190,80,50,.22)'});
-     x.strokeStyle='#F1D9A6';x.lineWidth=.0085;[-1,1].forEach(function(s){x.beginPath();x.arc(.5+s*.069,.502,.053,0,7);x.stroke()});x.beginPath();x.moveTo(.484,.494);x.quadraticCurveTo(.5,.484,.516,.494);x.stroke();x.fillStyle='rgba(255,255,255,.13)';[-1,1].forEach(function(s){x.beginPath();x.arc(.5+s*.069,.502,.05,2.4,4.6);x.fill()})}},
- {n:'Mina',r:'Nails',d:'Gel, builder and tiny paintings. Steady hands, strong views on cuticle oil.',w:'Tuesday to Saturday',sh:3,ra:1.24,bg:['#8C2B45','#64162C'],mk:function(){var R=rng(34),h=[.5,.45,.152,.205],L=[],i,j;
-    for(i=0;i<34;i++){var a=rad(-104+208*(i+.5)/34),c=[];for(j=0;j<=5;j++)c.push(onHead(h,slerp(nrm([Math.sin(a),-.28-.12*Math.cos(a),Math.cos(a)*.9]),nrm([Math.sin(a)*.16,-1,.02]),j/5)));L.push(tube(c,.018,{n:58,tip:.6,start:.5,jag:.01,lay:1,fly:.008,k:4}))}
-    for(i=0;i<14;i++){var u=i/14*6.28;c=[];for(j=0;j<=14;j++){var t=j/14*PI*1.7+u;c.push([.5+Math.cos(t)*(.062-.012*(i%3)),.192+Math.sin(t)*(.046-.009*(i%3)),.06+Math.sin(t*1+1)*.03+(i%3)*.018])}L.push(tube(c,.017,{n:64,tip:.35,start:.5,tw:.7,lay:1,k:3,fly:.03}))}
-    [-1,1].forEach(function(s){L.push(tube([[.5+s*.128,.35,.1],[.5+s*.158,.42,.1],[.5+s*.165,.52,.09],[.5+s*.158,.61,.08]],.006,{n:26,tip:.1,lay:1,jag:.3,k:.6}))});return L},
-   body:function(x){bust(x,SK.f,['#1C2B4A','#101A30'],{H:1.24,y:.70,sy:.90,neck:.16,dip:.09,nw:.054});face(x,{sk:SK.f,lip:'#C4405A',eye:'wink',lid:.34,bt:.24,bh:1.45,lw:.33,lh:.09,jaw:.58,mole:1,smirk:.008,brow:'#3A2320'});[-1,1].forEach(function(s){x.fillStyle='#F2E3C2';[0,1,2].forEach(function(q){x.beginPath();x.arc(.5+s*.152,.565+q*.026,.0115-q*.0016,0,7);x.fill()})})}}
+ {n:'Noor',r:'Colour',d:'Lived-in blondes, rich brunettes, and talking you out of box dye. Kindly.',w:'Tuesday to Saturday',a:'A colourist with short blonde hair at a salon mirror'},
+ {n:'Odile',r:'Cuts, long and short',d:'Bobs, fringes, clipper fades and very straight lines. Will ask how you actually dry it.',w:'Tuesday to Friday',a:'A stylist in a denim apron holding up scissors'},
+ {n:'Dez',r:'Curls, texture and short cuts',d:'Cuts curls dry, in their natural shape. Knows what humidity does in July.',w:'Wednesday to Saturday',a:'A stylist with braided hair working with a comb'},
+ {n:'Mina',r:'Nails',d:'Gel, builder and tiny paintings. Steady hands, strong views on cuticle oil.',w:'Tuesday to Saturday',a:'A nail artist at work in front of shelves of polish'}
 ];
-/* close-ups for the feed tiles */
-
-function ringlets(){var R=rng(23),L=[];for(var i=0;i<15;i++){var b=i%2,X=-.02+i*.077,ph=R()*6.28,A=.045+R()*.018,c=[];for(var j=0;j<=54;j++){var t=j/54,f=ph+t*6.28*(3+(i%3)*.35);c.push([X+Math.cos(f)*A+Math.sin(t*3+i)*.02,-.08+t*(1.12+.1*R()*0),Math.sin(f)*A+(b?.09:-.03)])}L.push(tube(c,.033,{n:230,tip:.6,tw:.8,fly:.03,fz:.06,start:.9}))}return L}
-function flow(){var R=rng(41),L=[];for(var i=0;i<54;i++){var u=(i+.5)/54*2-1+(R()-.5)*.1,ph=R()*.9,c=[];for(var j=0;j<=12;j++){var t=j/12;c.push([-.12+t*1.24+u*.42*(1-t*.3)*.5,.02+t*.86-u*.62*(.6+.5*Math.sin(t*3))+Math.sin(t*8.4+ph)*.085,Math.cos(t*8.4+ph)*.06+(R()-.5)*.01])}L.push(tube(c,.034,{n:96,tip:.7,tw:(R()-.5)*1.8,fly:.04,k:2}))}return L}
-/* ---------- a shared studio canvas renders each figure, then hands it over ---------- */
-var studio=null,sCv=document.createElement('canvas'),figs=[];
-function zoom(f){var z=f.o.z||1;return [z,.5*(1-z),f.o.zy||0]}
-function addFig(host,o){var cv=document.createElement('canvas');cv.setAttribute('role','img');cv.setAttribute('aria-label',o.alt);host.insertBefore(cv,host.firstChild);cv.width=400;cv.height=Math.round(400*o.r);cv.style.aspectRatio='1/'+o.r;
-  var f={cv:cv,o:o,m:null,vis:false,A:SHADES[o.sh].p.slice(6),B:SHADES[o.sh].p.slice(6),dye:2,t0:0,live:0,sh:o.sh};figs.push(f);
-  cv.addEventListener('pointermove',function(e){if(RM||!f.m)return;var b=cv.getBoundingClientRect(),n=performance.now(),dt=Math.max(8,n-(f.pt||0)),Z=zoom(f),x=((e.clientX-b.left)/b.width-Z[1])/Z[0],y=((e.clientY-b.top)/b.width-Z[2])/Z[0];
-    if(dt<160&&f.px!=null){f.m.push(x,y,clamp((x-f.px)/dt*1000,-5,5)*.30,clamp((y-f.py)/dt*1000,-5,5)*.16,.20);f.live=n+2600;wake()}f.px=x;f.py=y;f.pt=n});
-  return f}
-function drawFig(f){var o=f.o,cv=f.cv,w=cv.clientWidth||400,D=Math.min(2,window.devicePixelRatio||1),W=Math.round(w*D),H=Math.round(w*o.r*D);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
-  if(!f.m){f.m=new Model(o.mk(),9);f.m.step(0,0,0)}
-  var x=cv.getContext('2d');x.setTransform(W,0,0,W,0,0);x.fillStyle=lg(x,.1,0,.8,o.r,[[0,o.bg[0]],[1,o.bg[1]]]);x.fillRect(0,0,1,o.r);
-  var Z=zoom(f),z=Z[0];function unit(){x.setTransform(W*z,0,0,W*z,W*Z[1],W*Z[2])}unit();f.cap=rgb(mix3(mix3(f.A[0],f.B[0],clamp(f.dye,0,1)),[20,8,14],.25));
-  function hair(l){if(!f.m.range[l][1])return;x.setTransform(1,0,0,1,0,0);if(studio){if(sCv.width<W||sCv.height<H){sCv.width=Math.max(sCv.width,W);sCv.height=Math.max(sCv.height,H)}
-      studio.draw(f.m,{w:w,h:w*o.r,dpr:D,V:[w*z,w*z,w*Z[1],w*Z[2]],px:Math.max(.9,Math.min(1.6,w*z/430)),zs:1/(w*z),se:w*.014,sa:Math.min(.2,(o.sa||2.2)/f.m.L),sp:o.sp,lay:l,A:f.A,B:f.B,dye:f.dye,ink:[25,8,20],H:o.H||[-.22,-.55,.80],shadow:l===1||!o.body});x.drawImage(sCv,0,0,W,H,0,0,W,H)}
-    else{x.setTransform(D,0,0,D,0,0);draw2D(x,f.m,[w*z,w*z,w*Z[1],w*Z[2]],SHADES[f.sh].p,l)}unit()}
-  if(o.under)o.under(x,f);hair(0);if(o.body)o.body(x);hair(1);if(o.top)o.top(x)}
-function dyeFig(f,i,wait){f.A=f.dye>=1?f.B:f.A;f.B=SHADES[i].p.slice(6);f.sh=i;f.t0=performance.now()+(wait||0);f.dye=RM?2:-.15;f.live=RM?0:f.t0+1700;if(RM&&f.vis)drawFig(f);else f.stale=true;wake()}
-function stepMore(now,dt){var busy=false;figs.forEach(function(f){if(!f.vis||!f.m)return;if(now<f.live){busy=true;if(f.dye<2){f.dye=clamp(-.15+(now-f.t0)/1400*1.4,-.15,2);if(f.dye>1.3)f.dye=2}f.m.step(dt,now/1000,0);drawFig(f)}else if(f.dye<2||f.stale){f.dye=2;f.stale=false;drawFig(f)}});
-  if(stepHairs(dt))busy=true;return busy}
-function resizeMore(){figs.forEach(function(f){if(f.m)drawFig(f)})}
-var figQ=[];function pump(){var f=figQ.shift();if(!f)return;drawFig(f);if(!RM&&!f.o.still){for(var i=0;i<f.m.L;i++)for(var j=1;j<S;j++)f.m.D[(i*S+j)*2]=j*j*.0009*(f.o.sway||1);f.live=performance.now()+2800;wake()}if(figQ.length)setTimeout(pump,30)}
-function watchFigs(){studio=Salon(sCv);if(studio){sCv.width=sCv.height=16}
-  if(!('IntersectionObserver' in window)){figs.forEach(function(f){f.vis=true;drawFig(f)});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){var f=figs.filter(function(q){return q.cv===e.target})[0];f.vis=e.isIntersecting;if(f.vis){if(!f.m){if(figQ.indexOf(f)<0){figQ.push(f);if(figQ.length===1)setTimeout(pump,10)}}else if(f.stale||f.dye<2)wake()}})},{rootMargin:'260px 0px'});figs.forEach(function(f){io.observe(f.cv)})}
+function stepMore(now,dt){return stepHairs(dt)}
 
 /* ---------- prices ---------- */
 var SV=[
@@ -733,9 +630,7 @@ var dSr=function(m){var h=Math.floor(m/60),r=m%60;return (h?h+(h>1?' hours ':' h
 ['mHair','mNails'].forEach(function(id,g){$('#'+id).innerHTML=SV.filter(function(s){return s.g===g}).map(function(s){return '<li><button type="button" class="mi" data-svc="'+s.id+'"><b>'+s.n+'</b><span aria-hidden="true">'+dur(s.m)+'</span><i>'+(s.f?'<small>from</small>':'')+(s.p?'$'+s.p:'Free')+'</i><span class="sr">, '+dSr(s.m)+'. Book this</span></button></li>'}).join('')});
 
 /* ---------- looks ---------- */
-var LO=[0,5,1,2,3,4];$('#lGrid').innerHTML=[LO.slice(0,2),LO.slice(2)].map(function(a,i){return '<div class="lcol l'+(i+1)+'">'+a.map(function(q){return LOOKS[q]}).map(function(l){var s=svc(l.s);return '<article class="lk-f"><div class="lk-c"><h3>'+l.n+'</h3><p>'+l.d+'. '+price(s).replace('f','F')+', '+dur(s.m)+'.</p><button type="button" class="lk" data-svc="'+s.id+'">Book it<span class="sr">: '+l.n+'</span></button></div></article>'}).join('')+(i?'':'<div class="pull"><p>Bring a photo. We’ll bring an opinion.</p><button type="button" class="btn" data-svc="cut">Book a cut <span class="ar" aria-hidden="true">→</span></button></div>')+'</div>'}).join('');
-var lookFigs=$$('.lk-f').map(function(el,i){var l=LOOKS[LO[i]],h=l.h||HD;return addFig(el,{r:l.r,bg:l.bg,mk:l.mk,sh:l.sh,z:l.z,zy:l.zy,sp:l.sp,alt:'Drawing of '+l.n.toLowerCase()+' from behind: '+l.d.toLowerCase(),under:function(x,f){bust(x,l.sk,l.cl,{H:l.r,y:h[1]+.2,sy:h[1]+(l.nk||(l.r<1?.32:.42)),cx:l.cx,neck:.12,dip:.03});backHead(x,h,l.sk,l.ears,f.cap)},top:l.top})});
-listeners.push(function(i){lookFigs.forEach(function(f,k){dyeFig(f,i,k*110)})});
+$('#lGrid').innerHTML=[LOOKS.slice(0,2),LOOKS.slice(2)].map(function(a,i){return '<div class="lcol l'+(i+1)+'">'+a.map(function(l){var s=svc(l.s),q='assets/look-'+l.f;return '<article class="lk-f"><img src="'+q+'.webp" srcset="'+q+'-s.webp 640w, '+q+'.webp '+l.w+'w" sizes="(max-width:759px) 74vw, 46vw" width="'+l.w+'" height="'+l.h+'" loading="lazy" alt="'+l.a+'"><div class="lk-c"><h3>'+l.n+'</h3><p>'+l.d+'. '+price(s).replace('f','F')+', '+dur(s.m)+'.</p><button type="button" class="lk" data-svc="'+s.id+'">Book it<span class="sr">: '+l.n+'</span></button></div></article>'}).join('')+(i?'':'<div class="pull"><p>Bring a photo. We’ll bring an opinion.</p><button type="button" class="btn" data-svc="cut">Book a cut <span class="ar" aria-hidden="true">→</span></button></div>')+'</div>'}).join('');
 
 /* ---------- nails: ten fingers, one pot of polish each ---------- */
 var POL=[['Bitten cherry','#7E0F22'],['Overslept coral','#E2583E'],['Clay','#BD6F55'],['Oat milk','#E9D6C3'],['First date','#D3376A'],['Aubergine','#3A1030'],['Pool day','#1F7A86'],['Moss','#66763A'],['Butter','#F0CE6B'],['Ink','#16141C']],
@@ -776,8 +671,7 @@ $('#hands').addEventListener('click',oneNail);$('#hands').addEventListener('keyd
 for(var nk=0;nk<10;nk++)paintNail(nk,true);nailSum();
 
 /* ---------- team ---------- */
-$('#tRow').innerHTML=TEAM.map(function(t,i){return '<article class="tm"><h3>'+t.n+'</h3><p><b>'+t.r+'.</b> '+t.d+'</p><p class="d">In '+t.w+'</p><button type="button" class="lk" data-who="'+i+'">Book with '+t.n+' →</button></article>'}).join('');
-$$('.tm').forEach(function(el,i){var t=TEAM[i];addFig(el,{r:t.ra,bg:t.bg,mk:t.mk,sh:t.sh,under:function(x,f){x.fillStyle=f.cap;x.beginPath();x.ellipse(.5,.45,.148,.205,0,0,7);x.fill()},body:t.body,top:t.top,z:t.z||1.34,zy:t.zy==null?-.15:t.zy,sp:t.sp||.8,alt:'Drawn portrait of '+t.n,sway:.6,H:[-.2,-.5,.84]})});
+$('#tRow').innerHTML=TEAM.map(function(t,i){return '<article class="tm"><img src="assets/team-'+t.n.toLowerCase()+'.webp" width="800" height="992" loading="lazy" alt="'+t.a+'"><h3>'+t.n+'</h3><p><b>'+t.r+'.</b> '+t.d+'</p><p class="d">In '+t.w+'</p><button type="button" class="lk" data-who="'+i+'">Book with '+t.n+' →</button></article>'}).join('');
 
 /* ---------- booking: the sentence on the left is the form ---------- */
 var OPEN={2:[10,18],3:[10,18],4:[10,20],5:[10,20],6:[9,17]},DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['January','February','March','April','May','June','July','August','September','October','November','December'],OFF=[[],[6],[2],[]];
@@ -795,11 +689,11 @@ function sayIt(){var s=bk.s&&svc(bk.s);setTxt($('#bl0'),s?s.s:'Something new');s
   $$('.bl').forEach(function(b,i){b.classList.toggle('no',[!s,bk.w==null,bk.t==null][i]);b.classList.toggle('now',!bk.done&&bk.step===i);b.disabled=bk.done||i>0&&!s||i>1&&bk.w==null});
   $('#bMeta').textContent=s?cost()+', '+dSr(mins()).trim()+(bk.t!=null?', done by '+tm(bk.t+mins()):'')+'.'+(bk.note?' Your set: '+bk.note+'.':''):'Three taps, then your name.'}
 function head(t,n){return '<div class="ph"><h3 tabindex="-1">'+t+'</h3><span>'+n+'</span></div>'}
-function pan(focus){var P=$('#bPan'),s=bk.s&&svc(bk.s),h='';
+function pan(focus){var P=$('#bPan'),s=bk.s&&svc(bk.s),h='';if(s)bk.g=s.g;else if(bk.w===3)bk.g=1;bk.g=bk.g||0;
   if(bk.done){h='<div class="done"><h3 tabindex="-1"></h3><dl><div><dt>What</dt><dd></dd></div><div><dt>Who</dt><dd></dd></div><div><dt>When</dt><dd></dd></div><div><dt>Price</dt><dd></dd></div></dl><p>On a live site, a text would reach your phone now, with a reminder the day before and a link to move it. This is a demo, so nothing was sent.</p><div class="acts"><button type="button" class="lk" id="bAgain">Start again</button><a class="lk" href="/preview-nw9vtf4u/#start">Want one like it? →</a></div></div>';P.innerHTML=h;
     $('h3',P).textContent='You’re in the book, '+bk.name+'.';var v=[s.n+(bk.x||bk.note?' ('+(bk.note||'')+')':''),bk.w<0?'Whoever’s free':TEAM[bk.w].n,DAYS[bk.d.getDay()]+', '+MON[bk.d.getMonth()]+' '+bk.d.getDate()+', '+tm(bk.t),cost()];$$('dd',P).forEach(function(d,i){d.textContent=v[i]});
     $('#bAgain').onclick=function(){bk={s:null,w:null,d:null,t:null,step:0,x:0,note:'',done:false};pan(true)}}
-  else if(bk.step===0){h=head('What are you in for?','1 of 4')+'<div class="bs-g">'+['Hair','Nails'].map(function(t,g){return '<div><h4>'+t+'</h4>'+SV.filter(function(q){return q.g===g}).map(function(q){return '<button type="button" class="bo" data-s="'+q.id+'" aria-pressed="'+(bk.s===q.id)+'"><span>'+q.n+'</span><small>'+price(q)+'</small></button>'}).join('')+'</div>'}).join('')+'</div>'}
+  else if(bk.step===0){h=head('What are you in for?','1 of 4')+'<div class="bs-t" role="group" aria-label="Show">'+['Hair','Nails'].map(function(t,g){return '<button type="button" data-g="'+g+'" aria-pressed="'+(g===bk.g)+'">'+t+'</button>'}).join('')+'</div><div class="bs-g" data-g="'+bk.g+'">'+['Hair','Nails'].map(function(t,g){return '<div><h4>'+t+'</h4>'+SV.filter(function(q){return q.g===g}).map(function(q){return '<button type="button" class="bo" data-s="'+q.id+'" aria-pressed="'+(bk.s===q.id)+'"><span>'+q.n+'</span><small>'+price(q)+'</small></button>'}).join('')+'</div>'}).join('')+'</div>'}
   else if(bk.step===1){h=head('Who with?','2 of 4')+[-1].concat(s.w).map(function(w){return '<button type="button" class="bo big" data-w="'+w+'" aria-pressed="'+(bk.w===w)+'"><b>'+(w<0?'Whoever’s free':TEAM[w].n)+'</b><span>'+(w<0?'The most times to choose from':TEAM[w].r)+'</span></button>'}).join('')+(bk.note?'<p class="b-note">Your set: '+bk.note+'.</p>':'')}
   else if(bk.step===2){var D=days(),col=svc(bk.s).c,any=D.filter(function(d){return slots(d).length});if(!bk.d||!slots(bk.d).length)bk.d=any[0]||D[0];
     h=head('When suits you?','3 of 4')+(col?'<p class="b-note" style="margin:0 0 14px">New to our colour, or over six months since the last one? You need a free patch test 48 hours before, so the first days are closed. Come by for it any time we’re open.</p><label class="ck" style="margin:0 0 18px"><input type="checkbox" id="bOld"'+(bk.old?' checked':'')+'> I had colour here in the last six months</label>':'')+'<div class="days" role="group" aria-label="Day">'+D.map(function(d,i){var n=slots(d).length;return '<button type="button" class="dy" data-d="'+i+'" '+(n?'':'disabled style="opacity:.35"')+' aria-pressed="'+(d.getTime()===bk.d.getTime())+'" aria-label="'+DAYS[d.getDay()]+' '+MON[d.getMonth()]+' '+d.getDate()+(n?', '+n+' times free':', full')+'"><span>'+DAYS[d.getDay()].slice(0,3)+'</span><b>'+d.getDate()+'</b><span>'+MON[d.getMonth()].slice(0,3)+'</span></button>'}).join('')+'</div><div id="bT2"></div><p class="b-note"><span class="ex">Example times</span> A live site would show the real gaps in your calendar. Later date, or a group? Call <a href="tel:+16135550164">(613) 555-0164</a>.</p>'}
@@ -809,6 +703,7 @@ function pan(focus){var P=$('#bPan'),s=bk.s&&svc(bk.s),h='';
   if(!RM&&P.animate&&focus)P.animate([{opacity:0,transform:'translateX(26px)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.7,.1,1)'})}
 function times(){var a=slots(bk.d),G=[['Morning',0,720],['Afternoon',720,1020],['Evening',1020,1440]];$('#bT2').innerHTML=G.map(function(g){var q=a.filter(function(m){return m>=g[1]&&m<g[2]});return q.length?'<div class="tg"><h4>'+g[0]+'</h4><div class="tts">'+q.map(function(m){return '<button type="button" class="tt" data-t="'+m+'" aria-pressed="'+(bk.t===m)+'">'+tm(m)+'</button>'}).join('')+'</div></div>':''}).join('')||'<p class="b-note">Nothing free in the next two weeks. Try someone else.</p>'}
 $('#bPan').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var q=b.dataset;
+  if(q.g){bk.g=+q.g;$('.bs-g').dataset.g=q.g;$$('.bs-t button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});return}
   if(q.s){if(bk.s!==q.s){bk.s=q.s;bk.x=0;bk.note='';bk.t=null;if(bk.w>=0&&bk.w!=null&&svc(q.s).w.indexOf(bk.w)<0)bk.w=null}bk.step=bk.w==null?1:2;pan(true)}
   else if(q.w){if(bk.w!==+q.w){bk.w=+q.w;bk.t=null}bk.step=2;pan(true)}
   else if(q.d){bk.d=days()[+q.d];bk.t=null;$$('.dy').forEach(function(x){x.setAttribute('aria-pressed',x===b)});times();sayIt()}
@@ -833,15 +728,7 @@ $$('.st').forEach(function(s){s.innerHTML=Array(6).join('<svg viewBox="0 0 20 20
 pan();
 
 /* ---------- feed ---------- */
-$('#fGrid').innerHTML=
- '<div class="ti x2" data-sw="0"><p style="color:#fff">Copper, two hours later.</p></div>'+
- '<div class="ti" style="background:var(--soft);color:var(--ink)"><p>Thursday, 2:30. Someone’s dentist appointment is your blowout.</p></div>'+
- '<div class="ti" style="background:#D3376A"><svg viewBox="0 0 200 200" id="fN" aria-hidden="true"></svg></div>'+
- '<div class="ti x2" data-sw="1"></div>'+
- '<div class="ti" style="background:#2F4A3B;color:#E8EDCD"><p class="up">A fringe is a decision, not a cry for help.</p></div>'+
- '<div class="ti" style="background:#D9A441"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-24 100 100)"><g fill="none" stroke="#2B1024" stroke-width="7"><ellipse cx="80" cy="158" rx="17" ry="22"/><ellipse cx="124" cy="158" rx="17" ry="22"/></g><path d="M88 138L118 16q6 60-14 104l-7 22zM116 138L84 16q-6 60 14 104l9 22z" fill="#2B1024"/><path d="M90 34L103 92" stroke="#fff" stroke-width="2.500" opacity=".6"/><circle cx="101.500" cy="106" r="4.500" fill="#D9A441"/></g></svg></div>';
-$('#fN').innerHTML=[[42,188,-16,0],[100,160,0,8],[158,188,16,5]].map(function(q,i){var f=nl.fin;nl.fin=i===1?2:0;var s='<g transform="translate('+q[0]+' '+q[1]+') rotate('+q[2]+')">'+nailArt(0,50,118,0,q[3],'f'+i)+'</g>';nl.fin=f;return s}).join('');
-$$('.ti[data-sw]').forEach(function(el,i){addFig(el,{r:1,bg:i?['#3B2036','#2C1428']:['#571C0D','#33100A'],mk:i?ringlets:flow,sp:.7,sh:i?1:0,alt:'',H:[.3,-.5,.8],top:i?null:function(x){x.fillStyle=lg(x,0,.62,0,1,[[0,'rgba(40,8,4,0)'],[1,'rgba(40,8,4,.88)']]);x.fillRect(0,.6,1,.4)}}).cv.setAttribute('aria-hidden','true')});
+$('#fGrid').innerHTML=['Colour going on under foils','A cut on dark curls','Red polish at the nail desk','A blow-dry with a round brush','Lightener brushed on by hand','Finished: a soft, wavy bob'].map(function(a,i){return '<div class="ti"><img src="assets/feed-'+(i+1)+'.webp" width="700" height="700" loading="lazy" alt="'+a+'"></div>'}).join('');
 
 /* ---------- hours ---------- */
 (function(){var t=new Date().getDay(),f=function(h){return h>12?h-12:h};$('#hrs').innerHTML=[2,3,4,5,6,0,1].map(function(d){var o=OPEN[d];return '<div'+(d===t?' class="td"':'')+'><dt>'+DAYS[d]+(d===t?' (today)':'')+'</dt><dd>'+(o?f(o[0])+' am to '+f(o[1])+' pm':'Closed')+'</dd></div>'}).join('')})();
@@ -890,7 +777,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(es){heroOn
 function boot(){
   applyPal();try{HS=Salon(hc)}catch(e){HS=null}if(HS)root.classList.add('gl');sizeHero();
   if(!RM){for(var i=0;i<HM.L;i++)for(var j=1;j<S;j++){HM.D[(i*S+j)*2]=-j*16;HM.D[(i*S+j)*2+1]=-j*(hW<760?22:34)}hA=[[120,96,104],[190,160,160],[230,206,200],[255,255,255]];hDye=-.15;hT0=performance.now()+150}
-  watchFigs();fitSel();drawHero();wake();$('#pre').classList.add('out')}
+  fitSel();drawHero();wake();$('#pre').classList.add('out')}
 /* the headline is measured, so wait for its real font (briefly), and measure again if it turns up late */
 var started=false,FF=function(){return document.fonts&&document.fonts.load?document.fonts.load("italic 700 200px 'Bodoni Moda'",'Swing it.'):Promise.resolve([1])};
 function whenFont(cb,n){FF().then(function(f){if(f&&f.length||n>24)cb();else setTimeout(function(){whenFont(cb,n+1)},50)},cb)}
@@ -898,7 +785,7 @@ function go(){if(!started){started=true;boot()}}
 function again(){if(!started)return;sizeHero();drawHero();fitSel()}
 setTimeout(function(){whenFont(go,0)},RM?0:420);setTimeout(function(){if(!started)go()},1400);
 if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',function(e){if([].some.call(e.fontfaces||[],function(f){return /Bodoni/.test(f.family)&&f.style==='italic'}))again()});
-hc.addEventListener('webglcontextlost',function(e){e.preventDefault();HS=null;root.classList.remove('gl');hc.style.display='none'});sCv.addEventListener('webglcontextlost',function(e){e.preventDefault();studio=null});
+hc.addEventListener('webglcontextlost',function(e){e.preventDefault();HS=null;root.classList.remove('gl');hc.style.display='none'});
 var rz,lw=innerWidth,lh=innerHeight;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(innerWidth===lw&&Math.abs(innerHeight-lh)<130&&innerWidth<981)return;lw=innerWidth;lh=innerHeight;if(started){sizeHero();drawHero();if(typeof resizeMore==='function')resizeMore()}},160)});
 })();
 </script>
