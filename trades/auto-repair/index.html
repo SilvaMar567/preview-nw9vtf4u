@@ -17,9 +17,9 @@
 <meta name="theme-color" content="#121110">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Inter:wght@400&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Inter:wght@400&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Inter:wght@400&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Inter:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Inter:wght@400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Inter:wght@400&display=swap"></noscript>
 <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
 <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js">
 <link rel="preload" as="script" href="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js">
@@ -28,8 +28,8 @@
 :root{
   --dk:#121110; --dk2:#1A1816; --dk3:#23201D; --pp:#EDE9E1; --pp2:#E4DFD4; --pink:#1B1917; --mu:#8C857A; --mu2:#6E685F;
   --red:#D94B3B; --grn:#6FA36B; --amb:#E0A83A;
-  --hd:rgba(237,233,225,.12); --hd2:rgba(237,233,225,.22); --hp:rgba(27,25,23,.14); --hp2:rgba(27,25,23,.28);
-  --f-d:'Barlow Condensed','Arial Narrow',system-ui,sans-serif; --f-t:'Barlow',system-ui,sans-serif; --f-m:'JetBrains Mono',ui-monospace,monospace;
+  --hd:rgb(var(--i3)/.12); --hd2:rgb(var(--i3)/.22); --hp:rgba(27,25,23,.14); --hp2:rgba(27,25,23,.28);
+  --f-d:'Barlow Condensed','Arial Narrow',system-ui,sans-serif; --f-t:'Barlow',system-ui,sans-serif; --f-m:'Barlow',system-ui,sans-serif;--i3:237 233 225;
   --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px; --s7:160px;
   --gut:clamp(18px,4vw,56px); --ease:cubic-bezier(.2,.8,.2,1);
 }
@@ -41,7 +41,7 @@ a{color:inherit}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--amb);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mono{font:500 11px/1.4 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.mono{font:500 14.5px/1.4 var(--f-m);letter-spacing:0;text-transform:none;color:var(--mu)}
 .wrap{padding:0 var(--gut);max-width:1560px;margin:0 auto}
 h1,h2,h3{font-family:var(--f-d);text-transform:uppercase;margin:0;font-weight:700}
 h2{font-size:clamp(44px,6.2vw,104px);line-height:.88;letter-spacing:-.01em}
@@ -52,7 +52,7 @@ p{margin:0}
 .cbar{height:34px;background:#0D0C0B;color:#EDE6DA;font:400 12px/1 'Inter',sans-serif;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gut);position:relative;z-index:6}
 .cbar-l{display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cdot{width:6px;height:6px;border-radius:50%;background:#C9A25B;flex:none}
-.clab{font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#C9A25B}
+.clab{font:500 14.5px/1 'JetBrains Mono',monospace;letter-spacing:0;text-transform:none;color:#C9A25B}
 .cbar a{text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(237,230,218,.3);padding-bottom:1px}
 .cbar a:hover{border-color:#EDE6DA}
 .cs{display:none}
@@ -73,11 +73,11 @@ p{margin:0}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 26px/1 var(--f-d);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
 .logo svg{width:34px;height:34px;flex:none}
 .nav{display:flex;align-items:center;gap:28px}
-.nav a.l{font:600 15px/1 var(--f-d);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:rgba(237,233,225,.75);position:relative;padding:6px 0;transition:color .3s}
+.nav a.l{font:600 15px/1 var(--f-d);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:rgb(var(--i3)/.75);position:relative;padding:6px 0;transition:color .3s}
 .nav a.l:hover{color:var(--pp)}
 .nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .nav a.l:hover::after{transform:scaleX(1)}
-.open{display:flex;align-items:center;gap:8px;font:500 11px/1 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
+.open{display:flex;align-items:center;gap:8px;font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:var(--mu);white-space:nowrap}
 .hd .btn{white-space:nowrap}
 @media (max-width:340px){.sheet-wrap{overflow-x:clip}}
 .open i{width:8px;height:8px;border-radius:50%;background:var(--grn)}
@@ -102,7 +102,7 @@ h1{font-size:clamp(66px,9.4vw,168px);line-height:.82;letter-spacing:-.015em;marg
 h1 .ln{display:block;overflow:hidden;padding-top:.04em}
 h1 .ln>span{display:inline-block}
 h1 .r{color:var(--red)}
-.h-sub{max-width:400px;font-size:clamp(17px,1.3vw,19px);color:rgba(237,233,225,.8);margin-bottom:var(--s4)}
+.h-sub{max-width:400px;font-size:clamp(17px,1.3vw,19px);color:rgb(var(--i3)/.8);margin-bottom:var(--s4)}
 .h-cta{display:flex;gap:12px;flex-wrap:wrap}
 .h-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:var(--s5)}
 .h-meta div{border-top:2px solid var(--pp);padding-top:10px;min-width:120px}
@@ -115,8 +115,8 @@ h1 .r{color:var(--red)}
 .ticket .tt{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--pink);padding-bottom:8px;margin-bottom:6px}
 .ticket .tt b{font:700 24px/1 var(--f-d);text-transform:uppercase}
 .ticket .mono{color:var(--mu2)}
-.trow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--hp2);font:500 12px/1.3 var(--f-m);letter-spacing:.04em}
-.trow span:first-child{color:var(--mu2);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px}
+.trow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--hp2);font:500 14.5px/1.3 var(--f-m);letter-spacing:0}
+.trow span:first-child{color:var(--mu2);text-transform:uppercase;letter-spacing:.1em;font-size:14px}
 .ticket .sig{margin-top:12px;display:flex;justify-content:space-between;align-items:flex-end}
 .ticket .sig svg{width:110px;height:34px}
 .stamp{font:700 15px/1 var(--f-d);letter-spacing:.12em;text-transform:uppercase;color:var(--grn);border:2px solid var(--grn);padding:5px 8px;transform:rotate(-8deg);border-radius:3px}
@@ -158,7 +158,7 @@ h1 .r{color:var(--red)}
 .carbox{padding:clamp(20px,3vw,44px);border-right:1px solid var(--hp2);position:relative;display:flex;flex-direction:column}
 .carbox .car{margin:auto 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--s3)}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--hp2);background:transparent;font:500 11px/1 var(--f-m);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .25s,color .25s,border-color .25s;color:var(--pink)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--hp2);background:transparent;font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;cursor:pointer;border-radius:2px;transition:background .25s,color .25s,border-color .25s;color:var(--pink)}
 .chip i,.dot{width:9px;height:9px;flex:none;display:inline-block}
 .chip:hover{border-color:var(--pink)}
 .chip[aria-pressed="true"]{background:var(--pink);color:var(--pp);border-color:var(--pink)}
@@ -175,7 +175,7 @@ h1 .r{color:var(--red)}
 .hs[data-v="u"]{--c:var(--red)}.hs[data-v="s"]{--c:var(--amb)}.hs[data-v="g"]{--c:var(--grn)}
 .hs:hover::before,.hs[aria-pressed="true"]::before{transform:scale(1.35)}
 .hs[aria-pressed="true"]::after{animation:none;opacity:1;transform:scale(1)}
-.hs .lbl{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) translateY(4px);white-space:nowrap;background:var(--pink);color:var(--pp);font:500 10px/1 var(--f-m);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.hs .lbl{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) translateY(4px);white-space:nowrap;background:var(--pink);color:var(--pp);font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;padding:6px 8px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
 .hs:hover .lbl,.hs:focus-visible .lbl,.hs[aria-pressed="true"] .lbl{opacity:1;transform:translateX(-50%)}
 @keyframes ring{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
 .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:var(--s3)}
@@ -186,10 +186,10 @@ h1 .r{color:var(--red)}
 .card h3{font-size:clamp(34px,3.2vw,52px);line-height:.9}
 .cph{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(150deg,#3a352f,#1d1b18 70%)}
 .cph::before{content:"";position:absolute;inset:0;opacity:.4;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.cph::after{content:attr(data-cap);position:absolute;left:12px;bottom:10px;font:500 10px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:rgba(237,233,225,.6)}
+.cph::after{content:attr(data-cap);position:absolute;left:12px;bottom:10px;font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:rgb(var(--i3)/.6)}
 .cph:has(img)::after{content:none} /* the filename caption is only for a photo that failed to load */
 .cph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.cph .meas{position:absolute;z-index:2;right:10px;top:10px;background:var(--pp);color:var(--pink);font:500 11px/1.3 var(--f-m);letter-spacing:.04em;padding:7px 9px;border-left:3px solid var(--c,var(--red))}
+.cph .meas{position:absolute;z-index:2;right:10px;top:10px;background:var(--pp);color:var(--pink);font:500 14.5px/1.3 var(--f-m);letter-spacing:0;padding:7px 9px;border-left:3px solid var(--c,var(--red))}
 .cph .circ{position:absolute;z-index:2;left:45%;top:49%;width:15%;height:48%;border:2px solid var(--c,var(--red));border-radius:50%;transform:translate(-50%,-50%) rotate(-8deg)}
 .note{font-size:17px;line-height:1.5;min-height:4.5em}
 .note b{font-weight:600}
@@ -203,20 +203,20 @@ h1 .r{color:var(--red)}
 .ap button[aria-pressed="true"].no{background:var(--pink);color:var(--pp)}
 .ap button:disabled{opacity:.4;cursor:default}
 .totbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:center;border-top:2px solid var(--pink);padding:18px clamp(20px,3vw,44px) 26px;background:var(--pp2)}
-.lines{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 12px/1.4 var(--f-m);letter-spacing:.04em}
+.lines{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 14.5px/1.4 var(--f-m);letter-spacing:0}
 .lines span{display:inline-flex;align-items:center;gap:7px}
 .lines span.ok{text-decoration:none;font-weight:500}
 .lines span.off{color:var(--mu2);text-decoration:line-through}
 .tot{text-align:right}
 .tot b{display:block;font:700 clamp(40px,4.4vw,64px)/.9 var(--f-d);font-variant-numeric:tabular-nums}
-.ex{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid currentColor;border-radius:2px;font:500 9.5px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;opacity:.7;white-space:nowrap}
+.ex{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid currentColor;border-radius:2px;font:500 12px/1 var(--f-m);letter-spacing:0;text-transform:none;opacity:.7;white-space:nowrap}
 @media (max-width:900px){
   .ins{grid-template-columns:minmax(0,1fr)}
   .carbox{border-right:0;border-bottom:1px solid var(--hp2);padding:20px 6px}.note{min-height:7.5em}.carbox .chips,.carbox .legend{padding:0 8px}
   .hs{width:24px;height:24px;margin:-12px 0 0 -12px}.hs .lbl{display:none}.hs::before{inset:6px}
   .totbar{grid-template-columns:minmax(0,1fr)}
   .tot{text-align:left}
-  .chips{gap:5px}.chip{padding:7px 8px;font-size:10px}
+  .chips{gap:5px}.chip{padding:7px 8px;font-size:14px}
 }
 
 /* promise */
@@ -229,7 +229,7 @@ h1 .r{color:var(--red)}
 .steps .n{font:700 46px/.8 var(--f-d);color:var(--dk3);-webkit-text-stroke:1px var(--mu);transition:color .5s,-webkit-text-stroke-color .5s}
 .steps li.on .n{color:var(--red);-webkit-text-stroke-color:var(--red)}
 .steps h3{margin-bottom:6px}
-.steps p{color:rgba(237,233,225,.72)}
+.steps p{color:rgb(var(--i3)/.72)}
 .phone{position:sticky;top:30px;width:min(380px,100%);margin-left:auto;background:#0b0a09;border:1px solid var(--hd2);border-radius:38px;padding:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
 .screen{background:var(--dk2);border-radius:28px;padding:18px 14px 20px;min-height:560px;display:flex;flex-direction:column}
 .sc-h{display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:14px;border-bottom:1px solid var(--hd);margin-bottom:14px}
@@ -258,10 +258,10 @@ h1 .r{color:var(--red)}
 .bi{display:flex;align-items:baseline;gap:10px;padding:9px 0;font:600 clamp(19px,1.7vw,25px)/1.1 var(--f-d);text-transform:uppercase;letter-spacing:.04em;color:#F3F0E8}
 .bi .dots{flex:1;border-bottom:2px dotted rgba(243,240,232,.25);transform:translateY(-5px);min-width:20px}
 .bi .pr{font-family:var(--f-m);font-weight:500;font-size:clamp(15px,1.3vw,19px);letter-spacing:0;font-variant-numeric:tabular-nums}
-.bi small{display:block;font:400 12px/1.3 var(--f-t);text-transform:none;letter-spacing:0;color:var(--mu);margin-top:3px}
+.bi small{display:block;font:400 14.5px/1.3 var(--f-t);text-transform:none;letter-spacing:0;color:var(--mu);margin-top:3px}
 .bi>span:first-child{max-width:70%}
 .bfoot{display:flex;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(243,240,232,.12);flex-wrap:wrap;color:var(--mu)}
-.why p{color:rgba(237,233,225,.75);margin-top:var(--s3);max-width:420px}
+.why p{color:rgb(var(--i3)/.75);margin-top:var(--s3);max-width:420px}
 .why ul{list-style:none;padding:0;margin:var(--s4) 0 0}
 .why li{padding:14px 0;border-top:1px solid var(--hd);display:flex;gap:14px;align-items:baseline}
 .why li b{font:700 20px/1 var(--f-d);color:var(--red);min-width:30px}
@@ -305,7 +305,7 @@ h1 .r{color:var(--red)}
 .slip{background:var(--pp);color:var(--pink);padding:26px 24px 22px;position:relative;box-shadow:0 24px 40px -22px rgba(0,0,0,.8)}
 .slip::before{content:"";position:absolute;top:10px;left:18px;width:22px;height:5px;border:1.5px solid #8f897f;border-bottom:0}
 .slip q{display:block;font:500 clamp(18px,1.5vw,22px)/1.4 var(--f-t);quotes:"\201C" "\201D";margin:12px 0 18px}
-.slip .who{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px dashed var(--hp2);padding-top:12px;font:500 11px/1.4 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--mu2)}
+.slip .who{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px dashed var(--hp2);padding-top:12px;font:500 14.5px/1.4 var(--f-m);letter-spacing:0;text-transform:none;color:var(--mu2)}
 .slip .who b{color:var(--pink);font-weight:500}
 .st{display:inline-flex;gap:2px}
 .st i{width:10px;height:10px;background:var(--red);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
@@ -327,16 +327,16 @@ h1 .r{color:var(--red)}
 .opts input:checked+label{background:var(--pink);color:var(--pp);border-color:var(--pink)}
 .opts input:focus-visible+label{outline:2px solid var(--red);outline-offset:2px}
 .opts input:disabled+label{opacity:.35;cursor:not-allowed;text-decoration:line-through}
-.opts label small{display:block;font:500 10px/1 var(--f-m);letter-spacing:.08em;margin-top:5px;opacity:.7}
+.opts label small{display:block;font:500 14.5px/1 var(--f-m);letter-spacing:0;margin-top:5px;opacity:.7}
 .inp{width:100%;border:0;border-bottom:1.5px solid var(--hp2);background:transparent;padding:12px 0;font-size:17px;color:var(--pink);border-radius:0}
 .inp:focus{outline:none;border-color:var(--red)}
 .inp::placeholder{color:#9a9388}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .conf{padding:clamp(20px,3vw,44px);display:flex;flex-direction:column;gap:14px;background:var(--pp2);position:relative;overflow:hidden}
 .conf .big{font:700 clamp(36px,3.6vw,56px)/.9 var(--f-d);text-transform:uppercase}
-.crow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--hp2);font:500 13px/1.3 var(--f-m)}
+.crow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--hp2);font:500 14.5px/1.3 var(--f-m)}
 .crow span:last-child{text-align:right;min-width:0;overflow-wrap:anywhere}
-.crow span:first-child{flex:none;color:var(--mu2);text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.crow span:first-child{flex:none;color:var(--mu2);text-transform:uppercase;letter-spacing:.1em;font-size:14px}
 .bstamp{text-transform:uppercase;position:absolute;right:20px;top:14px;font:700 23px/1 var(--f-d);letter-spacing:.12em;color:var(--red);border:3px solid var(--red);padding:6px 10px;border-radius:4px;transform:rotate(-5deg) scale(2.2);opacity:0;pointer-events:none}
 .bstamp.on{animation:stamp .5s cubic-bezier(.3,1.6,.5,1) forwards}
 @keyframes stamp{to{opacity:.9;transform:rotate(-5deg) scale(1)}}
@@ -358,7 +358,7 @@ h1 .r{color:var(--red)}
 .faq summary i::after{transform:rotate(90deg)}
 .faq details[open] summary i{background:var(--red);border-color:var(--red)}
 .faq details[open] summary i::after{transform:rotate(0)}
-.faq .a p{padding:0 0 24px;max-width:640px;color:rgba(237,233,225,.75)}
+.faq .a p{padding:0 0 24px;max-width:640px;color:rgb(var(--i3)/.75)}
 @media (max-width:900px){.faqg{grid-template-columns:minmax(0,1fr);gap:var(--s4)}}
 
 /* close + area */
@@ -368,18 +368,18 @@ h1 .r{color:var(--red)}
 .close h2 span{color:var(--red)}
 .area{columns:2;column-gap:var(--s4);margin-top:var(--s3)}
 .area div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--hd);font:600 19px/1.2 var(--f-d);text-transform:uppercase;letter-spacing:.04em;break-inside:avoid}
-.area div span{font:500 11px/1.6 var(--f-m);letter-spacing:.06em;color:var(--mu)}
-footer{background:#0b0a09;padding:var(--s4) 0 calc(var(--s4) + env(safe-area-inset-bottom));font-size:15px;color:rgba(237,233,225,.7)}
+.area div span{font:500 14.5px/1.6 var(--f-m);letter-spacing:0;color:var(--mu)}
+footer{background:#0b0a09;padding:var(--s4) 0 calc(var(--s4) + env(safe-area-inset-bottom));font-size:15px;color:rgb(var(--i3)/.7)}
 .ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:var(--s3)}
 .ft a{text-decoration:none;border-bottom:1px solid var(--hd2)}
 .ft a:hover{color:var(--pp)}
-.fine{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--hd);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 11px/1.6 var(--f-m);letter-spacing:.06em;color:var(--mu)}
+.fine{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--hd);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 14.5px/1.6 var(--f-m);letter-spacing:0;color:var(--mu)}
 @media (max-width:900px){.close-g{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:1fr 1fr}}
 
 .sec{padding:var(--s6) 0}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);margin-bottom:var(--s5);flex-wrap:wrap}
 .sh .mono{display:block;margin-bottom:16px}
-.sh p{max-width:420px;color:rgba(237,233,225,.75)}
+.sh p{max-width:420px;color:rgb(var(--i3)/.75)}
 
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;padding:10px 10px calc(10px + env(safe-area-inset-bottom));gap:8px;background:rgba(18,17,16,.94);border-top:1px solid var(--hd);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .5s var(--ease)}
 .mbar.on{transform:none}
@@ -390,7 +390,7 @@ footer{background:#0b0a09;padding:var(--s4) 0 calc(var(--s4) + env(safe-area-ins
 /* ===== round 2 ===== */
 body{transition:none}
 /* rating line beside every quote button */
-.rl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 0;font:500 11px/1.3 var(--f-m);letter-spacing:.06em;color:var(--mu)}
+.rl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 0;font:500 14.5px/1.3 var(--f-m);letter-spacing:0;color:var(--mu)}
 .rl b{font:700 15px/1 var(--f-d);letter-spacing:.04em;color:var(--pp)}
 .rl .st i{width:9px;height:9px}
 .rl .ex{opacity:.6}
@@ -426,11 +426,11 @@ body{transition:none}
 .qnote{font-size:14px;line-height:1.4;color:#4a453e;margin-top:12px;min-height:0}
 .qf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px}
 .qfl label{display:block}
-.qf .wide{grid-column:1/-1}.qwhen{margin:0;font-size:13px;line-height:1.4;color:var(--mu2)}.qnote a{white-space:nowrap}
+.qf .wide{grid-column:1/-1}.qwhen{margin:0;font-size:14.5px;line-height:1.4;color:var(--mu2)}.qnote a{white-space:nowrap}
 .qfl .inp{padding:9px 0 7px;font-size:16px}
 .qfl .inp[aria-invalid="true"]{border-color:var(--red)}
-.qmsg{display:block;font:500 11px/1.35 var(--f-m);letter-spacing:.02em;color:#A33A2D;min-height:15px;margin-top:4px}
-.qerr{font:500 11.5px/1.4 var(--f-m);color:#A33A2D;margin-top:10px;min-height:0}
+.qmsg{display:block;font:500 14.5px/1.35 var(--f-m);letter-spacing:0;color:#A33A2D;min-height:15px;margin-top:4px}
+.qerr{font:500 14.5px/1.4 var(--f-m);color:#A33A2D;margin-top:10px;min-height:0}
 .qerr:empty{display:none}
 .qc-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
 .qback{background:none;border:0;padding:12px 2px;font:600 14px/1 var(--f-d);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--mu2);transition:color .2s}
@@ -451,14 +451,14 @@ body{transition:none}
 @keyframes stamp2{from{opacity:0;transform:rotate(-8deg) scale(2.2)}to{opacity:.9;transform:rotate(-8deg) scale(1)}}
 .slots{display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap}
 .slots span{flex:1;min-width:130px;border:1px solid var(--hp2);padding:9px 10px;font:600 15px/1.1 var(--f-d);text-transform:uppercase;letter-spacing:.05em}
-.slots small{display:block;font:500 10px/1 var(--f-m);letter-spacing:.1em;color:var(--mu2);margin-bottom:5px}
+.slots small{display:block;font:500 14.5px/1 var(--f-m);letter-spacing:0;color:var(--mu2);margin-bottom:5px}
 .qrec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px}.qrec .trow{padding:6px 0;flex-direction:column;gap:3px;justify-content:flex-start;min-width:0}.qrec .trow span:last-child{overflow-wrap:anywhere}.qrec .trow:nth-child(5){grid-column:1/-1}
 .qdone{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
 .qedit{background:none;border:0;border-bottom:1.5px solid var(--hp2);margin-top:12px;padding:0 0 2px;font:600 14px/1.2 var(--f-d);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--pink)}
 .qedit:hover{color:var(--red)}
 .qmore{display:inline-block;margin-top:12px;font:600 14px/1.2 var(--f-d);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1.5px solid var(--red);padding-bottom:2px}
 .qmore:hover{color:var(--red)}
-.demo{margin-top:14px;padding-top:10px;border-top:1px dashed var(--hp2);font:400 12px/1.45 'Inter',sans-serif;color:var(--mu2)}
+.demo{margin-top:14px;padding-top:10px;border-top:1px dashed var(--hp2);font:400 14.5px/1.45 'Inter',sans-serif;color:var(--mu2)}
 .demo a{color:var(--pink);text-decoration:none;border-bottom:1px solid var(--hp2);white-space:nowrap}
 .demo a:hover{border-color:var(--pink)}
 .h-l .rl{margin-top:16px}
@@ -484,8 +484,8 @@ body{transition:none}
 #noise{padding:var(--s6) 0}
 .nz-g{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(28px,4vw,72px);align-items:end;margin-top:var(--s4)}
 .sym{list-style:none;margin:0;padding:0;border-top:1px solid var(--hd2)}
-.sym button{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) 14px;align-items:center;gap:10px;padding:17px 4px;background:none;border:0;border-bottom:1px solid var(--hd);cursor:pointer;text-align:left;color:rgba(237,233,225,.62);transition:color .3s,padding .45s var(--ease)}
-.sym .si{font:500 11px/1 var(--f-m);letter-spacing:.1em}
+.sym button{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) 14px;align-items:center;gap:10px;padding:17px 4px;background:none;border:0;border-bottom:1px solid var(--hd);cursor:pointer;text-align:left;color:rgb(var(--i3)/.62);transition:color .3s,padding .45s var(--ease)}
+.sym .si{font:500 14.5px/1 var(--f-m);letter-spacing:0}
 .sym .sn{font:600 clamp(21px,1.75vw,27px)/1.05 var(--f-d);text-transform:uppercase;letter-spacing:.02em}
 .sym .sd{width:10px;height:10px;border-radius:50%;background:var(--c);opacity:0;transform:scale(.4);transition:opacity .3s,transform .45s var(--ease)}
 .sym button:hover{color:var(--pp)}
@@ -495,20 +495,20 @@ body{transition:none}
 .nz-stage{position:relative}
 .nzcar{position:relative;width:100%;aspect-ratio:1000/430}
 .nzcar svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.nzcar .ol{fill:none;stroke:rgba(237,233,225,.88);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.nzcar .thin{fill:none;stroke:rgba(237,233,225,.55);stroke-width:1.1;stroke-linecap:round}
-.nzcar .xr{fill:none;stroke:rgba(237,233,225,.24);stroke-width:1.2;stroke-dasharray:4 4;transition:stroke .5s}
+.nzcar .ol{fill:none;stroke:rgb(var(--i3)/.88);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.nzcar .thin{fill:none;stroke:rgb(var(--i3)/.55);stroke-width:1.1;stroke-linecap:round}
+.nzcar .xr{fill:none;stroke:rgb(var(--i3)/.24);stroke-width:1.2;stroke-dasharray:4 4;transition:stroke .5s}
 .nzcar .xr.on{stroke:var(--zc,var(--red));stroke-dasharray:none;stroke-width:2}
 .nzcar .hl{transition:opacity .6s}
 .nzring{fill:none;stroke:var(--zc,var(--red));stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:nzr 2.6s cubic-bezier(.2,.6,.3,1) infinite;opacity:0}
 .nzring:nth-of-type(2){animation-delay:.85s}.nzring:nth-of-type(3){animation-delay:1.7s}
 @keyframes nzr{0%{opacity:.75;transform:scale(.35)}100%{opacity:0;transform:scale(1.7)}}
-.nzlab{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;background:var(--pp);color:var(--pink);font:500 10.5px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;border-left:3px solid var(--zc,var(--red))}
+.nzlab{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;background:var(--pp);color:var(--pink);font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;padding:7px 9px;border-left:3px solid var(--zc,var(--red))}
 .scope{margin-top:var(--s3);border:1px solid var(--hd2);background:#0d0e0d;position:relative}
 .scope canvas{display:block;width:100%;height:92px}
 .scope-h{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-bottom:1px solid var(--hd)}
-.scope-h .mono{font-size:10px}
-.scope .flat{position:absolute;left:12px;right:12px;bottom:12px;font:500 11px/1.3 var(--f-m);letter-spacing:.06em;color:var(--mu);opacity:0;transition:opacity .4s;text-align:center}
+.scope-h .mono{font-size:14px}
+.scope .flat{position:absolute;left:12px;right:12px;bottom:12px;font:500 14.5px/1.3 var(--f-m);letter-spacing:0;color:var(--mu);opacity:0;transition:opacity .4s;text-align:center}
 .scope .flat.on{opacity:1}
 .dx{margin-top:var(--s5);position:relative;background:var(--pp);color:var(--pink);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.95fr) auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 .dx>div{padding:26px clamp(18px,2vw,30px) 24px;border-left:1px solid var(--hp2);display:flex;flex-direction:column;gap:10px}
@@ -522,13 +522,13 @@ body{transition:none}
 .dx .act{justify-content:center;align-items:flex-start}
 .dx .act .rl{margin-top:2px}
 @media (max-width:1100px){.dx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dx>div:nth-of-type(3){border-left:0}.dx>div:nth-of-type(n+3){border-top:1px solid var(--hp2)}}
-@media (max-width:900px){.nz-g{grid-template-columns:minmax(0,1fr);gap:22px}.nz-stage{order:-1}.scope{margin-top:14px}.sym{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:0}.sym button{grid-template-columns:22px minmax(0,1fr);gap:6px;padding:11px 10px;height:100%;border:1px solid var(--hd2);border-radius:2px}.sym .sd{display:none}.sym .sn{font-size:16px;line-height:1.05}.sym button[aria-checked="true"]{padding-left:10px;border-color:var(--c);box-shadow:inset 3px 0 0 var(--c);background:rgba(237,233,225,.04)}.dx{margin-top:var(--s4)}}
-@media (max-width:620px){.dx{grid-template-columns:minmax(0,1fr)}.dx>div{border-left:0;border-top:1px solid var(--hp2)}.dx>div:first-of-type{border-top:0}.nzlab{font-size:9.5px;padding:6px 7px}}
+@media (max-width:900px){.nz-g{grid-template-columns:minmax(0,1fr);gap:22px}.nz-stage{order:-1}.scope{margin-top:14px}.sym{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:0}.sym button{grid-template-columns:22px minmax(0,1fr);gap:6px;padding:11px 10px;height:100%;border:1px solid var(--hd2);border-radius:2px}.sym .sd{display:none}.sym .sn{font-size:16px;line-height:1.05}.sym button[aria-checked="true"]{padding-left:10px;border-color:var(--c);box-shadow:inset 3px 0 0 var(--c);background:rgb(var(--i3)/.04)}.dx{margin-top:var(--s4)}}
+@media (max-width:620px){.dx{grid-template-columns:minmax(0,1fr)}.dx>div{border-left:0;border-top:1px solid var(--hp2)}.dx>div:first-of-type{border-top:0}.nzlab{font-size:14px;padding:6px 7px}}
 
 /* before / after */
 .ba-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,90px);align-items:center;margin-top:var(--s6)}
 .ba-g h3{font-size:clamp(40px,4.4vw,72px);line-height:.88;margin:14px 0 18px}
-.ba-g p{color:rgba(237,233,225,.75);max-width:420px}
+.ba-g p{color:rgb(var(--i3)/.75);max-width:420px}
 .ba-meas{display:grid;grid-template-columns:1fr 1fr;margin-top:var(--s4);border-top:2px solid var(--pp)}
 .ba-meas div{padding:14px 14px 0 0}
 .ba-meas div+div{padding-left:16px;border-left:1px solid var(--hd2)}
@@ -544,7 +544,7 @@ body{transition:none}
 .ba-h i{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--pp);box-shadow:0 6px 18px rgba(0,0,0,.4);display:grid;place-items:center;transition:transform .25s var(--ease)}
 .ba:active .ba-h i,.ba.drag .ba-h i{transform:scale(.92)}
 .ba-h svg{width:22px;height:22px}
-.ba-l{position:absolute;top:12px;z-index:4;background:var(--pink);color:var(--pp);font:500 10.5px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;pointer-events:none}
+.ba-l{position:absolute;top:12px;z-index:4;background:var(--pink);color:var(--pp);font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;padding:7px 9px;pointer-events:none}
 .ba-l{transition:opacity .25s}.ba-l.off{opacity:0}
 .ba-l.b{left:12px;border-left:3px solid var(--red)}.ba-l.a{right:12px;border-left:3px solid var(--grn)}
 .ba-cap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;color:var(--pink)}
@@ -571,12 +571,12 @@ body{transition:none}
 .jd:focus-visible{outline:2px solid var(--red);outline-offset:0}
 .jd[data-c="b"]{--c:var(--red)}.jd[data-c="t"]{--c:var(--amb)}.jd[data-c="m"]{--c:var(--pink)}
 .shop{position:absolute;transform:translate(-7px,-50%);pointer-events:none;z-index:1;display:flex;align-items:center;gap:6px}
-.shop b{display:block;background:var(--red);color:#fff;font:700 13px/1 var(--f-d);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;white-space:nowrap}
+.shop b{display:block;background:var(--red);color:#fff;font:700 14.5px/1 var(--f-d);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;white-space:nowrap}
 .shop::before{content:"";width:14px;height:14px;background:var(--red);box-shadow:0 0 0 3px var(--pp);flex:none}
 .mtip{position:absolute;z-index:5;pointer-events:none;background:var(--pink);color:var(--pp);padding:10px 12px;min-width:170px;transform:translate(-50%,calc(-100% - 18px));opacity:0;transition:opacity .2s;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
 .mtip.on{opacity:1}
 .mtip b{display:block;font:700 18px/1 var(--f-d);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
-.mtip span{font:500 10.5px/1.3 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:#bdb6aa}
+.mtip span{font:500 14.5px/1.3 var(--f-m);letter-spacing:0;text-transform:none;color:#bdb6aa}
 .mtip::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--pink)}
 .mside{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:18px;background:var(--pp2)}
 .mside h3{font-size:clamp(30px,2.6vw,42px);line-height:.92}
@@ -588,7 +588,7 @@ body{transition:none}
 .mleg{display:flex;flex-direction:column;gap:9px;margin-top:auto;padding-top:16px;border-top:1px dashed var(--hp2)}
 .mleg span{display:inline-flex;align-items:center;gap:9px}
 .mleg i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px var(--pp2),0 0 0 3px rgba(27,25,23,.25)}
-@media (max-width:900px){#map .form-head{grid-template-columns:1fr 1fr}#map .form-head>div:nth-child(4){grid-column:1/-1}.mapg{grid-template-columns:minmax(0,1fr)}.mapbox{border-right:0;border-bottom:1px solid var(--hp2);padding:14px 4px}.mapc .nb{font-size:27px}.mapc .nb:not([data-nb="2"]):not([data-nb="3"]){transform:translateY(-14px)}.mapc .lbl2{font-size:17px}.jd{width:24px;height:24px;margin:-12px 0 0 -12px}.jd::before{inset:7px}.shop b{font-size:11px;padding:4px 6px}}
+@media (max-width:900px){#map .form-head{grid-template-columns:1fr 1fr}#map .form-head>div:nth-child(4){grid-column:1/-1}.mapg{grid-template-columns:minmax(0,1fr)}.mapbox{border-right:0;border-bottom:1px solid var(--hp2);padding:14px 4px}.mapc .nb{font-size:27px}.mapc .nb:not([data-nb="2"]):not([data-nb="3"]){transform:translateY(-14px)}.mapc .lbl2{font-size:17px}.jd{width:24px;height:24px;margin:-12px 0 0 -12px}.jd::before{inset:7px}.shop b{font-size:14px;padding:4px 6px}}
 
 /* owner + crew */
 #owner{padding:var(--s6) 0}
@@ -606,12 +606,12 @@ body{transition:none}
 .own .sign svg{width:140px;height:44px}
 .crew{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--hd)}
 .crew .cph{aspect-ratio:4/3}
-.crew p{color:rgba(237,233,225,.75);font-size:16px}
+.crew p{color:rgb(var(--i3)/.75);font-size:16px}
 .crew p b{color:var(--pp);font-weight:600}
 @media (max-width:900px){.own{grid-template-columns:minmax(0,1fr)}.port{max-width:360px;margin:0 auto}.crew{grid-template-columns:110px minmax(0,1fr);gap:14px}}
 
 .hrs div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--hd);font:600 19px/1.2 var(--f-d);text-transform:uppercase;letter-spacing:.04em}
-.hrs div span:last-child{font:500 12px/1.6 var(--f-m);letter-spacing:.06em;color:var(--mu);text-transform:none}
+.hrs div span:last-child{font:500 14.5px/1.6 var(--f-m);letter-spacing:0;color:var(--mu);text-transform:none}
 .close .rl{margin-top:16px}
 @media (max-width:767px){.mbar{display:flex}body{padding-bottom:78px}}
 @media (min-width:768px){.mbar{display:none!important}body{padding-bottom:0}}
@@ -645,7 +645,7 @@ body{transition:none}
 .phm{color:var(--pink)}
 .phm::before{background:var(--pp);transform:translateY(-102%);transition:transform .5s cubic-bezier(.6,0,.2,1)}
 .phm.phm-on::before{transform:none}
-.phm__k{font:500 11px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--mu2)}
+.phm__k{font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:var(--mu2)}
 .phm nav{border-top:2px solid var(--pink)}
 .phm nav a{gap:18px;padding:.2em 0;border-bottom:1px solid var(--hp2);font:700 40px/1 var(--f-d);text-transform:uppercase;font-size:min(clamp(54px,9.5vw,88px),max(24px,calc((100vh - 270px)/10.5)));font-size:min(clamp(54px,9.5vw,88px),max(24px,calc((100svh - 270px)/10.5)))}
 .phm nav b{font-weight:700}
@@ -658,6 +658,21 @@ body{transition:none}
 @media (max-width:1000px){.hd{position:sticky;top:0;z-index:45;padding-top:9px;padding-bottom:9px;transition:transform .45s var(--ease)}.hd.hide{transform:translateY(-101%)}}
 /* the "want this" link is easy to tap */
 .cbar>a{position:relative}.cbar>a::after{content:"";position:absolute;inset:-15px -14px}
+
+/* ===== real photos, plainer and lighter (Dec 2026) ===== */
+.lite .sign svg *{stroke:#1B1917}
+:root{--s6:clamp(56px,5.6vw,84px);--s7:clamp(80px,8vw,120px);--mu:#A29B8F}
+.car{aspect-ratio:1000/586}.car svg{display:none}.car>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs::before{box-shadow:0 0 0 3px #fff,0 1px 6px 3px rgb(0 0 0/.35);inset:8px}.hs .lbl{font-size:13px}
+.nzph img{display:block;width:100%;height:clamp(240px,36vw,540px);object-fit:cover}.nz-stage[hidden]{display:none}
+.phone{position:static}.screen{min-height:0}
+.lite{--pp:#1B1917;--i3:27 25 23;--mu:#57514A;--hd:rgb(27 25 23/.16);--hd2:rgb(27 25 23/.3);background:#F4F1EA;color:#1B1917}
+#faq.lite{background:#fff}.lite .slip{background:#fff}.lite .port{background:#fff;transform:none}.port::before{content:none}
+.lite .st i{background:#C23F30}.lite .faq details[open] summary i::before{background:#fff}
+.revs .slip:nth-child(n){grid-column:span 4;margin:0;transform:none;display:flex;flex-direction:column;box-shadow:none;border:1px solid rgb(27 25 23/.14)}.slip::before{content:none}.slip .ex{align-self:flex-start}.slip q{flex:1}.revs{align-items:stretch}
+.job:nth-child(n){grid-column:span 4;margin-top:0;transform:none}
+.why li b{display:none}
+@media (max-width:900px){.nzph{order:-1}.revs .slip:nth-child(n),.job:nth-child(n){grid-column:auto;width:auto;margin-left:0}.hs{width:30px;height:30px;margin:-15px 0 0 -15px}.hs::before{inset:8px}}
 </style>
 </head>
 <body>
@@ -716,7 +731,7 @@ body{transition:none}
   <div class="h-r">
     <img id="heroImg" src="assets/hero.jpg" srcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" sizes="(max-width:600px) 111vw, (max-width:1000px) 90vw, 137vw" alt="A silver sedan raised on a two-post lift in a tidy Ottawa garage with warm pendant lights and a lit tool wall" fetchpriority="high">
     <form class="qc" id="quote" novalidate aria-labelledby="qcH">
-      <div class="qc-top"><b id="qcH">Get a quote</b><span class="mono" id="qcStep">01 / 03</span></div>
+      <div class="qc-top"><b id="qcH">Get a quote</b><span class="mono" id="qcStep">1 of 3</span></div>
       <div class="qc-prog" aria-hidden="true"><i id="qcBar"></i></div>
       <div class="qsw" id="qsw">
         <fieldset class="qs" data-s="1">
@@ -793,7 +808,7 @@ body{transition:none}
 <section id="inspect" data-tone="#121110" aria-labelledby="ins-h">
   <div class="sheet-wrap"><div class="sheet" id="sheet1">
     <div class="form-head">
-      <div><span class="mono">01 · Digital inspection report</span><h2 id="ins-h">Tap the car.</h2></div>
+      <div><span class="mono">Digital inspection report</span><h2 id="ins-h">Tap the car.</h2></div>
       <div><span class="mono">RO</span><b>#24-0193</b></div>
       <div><span class="mono">Vehicle</span><b>2017 sedan</b></div>
       <div><span class="mono">Odometer</span><b>142,380 km</b></div>
@@ -802,7 +817,7 @@ body{transition:none}
     <div class="ins">
       <div class="carbox">
         <div class="chips" id="chips" role="group" aria-label="Inspection points"></div>
-        <div class="car" id="car">
+        <div class="car" id="car"><img src="assets/car.webp" srcset="assets/car-s.webp 800w, assets/car.webp 1500w" sizes="(max-width:900px) 92vw, 54vw" alt="White sedan parked on a gravel road" style="object-position:50% 50%" loading="lazy">
           <svg viewBox="0 0 1000 430" aria-hidden="true" id="carSvg">
             <ellipse cx="500" cy="392" rx="470" ry="12" fill="rgba(27,25,23,.08)"/>
             <line class="thin" x1="20" y1="386" x2="980" y2="386"/>
@@ -847,9 +862,9 @@ body{transition:none}
       </div>
       <div class="card" id="card" aria-live="polite">
         <div class="swap" id="cardIn">
-          <div class="card-top"><span class="mono" id="cIdx">01 / 07</span><span class="verdict" id="cV">Urgent</span></div>
+          <div class="card-top"><span class="mono" id="cIdx">1 of 7</span><span class="verdict" id="cV">Urgent</span></div>
           <h3 id="cName" style="margin:14px 0 16px">Brakes</h3>
-          <div class="cph" id="cPh" data-cap="PHOTO · inspect-brakes.jpg"><img id="cImg" alt="" loading="lazy"><span class="circ"></span><span class="meas" id="cMeas">Pads 2 mm · min 3 mm</span></div>
+          <div class="cph" id="cPh"><img id="cImg" alt="" loading="lazy"><span class="circ"></span><span class="meas" id="cMeas">Pads 2 mm · min 3 mm</span></div>
           <p class="note" id="cNote" style="margin-top:16px"></p>
         </div>
         <div class="pline"><span class="pr2" id="cPr">$389</span><div class="ap"><button type="button" class="yes" id="bYes" aria-pressed="false">Approve</button><button type="button" class="no" id="bNo" aria-pressed="false">Not now</button></div></div>
@@ -864,13 +879,14 @@ body{transition:none}
 
 <section id="noise" data-tone="#0F1110" aria-labelledby="nz-h">
   <div class="wrap">
-    <div class="sh"><div><span class="mono">02 · What's that noise?</span><h2 id="nz-h" style="margin-top:16px">Describe it.<br>We'll point.</h2></div><p>Pick the sound your car is making. We'll show you where it's probably coming from, how worried to be, and roughly what it costs to fix.</p></div>
+    <div class="sh"><div><span class="mono">What's that noise?</span><h2 id="nz-h" style="margin-top:16px">Describe it.<br>We'll point.</h2></div><p>Pick the sound your car is making. We'll show you where it's probably coming from, how worried to be, and roughly what it costs to fix.</p></div>
     <div class="nz-g">
       <div>
         <span class="mono" id="symL" style="display:block;margin-bottom:14px">The sound</span>
         <ul class="sym" id="sym" role="radiogroup" aria-labelledby="symL"></ul>
       </div>
-      <div class="nz-stage">
+      <div class="nzph"><img src="assets/noise.webp" srcset="assets/noise-s.webp 800w, assets/noise.webp 1700w" sizes="(max-width:900px) 92vw, 56vw" alt="Mechanic working on a brake disc with the wheel off" style="object-position:50% 50%" loading="lazy"></div>
+      <div class="nz-stage" hidden>
         <div class="nzcar" id="nzcar"><div class="nzlab" id="nzlab" aria-hidden="true">Front brakes</div></div>
         <div class="scope" aria-hidden="true">
           <div class="scope-h"><span class="mono">Sound trace · illustration, not a recording</span><span class="mono" id="scopeT">Grinding · under braking</span></div>
@@ -892,26 +908,25 @@ body{transition:none}
 <section id="promise" data-tone="#121110" aria-labelledby="pr-h">
   <div class="wrap pro">
     <div>
-      <span class="mono">03 · The promise</span>
+      <span class="mono">The promise</span>
       <h2 id="pr-h" style="margin-top:16px">No surprise<br><em>bills.</em> Ever.</h2>
       <ol class="steps" id="steps">
-        <li><span class="n">01</span><div><h3>We look</h3><p>Every car gets the same inspection, with a photo of anything we flag.</p></div></li>
-        <li><span class="n">02</span><div><h3>We text you</h3><p>The photos, a plain-English note and a price per item. Urgent, soon, or fine.</p></div></li>
-        <li><span class="n">03</span><div><h3>You decide</h3><p>Reply yes or no to each line. "Not now" is a perfectly good answer.</p></div></li>
-        <li><span class="n">04</span><div><h3>We fix only that</h3><p>If we find something else mid-job, you get another text. Work stops until you answer.</p></div></li>
-        <li><span class="n">05</span><div><h3>You pay what you approved</h3><p>The bill matches the texts. Old parts are in a bag on the passenger seat.</p></div></li>
+        <li><span class="n">1</span><div><h3>We look</h3><p>Every car gets the same inspection, with a photo of anything we flag.</p></div></li>
+        <li><span class="n">2</span><div><h3>We text you</h3><p>The photos, a plain-English note and a price per item. Urgent, soon, or fine.</p></div></li>
+        <li><span class="n">3</span><div><h3>You decide</h3><p>Reply yes or no to each line. "Not now" is a perfectly good answer.</p></div></li>
+        <li><span class="n">4</span><div><h3>We fix only that</h3><p>If we find something else mid-job, you get another text. Work stops until you answer.</p></div></li>
+        <li><span class="n">5</span><div><h3>You pay what you approved</h3><p>The bill matches the texts. Old parts are in a bag on the passenger seat.</p></div></li>
       </ol>
     </div>
     <div class="phone" aria-label="Example text conversation with the shop">
       <div class="screen">
         <div class="sc-h"><i>TH</i><b>Torque House</b><span class="mono">Text message · example</span></div>
         <div class="msgs" id="msgs">
-          <div class="msg">Inspection done on your 2017 sedan: 2 urgent, 3 soon, 2 good. Full report with photos: th.example/r/0193</div>
-          <div class="msg">Front pads are down to 2 mm. Pads + rotors, front axle: $389. Reply YES to approve.<span class="att"></span></div>
-          <div class="msg me">YES. Leave the tires till fall.</div>
-          <div class="msg">Done. Ready at 4:30. Nothing else gets touched without a text.</div>
-          <div class="typing" id="typing"><i></i><i></i><i></i></div>
-        </div>
+          <div class="msg in">Inspection done on your 2017 sedan: 2 urgent, 3 soon, 2 good. Full report with photos: th.example/r/0193</div>
+          <div class="msg in">Front pads are down to 2 mm. Pads + rotors, front axle: $389. Reply YES to approve.<span class="att"></span></div>
+          <div class="msg in me">YES. Leave the tires till fall.</div>
+          <div class="msg in">Done. Ready at 4:30. Nothing else gets touched without a text.</div>
+          </div>
       </div>
     </div>
   </div>
@@ -920,14 +935,14 @@ body{transition:none}
 <section id="prices" data-tone="#141210" aria-labelledby="pb-h">
   <div class="wrap board-wrap">
     <div class="why">
-      <span class="mono">04 · Flat prices</span>
+      <span class="mono">Flat prices</span>
       <h2 id="pb-h" style="margin-top:16px">On the wall, before you ask.</h2>
       <p>The common jobs have one price, parts and labour included, for most cars. If yours is different (a V8, a seized bolt, European parts), we say so before we start.</p>
       <ul>
-        <li><b>01</b>Diagnostic fee credited if we do the repair within 60 days</li>
-        <li><b>02</b>Quality parts, 12-month / 20,000 km parts and labour warranty</li>
-        <li><b>03</b>Old parts returned, every time</li>
-        <li><b>04</b>Same prices for hybrids. Electric cars: tires, brakes and suspension</li>
+        <li>Diagnostic fee credited if we do the repair within 60 days</li>
+        <li>Quality parts, 12-month / 20,000 km parts and labour warranty</li>
+        <li>Old parts returned, every time</li>
+        <li>Same prices for hybrids. Electric cars: tires, brakes and suspension</li>
       </ul>
       <a class="btn" style="margin-top:26px" href="#book">Pick a day <span class="ar">→</span></a>
     </div>
@@ -955,7 +970,7 @@ body{transition:none}
 <section id="winter" data-tone="#141210" aria-labelledby="wt-h">
   <div class="wrap win">
     <div>
-      <span class="mono">05 · Winter tires</span>
+      <span class="mono">Winter tires</span>
       <h2 id="wt-h" style="margin-top:16px">On by mid-November.</h2>
       <p>Below about 7°C, all-season rubber stiffens and stops gripping like it should. In Ottawa that's November to April: half the year. We swap, balance and torque them, then store your other set washed and bagged.</p>
       <div class="win-cta"><a class="btn" href="#quote" data-q="Tires &amp; storage">Book a swap <span class="ar">→</span></a><span class="mono">Swap $69 · Storage $99 / season · example prices</span></div><div class="rl"><span class="st" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>4.8</b><span>· 212 Google reviews</span><span class="ex">Example</span></div>
@@ -975,11 +990,11 @@ body{transition:none}
 
 <section id="bay" data-tone="#16130F" class="sec" aria-labelledby="by-h">
   <div class="wrap">
-    <div class="sh"><div><span class="mono">06 · From the bay</span><h2 id="by-h">This month's tickets.</h2></div><p>Real-world jobs, the kind we see every week. Each one started with a photo and a text.</p></div>
+    <div class="sh"><div><span class="mono">From the bay</span><h2 id="by-h">This month's tickets.</h2></div><p>Real-world jobs, the kind we see every week. Each one started with a photo and a text.</p></div>
     <div class="jobs">
-      <article class="job j1" data-rv><div class="cph" data-cap="PHOTO · job-brakelines.jpg"><img src="assets/job-brakelines.jpg" srcset="assets/m/job-brakelines-640.jpg 640w, assets/m/job-brakelines-960.jpg 960w, assets/m/job-brakelines-1400.jpg 1400w, assets/job-brakelines.jpg 1800w" sizes="(max-width:600px) 61vw, (max-width:1000px) 80vw, 36vw" alt="Rusted brake lines under a pickup truck on the lift" loading="lazy" onerror="this.remove()"></div><h3>Pickup · Greely</h3><p>Salt had eaten the rear brake lines. Replaced both with coated steel and bled the system.</p><div class="mono"><span>Brakes</span><span>1 day</span></div></article>
-      <article class="job j2" data-rv><div class="cph" data-cap="PHOTO · job-ppi.jpg"><img src="assets/job-ppi.jpg" srcset="assets/m/job-ppi-640.jpg 640w, assets/m/job-ppi-960.jpg 960w, assets/m/job-ppi-1400.jpg 1400w, assets/job-ppi.jpg 1800w" sizes="(max-width:600px) 53vw, (max-width:1000px) 70vw, 28vw" alt="Technician's light pointed at a bent subframe during an inspection" loading="lazy" onerror="this.remove()"></div><h3>Minivan · Barrhaven</h3><p>Pre-purchase inspection found a bent subframe. The buyer walked away and bought a different van.</p><div class="mono"><span>Inspection</span><span>90 min</span></div></article>
-      <article class="job j3" data-rv><div class="cph" data-cap="PHOTO · job-timing.jpg"><img src="assets/job-timing.jpg" srcset="assets/m/job-timing-640.jpg 640w, assets/m/job-timing-960.jpg 960w, assets/m/job-timing-1400.jpg 1400w, assets/job-timing.jpg 1800w" sizes="(max-width:600px) 53vw, (max-width:1000px) 70vw, 20vw" alt="Timing belt kit laid out on a clean bench" loading="lazy" onerror="this.remove()"></div><h3>Hatchback · Westboro</h3><p>Timing belt and water pump at 160,000 km, before it could snap on the Queensway.</p><div class="mono"><span>Engine</span><span>1 day</span></div></article>
+      <article class="job j1" data-rv><div class="cph"><img src="assets/job-brakelines.jpg" srcset="assets/m/job-brakelines-640.jpg 640w, assets/m/job-brakelines-960.jpg 960w, assets/m/job-brakelines-1400.jpg 1400w, assets/job-brakelines.jpg 1800w" sizes="(max-width:600px) 61vw, (max-width:1000px) 80vw, 36vw" alt="Rusted brake lines under a pickup truck on the lift" loading="lazy" onerror="this.remove()"></div><h3>Pickup · Greely</h3><p>Salt had eaten the rear brake lines. Replaced both with coated steel and bled the system.</p><div class="mono"><span>Brakes</span><span>1 day</span></div></article>
+      <article class="job j2" data-rv><div class="cph"><img src="assets/job-ppi.jpg" srcset="assets/m/job-ppi-640.jpg 640w, assets/m/job-ppi-960.jpg 960w, assets/m/job-ppi-1400.jpg 1400w, assets/job-ppi.jpg 1800w" sizes="(max-width:600px) 53vw, (max-width:1000px) 70vw, 28vw" alt="Technician's light pointed at a bent subframe during an inspection" loading="lazy" onerror="this.remove()"></div><h3>Minivan · Barrhaven</h3><p>Pre-purchase inspection found a bent subframe. The buyer walked away and bought a different van.</p><div class="mono"><span>Inspection</span><span>90 min</span></div></article>
+      <article class="job j3" data-rv><div class="cph"><img src="assets/job-timing.jpg" srcset="assets/m/job-timing-640.jpg 640w, assets/m/job-timing-960.jpg 960w, assets/m/job-timing-1400.jpg 1400w, assets/job-timing.jpg 1800w" sizes="(max-width:600px) 53vw, (max-width:1000px) 70vw, 20vw" alt="Timing belt kit laid out on a clean bench" loading="lazy" onerror="this.remove()"></div><h3>Hatchback · Westboro</h3><p>Timing belt and water pump at 160,000 km, before it could snap on the Queensway.</p><div class="mono"><span>Engine</span><span>1 day</span></div></article>
     </div>
     <div class="ba-g">
       <div>
@@ -990,8 +1005,8 @@ body{transition:none}
       </div>
       <div class="ba-frame">
         <div class="ba prv" data-dir="left" id="ba" role="slider" tabindex="0" aria-label="Before and after photo of the front left brake. Use the arrow keys to compare." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent before">
-          <div class="cph ba-a" data-cap="PHOTO · after.jpg"><img src="assets/after.jpg" srcset="assets/m/after-640.jpg 640w, assets/m/after-960.jpg 960w, assets/m/after-1400.jpg 1400w, assets/after.jpg 1800w" sizes="(max-width:600px) 61vw, (max-width:1000px) 81vw, 51vw" alt="New brake pads and a clean rotor on the same front left wheel" loading="lazy" draggable="false" onerror="this.remove()"></div>
-          <div class="ba-bw" id="baB"><div class="cph ba-b" data-cap="PHOTO · inspect-brakes.jpg"><img src="assets/inspect-brakes.jpg" srcset="assets/m/inspect-brakes-640.jpg 640w, assets/m/inspect-brakes-960.jpg 960w, assets/m/inspect-brakes-1400.jpg 1400w, assets/inspect-brakes.jpg 1800w" sizes="(max-width:600px) 61vw, (max-width:1000px) 81vw, 51vw" alt="Worn front brake pad and scored rotor before the repair" loading="lazy" draggable="false" onerror="this.remove()"></div></div>
+          <div class="cph ba-a"><img src="assets/after.jpg" srcset="assets/m/after-640.jpg 640w, assets/m/after-960.jpg 960w, assets/m/after-1400.jpg 1400w, assets/after.jpg 1800w" sizes="(max-width:600px) 61vw, (max-width:1000px) 81vw, 51vw" alt="New brake pads and a clean rotor on the same front left wheel" loading="lazy" draggable="false" onerror="this.remove()"></div>
+          <div class="ba-bw" id="baB"><div class="cph ba-b"><img src="assets/inspect-brakes.jpg" srcset="assets/m/inspect-brakes-640.jpg 640w, assets/m/inspect-brakes-960.jpg 960w, assets/m/inspect-brakes-1400.jpg 1400w, assets/inspect-brakes.jpg 1800w" sizes="(max-width:600px) 61vw, (max-width:1000px) 81vw, 51vw" alt="Worn front brake pad and scored rotor before the repair" loading="lazy" draggable="false" onerror="this.remove()"></div></div>
           <div class="ba-h" id="baH"><i><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M8 6 3 11l5 5M14 6l5 5-5 5" fill="none" stroke="#1B1917" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
           <span class="ba-l b">Before</span><span class="ba-l a">After</span>
         </div>
@@ -1001,9 +1016,9 @@ body{transition:none}
   </div>
 </section>
 
-<section id="reviews" data-tone="#16130F" class="sec" aria-labelledby="rv-h" style="padding-top:0">
+<section id="reviews" data-tone="#16130F" class="sec lite" aria-labelledby="rv-h">
   <div class="wrap">
-    <div class="sh"><div><span class="mono">07 · Customers</span><h2 id="rv-h">Pinned to the wall.</h2></div><p><span class="st" aria-label="Rated 4.8 out of 5"><i></i><i></i><i></i><i></i><i></i></span> 4.8 average <span class="ex" style="margin-left:8px">Example rating</span></p></div>
+    <div class="sh"><div><span class="mono">Customers</span><h2 id="rv-h">Pinned to the wall.</h2></div><p><span class="st" aria-label="Rated 4.8 out of 5"><i></i><i></i><i></i><i></i><i></i></span> 4.8 average <span class="ex" style="margin-left:8px">Example rating</span></p></div>
     <div class="revs">
       <blockquote class="slip v1" data-rv><span class="ex">Example review</span><q>The dealer quoted me $1,400 for brakes. These guys sent photos showing the rears had another year in them. Paid $389.</q><div class="who"><span><b>Kevin M.</b> · Nepean</span><span class="st"><i></i><i></i><i></i><i></i><i></i></span></div></blockquote>
       <blockquote class="slip v2" data-rv><span class="ex">Example review</span><q>I know nothing about cars and never felt stupid asking. The text with the photo made it obvious.</q><div class="who"><span><b>Sophie L.</b> · Old Ottawa South</span><span class="st"><i></i><i></i><i></i><i></i><i></i></span></div></blockquote>
@@ -1015,7 +1030,7 @@ body{transition:none}
 <section id="book" data-tone="#121110" aria-labelledby="bk-h">
   <div class="sheet-wrap"><div class="sheet" id="sheet2">
     <div class="form-head" style="grid-template-columns:1fr">
-      <div><span class="mono">08 · Book a bay</span><h2 id="bk-h">Pick a job. Pick a day.</h2></div>
+      <div><span class="mono">Book a bay</span><h2 id="bk-h">Pick a job. Pick a day.</h2></div>
     </div>
     <form class="bkg" id="bkForm" novalidate>
       <div class="bkf">
@@ -1064,9 +1079,9 @@ body{transition:none}
   </div></div>
 </section>
 
-<section id="faq" data-tone="#121110" class="sec" aria-labelledby="fq-h">
+<section id="faq" data-tone="#121110" class="sec lite" aria-labelledby="fq-h">
   <div class="wrap faqg">
-    <div><span class="mono">09 · Questions</span><h2 id="fq-h" style="margin-top:16px">Straight answers.</h2></div>
+    <div><span class="mono">Questions</span><h2 id="fq-h" style="margin-top:16px">Straight answers.</h2></div>
     <div class="faq">
       <details open><summary>Will you do work I didn't approve?<i></i></summary><div class="a"><p>No. If we find something mid-job, you get a photo and a price by text and the work stops until you reply. If you can't be reached, we finish only what you approved and put the car back together. Rather talk than text? Say so, and we phone you with each price.</p></div></details>
       <details><summary>My car won't start. Can you get it here?<i></i></summary><div class="a"><p>Yes. Call (613) 555-0163 while we're open and we'll arrange a tow, usually $95 to $140 inside the city. After closing, send the quote form and we'll call when we open. If you're stuck somewhere unsafe, call your auto club or your insurer's roadside line first.</p></div></details>
@@ -1087,7 +1102,7 @@ body{transition:none}
 <section id="map" data-tone="#121110" aria-labelledby="mp-h">
   <div class="sheet-wrap"><div class="sheet" id="sheet3">
     <div class="form-head">
-      <div><span class="mono">10 · Where we've been</span><h2 id="mp-h">Ottawa, pinned.</h2></div>
+      <div><span class="mono">Where we've been</span><h2 id="mp-h">Ottawa, pinned.</h2></div>
       <div><span class="mono">Jobs plotted</span><b>16 this year</b></div>
       <div><span class="mono">Furthest</span><b>Stittsville</b></div>
       <div><span class="mono">Pins</span><b><span class="ex">Example jobs</span></b></div>
@@ -1114,14 +1129,14 @@ body{transition:none}
   </div></div>
 </section>
 
-<section id="owner" data-tone="#1A1612" aria-labelledby="ow-h">
+<section class="lite" id="owner" data-tone="#1A1612" aria-labelledby="ow-h">
   <div class="wrap own">
     <figure class="port" style="margin:0">
-      <div class="cph prv" data-dir="up" data-cap="PHOTO · owner.jpg"><img src="assets/owner.jpg" srcset="assets/m/owner-640.jpg 640w, assets/m/owner-960.jpg 960w, assets/owner.jpg 1120w" sizes="(max-width:600px) 61vw, (max-width:1000px) 37vw, 31vw" alt="Luc, the owner of Torque House, leaning on a tool chest in the garage" loading="lazy" onerror="this.remove()"></div>
+      <div class="cph prv" data-dir="up"><img src="assets/owner-photo.webp" srcset="assets/owner-photo-s.webp 800w, assets/owner-photo.webp 1200w" sizes="(max-width:900px) 92vw, 34vw" alt="Luc, the owner of Torque House, checking a car in the garage" style="object-position:55% 30%" loading="lazy"></div>
       <figcaption class="cap"><b>Luc B., owner</b><span class="ex">Example</span></figcaption>
     </figure>
     <div>
-      <span class="mono">11 · Who answers the phone</span>
+      <span class="mono">Who answers the phone</span>
       <h2 id="ow-h" style="margin:16px 0 var(--s4)">It's usually me.</h2>
       <blockquote>
         <p>I spent twelve years behind a dealership service desk, watching people sign repair lists they didn't understand. Here you see the photo before you see the price, and "not now" is a fine answer.</p>
@@ -1130,7 +1145,7 @@ body{transition:none}
       </blockquote>
       <div class="sign"><svg viewBox="0 0 140 44" aria-hidden="true"><path d="M6 30c6-16 10-22 12-14s-2 16 4 10 8-18 12-12-2 14 6 8 10-14 16-8 2 10 10 6 12-10 18-6 6 6 14 2 16-8 26-10" fill="none" stroke="#EDE9E1" stroke-width="1.7" stroke-linecap="round"/></svg><span class="mono">Luc B. · Owner, Torque House</span></div>
       <div class="crew">
-        <div class="cph prv" data-dir="right" data-cap="PHOTO · job-ppi.jpg"><img src="assets/job-ppi.jpg" srcset="assets/m/job-ppi-640.jpg 640w, assets/m/job-ppi-960.jpg 960w, assets/m/job-ppi-1400.jpg 1400w, assets/job-ppi.jpg 1800w" sizes="(max-width:600px) 53vw, (max-width:1000px) 70vw, 28vw" alt="A Torque House technician inspecting the underside of a car on the lift" loading="lazy" onerror="this.remove()"></div>
+        <div class="cph prv" data-dir="right"><img src="assets/crew-photo.webp" srcset="assets/crew-photo-s.webp 800w, assets/crew-photo.webp 900w" sizes="160px" alt="Two mechanics under a car on the lift" style="object-position:50% 50%" loading="lazy"></div>
         <p><b>The bay team:</b> Sam (14 years, 310S licensed), Priya (310S licensed) and Theo (apprentice). The same three people every visit, so whoever texts you has actually seen your car. <span class="ex">Example</span></div>
       </div>
     </div>
@@ -1140,7 +1155,7 @@ body{transition:none}
 <section class="close" data-tone="#121110" aria-labelledby="cl-h">
   <div class="wrap close-g">
     <div>
-      <span class="mono">12 · Come by</span>
+      <span class="mono">Come by</span>
       <h2 id="cl-h" style="margin:16px 0 28px">Bring it in.<br><span>We'll text you.</span></h2>
       <div class="h-cta"><a class="btn" href="#quote" data-q>Get a quote <span class="ar">→</span></a><a class="btn line" href="tel:+16135550163">(613) 555-0163</a></div>
       <div class="rl"><span class="st" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>4.8</b><span>· 212 Google reviews</span><span class="ex">Example</span></div>
@@ -1186,19 +1201,19 @@ function swapIn(el){if(!RM&&el.animate)el.animate([{opacity:0,transform:'transla
 
 /* ============ DIGITAL INSPECTION ============ */
 var ITEMS=[
-  {k:'brakes',name:'Brakes',v:'u',x:780,y:330,price:389,meas:'Front pads 2 mm · min 3 mm',
+  {k:'brakes',name:'Brakes',v:'u',x:250,y:322,price:389,meas:'Front pads 2 mm · min 3 mm',
    note:'<b>Front pads are almost gone</b> and the rotors are scored. You\'ll hear grinding within a few weeks, and stopping distance is already longer. Rears are fine.'},
-  {k:'lights',name:'Lights',v:'u',x:950,y:280,price:35,meas:'Left low beam · out',
+  {k:'lights',name:'Lights',v:'u',x:170,y:262,price:35,meas:'Left low beam · out',
    note:'<b>Left low beam is out.</b> It\'s a ticket in Ontario and you\'re hard to see in a snow squall. Bulb and aim check.'},
-  {k:'battery',name:'Battery',v:'s',x:838,y:242,price:219,meas:'410 CCA · rated 600',
+  {k:'battery',name:'Battery',v:'s',x:335,y:228,price:219,meas:'410 CCA · rated 600',
    note:'<b>It tested at 410 cold-cranking amps</b> against 600 rated. It\'ll start fine in October. At −25°C in January, probably not.'},
-  {k:'tires',name:'Tires',v:'s',x:172,y:362,price:310,meas:'Rear tread 4/32"',
+  {k:'tires',name:'Tires',v:'s',x:728,y:322,price:310,meas:'Rear tread 4/32"',
    note:'<b>Rear tires at 4/32".</b> Legal, and fine on dry summer roads. Not what you want on a January hill in Barrhaven. Replace before winter.'},
-  {k:'oil',name:'Oil',v:'s',x:768,y:236,price:89,meas:'1,200 km past due',
+  {k:'oil',name:'Oil',v:'s',x:262,y:238,price:89,meas:'1,200 km past due',
    note:'<b>Oil is dark and 1,200 km past the sticker.</b> Level is fine, no leaks. Not an emergency, but do it this visit or next.'},
-  {k:'suspension',name:'Suspension',v:'g',x:238,y:220,price:0,meas:'Struts dry · bushings tight',
+  {k:'suspension',name:'Suspension',v:'g',x:728,y:262,price:0,meas:'Struts dry · bushings tight',
    note:'<b>Nothing to do.</b> No leaks at the struts, bushings and ball joints are tight, alignment looks even on the tire wear.'},
-  {k:'belts',name:'Belts',v:'g',x:712,y:268,price:0,meas:'No cracks · tension OK',
+  {k:'belts',name:'Belts',v:'g',x:246,y:276,price:0,meas:'No cracks · tension OK',
    note:'<b>Serpentine belt is in good shape.</b> No cracks or glazing. We\'ll look again at your next oil change.'}
 ];
 // where the marker ring sits on each photo: centre x, y, width, height in percent
@@ -1218,7 +1233,7 @@ ITEMS.forEach(function(it,i){
 var cardIn=$('#cardIn'), first=true;
 function fill(i){
   var it=ITEMS[i];
-  $('#cIdx').textContent=('0'+(i+1))+' / 0'+ITEMS.length;
+  $('#cIdx').textContent=(i+1)+' of '+ITEMS.length;
   var v=$('#cV'); v.textContent=VN[it.v]; v.style.setProperty('--c',VC[it.v]);
   $('#card').style.setProperty('--c',VC[it.v]);
   $('#cName').textContent=it.name;
@@ -1323,7 +1338,7 @@ window.addEventListener('pageshow',function(){syncBk();$('#qTow').hidden=qVal('d
 
 /* ============ TEXT THREAD ============ */
 var thread=false;
-function playThread(){
+function playThread(){return;
   if(thread)return; thread=true;
   var ms=$$('#msgs .msg'), ty=$('#typing');
   if(RM){ms.forEach(function(m){m.classList.add('in')});return}
@@ -1344,7 +1359,7 @@ function qVal(n){var r=qf.querySelector('input[name="'+n+'"]:checked');return r?
 function qShow(n,dir){
   Q.step=n; Q.at=performance.now();
   qSteps.forEach(function(fs){var on=+fs.dataset.s===n;fs.hidden=!on;fs.classList.remove('qanim','back');if(on&&!RM&&dir){void fs.offsetWidth;fs.classList.add('qanim');if(dir<0)fs.classList.add('back')}});
-  $('#qcStep').textContent='0'+n+' / 03';
+  $('#qcStep').textContent=n+' of 3';
   $('#qcBar').style.transform='scaleX('+(n/3).toFixed(3)+')';
   var b=$('#qBack'); b.setAttribute('aria-hidden',n===1?'true':'false'); b.tabIndex=n===1?-1:0;
   $('#qNext').innerHTML=(n===3?'Send it':'Continue')+' <span class="ar">→</span>';
@@ -1404,7 +1419,7 @@ function qFinish(){
   Q.done=true; Q.at=performance.now();
   qSteps.forEach(function(fs){fs.hidden=true});
   $('#qNav').hidden=true; $('#qErr').textContent='';
-  $('#qcStep').textContent='RO #24-0194'; $('#qcBar').style.transform='scaleX(1)';
+  $('#qcStep').textContent='Request received'; $('#qcBar').style.transform='scaleX(1)';
   $('#qcH').textContent='Repair order';
   $('#qtyH').textContent='Got it, '+name+'.';
   $('#qtyP').innerHTML=''+(isOpen(new Date())?'Sam will text you from (613) 555-0163 within the hour. ':'We\'re closed right now. Sam will text you from (613) 555-0163 when we open, '+nextOpen()+'. ')+(drv==='Not safely'?'Leave the car where it is; we\'ll sort out a tow on that call.':(job==='Strange noise'?'A 10-second video of the noise helps a lot.':'A photo of the dash or the problem helps if you have one.'));
@@ -1503,7 +1518,7 @@ NZ.forEach(function(n,i){
   var li=document.createElement('li'); li.setAttribute('role','none'); var b=document.createElement('button');
   b.type='button'; b.setAttribute('role','radio'); b.setAttribute('aria-checked','false'); b.tabIndex=i?-1:0; b.dataset.i=i;
   b.style.setProperty('--c',SEVC[n.sev]);
-  b.innerHTML='<span class="si">0'+(i+1)+'</span><span class="sn">'+n.t+'</span><span class="sd"></span>';
+  b.innerHTML='<span class="si">'+(i+1)+'</span><span class="sn">'+n.t+'</span><span class="sd"></span>';
   b.addEventListener('click',function(){nzSelect(i)});
   b.addEventListener('keydown',function(e){var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(e.key==='Home')d=-i;if(e.key==='End')d=NZ.length-1-i;if(d===undefined)return;e.preventDefault();var j=(i+d+NZ.length)%NZ.length;nzSelect(j);sym.querySelectorAll('button')[j].focus()});
   li.appendChild(b); sym.appendChild(li);
@@ -1745,12 +1760,11 @@ function intro(hero){
     gsap.fromTo(s,{y:140,rotate:i%2?1.6:-1.6},{y:0,rotate:0,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'top 30%',scrub:true}});
   });
   // the car draws itself, then the hotspots pop in
-  var paths=$$('#carSvg .dr');
+  var paths=[];
   paths.forEach(function(p){var L=p.getTotalLength?p.getTotalLength():800;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
   var ctl=gsap.timeline({scrollTrigger:{trigger:'#car',start:'top 75%'}});
   ctl.to(paths,{strokeDashoffset:0,duration:1.8,stagger:.03,ease:'power2.inOut'})
-     .from('.hs',{scale:0,duration:.45,stagger:.04,ease:'back.out(2.2)',clearProps:'transform'},.1)
-     .from('.whl',{rotate:-180,transformOrigin:'center center',duration:1.6,ease:'power3.out'},0);
+     .from('.hs',{scale:0,duration:.45,stagger:.04,ease:'back.out(2.2)',clearProps:'transform'},.1);
   $$('.steps li').forEach(function(li){ScrollTrigger.create({trigger:li,start:'top 70%',onEnter:function(){li.classList.add('on')},onLeaveBack:function(){li.classList.remove('on')}})});
   $$('main [data-rv]').forEach(function(el){if(el.closest('.hero'))return;gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}})});
   $$('section:not(.hero) h2').forEach(function(h){if(h.closest('.sheet'))return;gsap.from(h,{yPercent:30,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 90%'}})});
@@ -1764,7 +1778,7 @@ function intro(hero){
   gsap.fromTo('#winter',{clipPath:'inset(7% 5% 7% 5% round 6px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'#winter',start:'top bottom',end:'top 30%',scrub:true}});
   gsap.from('#mapc .jd',{scale:0,duration:.4,stagger:.02,ease:'back.out(2)',clearProps:'transform',scrollTrigger:{trigger:'#mapc',start:'top 72%'}});
   // jobs and slips drift at different speeds
-  $$('.job,.slip').forEach(function(j,i){gsap.to(j,{yPercent:-(4+(i%3)*4),ease:'none',scrollTrigger:{trigger:j,start:'top bottom',end:'bottom top',scrub:true}})});
+  $$('.job').forEach(function(j,i){gsap.to(j,{yPercent:-(4+(i%3)*4),ease:'none',scrollTrigger:{trigger:j,start:'top bottom',end:'bottom top',scrub:true}})});
 }
 function libs(){
   return Promise.all(['https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js','https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js','https://unpkg.com/lenis@1.1.13/dist/lenis.min.js'].map(function(u){

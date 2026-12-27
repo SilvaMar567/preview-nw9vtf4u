@@ -7,7 +7,7 @@
 <meta name="description" content="Concept site: Copperline Plumbing, a fictional Ottawa plumber. Tell it what's going on, see the likely cause and a price band, and pick a time. Designed by Ottawa Web SEO.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Copperline Plumbing — Fixed right, the first time (concept)">
-<meta property="og:description" content="Concept site by Ottawa Web SEO. One copper line runs the length of the page and opens a valve at every section.">
+<meta property="og:description" content="Concept site by Ottawa Web SEO. Find the problem, see a price range and pick a time.">
 <meta property="og:url" content="https://silvamar567.github.io/preview-nw9vtf4u/trades/plumbing/">
 <meta property="og:image" content="https://silvamar567.github.io/preview-nw9vtf4u/trades/plumbing/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,14 +17,14 @@
 <meta name="theme-color" content="#102A43">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/hero.jpg" imagesrcset="assets/m/hero-640.jpg 640w, assets/m/hero-960.jpg 960w, assets/m/hero-1400.jpg 1400w, assets/hero.jpg 1792w" imagesizes="(max-width:600px) 60vw, (max-width:1000px) 83vw, 26vw">
-<link id="gf" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300..600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap">
+<link rel="preload" as="image" href="assets/hero.webp" imagesrcset="assets/hero-s.webp 800w, assets/hero.webp 2000w" imagesizes="(max-width:860px) 92vw, 46vw">
+<link id="gf" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300..600&family=Inter:wght@400;500&display=swap">
 <style>
 :root{
   --page:#FAFAF7; --navy:#102A43; --muted:#627D98; --cu:#C26A3D; --cu-d:#8E4A26; --cu-l:#E9A57C;
   --hair:rgba(16,42,67,.12); --mist:#EEF2F5; --deep:#0B1E31;
   --ease:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.65,0,.35,1);
-  --disp:"DM Serif Display",Georgia,serif; --text:"DM Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --disp:"DM Serif Display",Georgia,serif; --text:"DM Sans",system-ui,sans-serif; --mono:"DM Sans",system-ui,sans-serif;
   --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:112px; --s7:160px;
   --padL:clamp(56px,7vw,120px); --padR:clamp(24px,5vw,96px);
 }
@@ -38,19 +38,19 @@ a{color:inherit}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--cu);outline-offset:3px;border-radius:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mono{font:500 11px/1.45 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.mono{font:500 14.5px/1.45 var(--mono);letter-spacing:0;text-transform:none}
 .wrap{max-width:1360px;margin:0 auto;padding:0 var(--padR) 0 var(--padL)}
 
 /* concept bar */
 .cbar{height:34px;background:#0D0C0B;color:#EDE6DA;font:400 12px/1 "Inter",sans-serif;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,3vw,48px);position:relative;z-index:60}
 .cbar p{margin:0;display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cdot{width:6px;height:6px;border-radius:50%;background:#C9A25B;flex:none}
-.ctag{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#C9A25B}
+.ctag{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:0;text-transform:none;color:#C9A25B}
 .cbar a{text-decoration:none;white-space:nowrap;opacity:.9}
 .cbar a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .cshort{display:none}
 @media (max-width:960px){.cfull{display:none}.cshort{display:inline}.cbar{padding:0 14px;gap:10px}.cbar p{gap:8px}.ctag{letter-spacing:.1em}}
-@media (max-width:380px){.cbar{font-size:11px;padding:0 10px;gap:8px}.cbar p{gap:6px}.ctag{font-size:9.5px;letter-spacing:.06em}}
+@media (max-width:380px){.cbar{font-size:11px;padding:0 10px;gap:8px}.cbar p{gap:6px}.ctag{font-size:12px;letter-spacing:.06em}}
 
 /* preloader */
 .pre{position:fixed;inset:0;z-index:100;pointer-events:none}
@@ -75,7 +75,7 @@ button,input{font:inherit;color:inherit}
 .nav .lk{position:relative}
 .nav .lk::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1.5px;background:var(--cu);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 .nav .lk:hover::after{transform:scaleX(1);transform-origin:left}
-.hphone{font:500 13px/1 var(--mono);letter-spacing:.06em}
+.hphone{font:500 14.5px/1 var(--mono);letter-spacing:0}
 .btn{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 24px;border-radius:999px;background:var(--cu);color:#FFF8F2;text-decoration:none;font-size:15px;font-weight:500;border:0;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:transform .3s var(--ease)}
 .btn::before{content:"";position:absolute;inset:0;background:var(--navy);transform:translateX(-101%);transition:transform .6s var(--ease);z-index:-1}
 .btn:hover::before{transform:none}
@@ -84,7 +84,7 @@ button,input{font:inherit;color:inherit}
 .btn:active{transform:scale(.97)}
 .btn.line{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
 .btn.line:hover{color:#FAFAF7}
-.menu-btn{display:none;background:none;border:1.5px solid var(--navy);border-radius:999px;height:40px;padding:0 16px;cursor:pointer;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.menu-btn{display:none;background:none;border:1.5px solid var(--navy);border-radius:999px;height:40px;padding:0 16px;cursor:pointer;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none}
 /* the radius is animated as a variable: Chrome ignores taps inside a clip-path it animates directly until the animation ends */
 @property --cr{syntax:'<percentage>';inherits:false;initial-value:0%}
 .curtain{--cr:0%;position:fixed;inset:0;z-index:80;background:var(--navy);color:#F4EDE6;clip-path:circle(var(--cr) at calc(100% - 50px) 90px);transition:--cr .6s var(--ease),visibility 0s .6s;visibility:hidden;pointer-events:none;overflow-y:auto;overscroll-behavior:contain;padding:110px 24px 40px 46px;display:flex;flex-direction:column;justify-content:space-between}
@@ -143,7 +143,7 @@ h1 em{color:var(--cu)}
 .qc{grid-area:1/1;justify-self:end;align-self:end;position:relative;z-index:4;width:min(400px,calc(170px + 14vw));background:#FFFDF9;padding:24px 26px 18px;border-radius:6px;box-shadow:0 44px 80px -36px rgba(16,42,67,.5),0 2px 0 var(--hair)}
 .qc::before{content:"";position:absolute;left:18px;right:18px;top:-5px;height:10px;border-radius:5px;background:linear-gradient(180deg,#E9A57C,#C26A3D 45%,#8E4A26);box-shadow:0 2px 0 rgba(16,42,67,.12)}
 .qc-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted)}
-.qc-top .mono{font-size:10.5px}
+.qc-top .mono{font-size:14px}
 .qc-top b{color:var(--navy);font-weight:500}
 .qc-prog{position:relative;height:4px;border-radius:2px;background:rgba(16,42,67,.08);margin:12px 0 18px;overflow:hidden}
 .qc-prog i{position:absolute;left:0;top:0;bottom:0;width:33.3%;border-radius:2px;background:linear-gradient(180deg,#E9A57C,#C26A3D 55%,#8E4A26);transition:width .9s var(--ease)}
@@ -163,7 +163,7 @@ h1 em{color:var(--cu)}
 .qc-chip{position:relative;display:block;cursor:pointer}
 .qc-chip input{position:absolute;opacity:0;width:1px;height:1px}
 .qc-chip span{display:flex;flex-direction:column;justify-content:center;min-height:50px;padding:9px 12px;border:1px solid rgba(16,42,67,.18);border-radius:6px;font-size:15px;line-height:1.2;transition:background .35s,border-color .35s,color .35s,transform .3s var(--ease)}
-.qc-chip span small{font:500 9px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:3px;transition:color .35s}
+.qc-chip span small{font:500 14.5px/1.3 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted);margin-top:3px;transition:color .35s}
 .qc-chip:hover span{border-color:var(--navy)}
 .qc-chip:active span{transform:scale(.97)}
 .qc-chip input:checked+span{background:var(--navy);border-color:var(--navy);color:#F4EDE6}
@@ -176,22 +176,22 @@ h1 em{color:var(--cu)}
 @media (max-width:350px){html,body{overflow-x:clip}}
 .qc-w{grid-column:1/-1}.qc-p{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:#334E68}.qc-err a{color:inherit;font-weight:600}
 .qc-f{display:grid;gap:4px;min-width:0}
-.qc-f label{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.qc-f label i{font-style:normal;text-transform:none;letter-spacing:0;font-family:var(--text);font-size:11px}
+.qc-f label{font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
+.qc-f label i{font-style:normal;text-transform:none;letter-spacing:0;font-family:var(--text);font-size:14px}
 .qc-f input{width:100%;border:0;border-bottom:1.5px solid rgba(16,42,67,.35);background:transparent;padding:8px 0 7px;font-size:16px;border-radius:0;transition:border-color .3s}
 .qc-f input:focus{outline:none;border-bottom-color:var(--cu)}
 .qc-f input:focus-visible{outline:none}
-.qc-f .msg{min-height:0;font-size:12.5px;line-height:1.3;color:#A0521F;max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.qc-f .msg{min-height:0;font-size:14.5px;line-height:1.3;color:#A0521F;max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
 .qc-f.bad .msg{max-height:72px}
 .qc-f.bad input{border-bottom-color:#C26A3D}
-.qc-err{margin:8px 0 0;min-height:36px;font-size:13px;line-height:18px;color:#A0521F}
+.qc-err{margin:8px 0 0;min-height:36px;font-size:14.5px;line-height:18px;color:#A0521F}
 .qc-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
-.qc-back{background:none;border:0;padding:10px 4px;cursor:pointer;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .3s,opacity .3s}
+.qc-back{background:none;border:0;padding:10px 4px;cursor:pointer;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted);transition:color .3s,opacity .3s}
 .qc-back:hover{color:var(--navy)}
 .qc-back[aria-hidden="true"]{opacity:0;pointer-events:none}
 .qc .btn{height:48px}
-.rate{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:14px 0 0;font-size:13px;color:#486581}
-.rate .st{color:var(--cu);letter-spacing:.08em;font-size:12px}
+.rate{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:14px 0 0;font-size:14.5px;color:#486581}
+.rate .st{color:var(--cu);letter-spacing:.08em;font-size:14.5px}
 .rate b{font:400 18px/1 var(--disp);color:var(--navy)}
 .qc .rate .tag{letter-spacing:.08em;padding:6px 8px}
 .qc .rate{gap:6px;padding-top:12px;border-top:1px dashed var(--hair)}
@@ -206,10 +206,10 @@ h1 em{color:var(--cu)}
 .qd-tel:hover{color:var(--navy)}
 .qc-done.urgent .qd-tel{display:inline-block}
 .qd-recap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:14px 0 0;padding:12px 0 0;border-top:1px dashed var(--hair);font-size:14px}
-.qd-recap dt{font:500 10px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.qd-recap dt{font:500 14.5px/1.6 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .qd-recap dd{margin:0;color:var(--navy)}
 .qd-again{margin:8px 0 0;padding:10px 0}
-.qd-demo{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.qd-demo{margin:8px 0 0;font-size:14.5px;color:var(--muted);line-height:1.45}
 .qd-demo a{color:var(--muted);text-underline-offset:3px}
 .qd-demo a:hover{color:var(--cu)}
 .hero-fade{opacity:0;transform:translateY(10px);transition:opacity .3s var(--ease),transform .5s var(--ease)}
@@ -243,7 +243,7 @@ h3{margin:0;font:400 clamp(24px,2.1vw,32px)/1.1 var(--disp)}
 .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(0deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/48px 48px,radial-gradient(50% 40% at 70% 30%,rgba(194,106,61,.35),transparent 70%)}
 .ph::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .ph:has(>img)>.cap{display:none}
-.ph .cap{position:absolute;left:14px;bottom:12px;z-index:1;color:rgba(244,237,230,.8);font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.ph .cap{position:absolute;left:14px;bottom:12px;z-index:1;color:rgba(244,237,230,.8);font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
 
 /* diagnosis */
@@ -253,7 +253,7 @@ h3{margin:0;font:400 clamp(24px,2.1vw,32px)/1.1 var(--disp)}
 .dg-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3.6vw,60px);align-items:start}
 .signs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0}
 .signs button{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 16px 0 12px;border:1px solid rgba(16,42,67,.2);border-radius:999px;background:rgba(250,250,247,.6);cursor:pointer;font-size:15px;transition:background .35s,border-color .35s,color .35s,transform .35s var(--ease)}
-.signs button .mono{font-size:10px;color:var(--muted);transition:color .35s}
+.signs button .mono{font-size:14px;color:var(--muted);transition:color .35s}
 .signs button:hover{border-color:var(--navy);transform:translateY(-2px)}
 .signs button:active{transform:scale(.97)}
 .signs button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#F4EDE6}
@@ -285,7 +285,7 @@ h3{margin:0;font:400 clamp(24px,2.1vw,32px)/1.1 var(--disp)}
 .house .mk .tbg{fill:#FFFDF9;stroke:var(--cu);stroke-width:1}
 .hs-dots{position:absolute;inset:0;pointer-events:none}
 .hs-dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;background:none;cursor:pointer;pointer-events:auto;display:grid;place-items:center;padding:0}
-.hs-dot i{width:18px;height:18px;border-radius:50%;background:#FFFDF9;border:1px solid rgba(16,42,67,.3);font:500 8.5px/16px var(--mono);font-style:normal;color:var(--muted);text-align:center;transition:transform .4s var(--ease),background .3s,color .3s,border-color .3s}
+.hs-dot i{width:18px;height:18px;border-radius:50%;background:#FFFDF9;border:1px solid rgba(16,42,67,.3);font:500 14.5px/16px var(--mono);font-style:normal;color:var(--muted);text-align:center;transition:transform .4s var(--ease),background .3s,color .3s,border-color .3s}
 .hs-dot:hover i{transform:scale(1.25);border-color:var(--cu);color:var(--cu)}
 .hs-dot[aria-pressed="true"] i{opacity:0}
 .hs-cap{display:flex;justify-content:space-between;gap:16px;margin-top:10px;color:var(--muted)}
@@ -295,13 +295,13 @@ h3{margin:0;font:400 clamp(24px,2.1vw,32px)/1.1 var(--disp)}
 .report [hidden]{display:none!important}
 .report .empty b{display:block;font:400 34px/1.1 var(--disp);color:var(--navy);margin-bottom:10px}
 .rp-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--hair);padding-bottom:16px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none}
 .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .chip.now{background:#FBE7DC;color:#B3471C}
 .chip.week{background:#E4EEF6;color:#1F5C8B}
 .chip.plan{background:#E9F1EA;color:#2E6B45}
 .rp-body{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;padding:24px 0;border-bottom:1px solid var(--hair)}
-.rp-body h4{margin:0 0 8px;font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rp-body h4{margin:0 0 8px;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .rp-body p{margin:0;font-size:16px;color:#243B53}
 .rp-title{font:400 clamp(30px,2.8vw,42px)/1.05 var(--disp);margin:18px 0 0}
 .rp-price{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
@@ -309,7 +309,7 @@ h3{margin:0;font:400 clamp(24px,2.1vw,32px)/1.1 var(--disp)}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
 .slots button{border:1px solid var(--hair);background:none;border-radius:6px;padding:14px 12px;text-align:left;cursor:pointer;transition:border-color .3s,background .3s,transform .3s var(--ease)}
 .slots button b{display:block;font:400 20px/1.1 var(--disp)}
-.slots button span{display:block;margin-top:6px;font:500 10px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.slots button span{display:block;margin-top:6px;font:500 14.5px/1.5 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .slots button:hover{border-color:var(--navy);transform:translateY(-2px)}
 .slots button[aria-pressed="true"]{background:var(--navy);color:#F4EDE6;border-color:var(--navy)}
 .slots button[aria-pressed="true"] span{color:#9FB3C8}
@@ -317,7 +317,7 @@ h3{margin:0;font:400 clamp(24px,2.1vw,32px)/1.1 var(--disp)}
 .bk.ready{opacity:1}
 .bk .btn{grid-column:1/-1;justify-self:start;white-space:nowrap}
 .field{display:grid;gap:6px;min-width:0}
-.field label{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.field label{font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .field input{width:100%;min-width:0;border:0;border-bottom:1.5px solid var(--navy);background:transparent;padding:10px 0;font-size:16px;border-radius:0}
 .field input:focus{outline:none;border-bottom-color:var(--cu)}
 .sent{display:none;margin-top:18px;padding:18px;border-radius:6px;background:#E9F1EA;color:#2E6B45}
@@ -332,7 +332,7 @@ h3{margin:0;font:400 clamp(24px,2.1vw,32px)/1.1 var(--disp)}
 .svc h3{font-size:clamp(28px,2.8vw,42px);transition:color .3s}
 .svc:hover h3{color:var(--cu)}
 .svc p{margin:0;color:#334E68;font-size:16px}
-.svc .from{font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--muted);text-align:right;white-space:nowrap}
+.svc .from{font:500 14.5px/1 var(--mono);letter-spacing:0;color:var(--muted);text-align:right;white-space:nowrap}
 .svc .from b{display:block;font:400 26px/1 var(--disp);color:var(--navy);letter-spacing:0;margin-top:6px}
 .svc h3{position:relative}
 .tee-a{position:absolute;left:-14px;top:55%;width:1px;height:1px}
@@ -354,11 +354,11 @@ h3{margin:0;font:400 clamp(24px,2.1vw,32px)/1.1 var(--disp)}
 .tk-head b{font:400 24px/1 var(--disp)}
 .tk-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair)}
 .tk-row{position:relative}
-.tk-row span:last-of-type{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.tk-row span:last-of-type{font-family:var(--mono);font-size:14.5px;white-space:nowrap}
 .tk-total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 20px}
 .tk-total b{font:400 36px/1 var(--disp)}
-.tag{display:inline-flex;align-items:center;border:1px solid var(--hair);border-radius:999px;padding:6px 10px;font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:var(--page)}
-.stamp{position:absolute;left:50%;top:50%;border:3px solid #2E6B45;color:#2E6B45;padding:7px 12px;font:500 16px/1 var(--mono);letter-spacing:.2em;transform:translate(-50%,-50%) rotate(-8deg) scale(2.2);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s;border-radius:4px;pointer-events:none}
+.tag{display:inline-flex;align-items:center;border:1px solid var(--hair);border-radius:999px;padding:6px 10px;font:500 12px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted);background:var(--page)}
+.stamp{position:absolute;left:50%;top:50%;border:3px solid #2E6B45;color:#2E6B45;padding:7px 12px;font:500 16px/1 var(--mono);letter-spacing:0;transform:translate(-50%,-50%) rotate(-8deg) scale(2.2);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s;border-radius:4px;pointer-events:none}
 .stamp.on{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:.85}
 
 /* renovation */
@@ -371,7 +371,7 @@ h3{margin:0;font:400 clamp(24px,2.1vw,32px)/1.1 var(--disp)}
 .rn-txt .lead{color:#BCCCDC}
 .rn-steps{list-style:none;margin:var(--s4) 0 0;padding:0;counter-reset:s}
 .rn-steps li{padding:18px 0 18px 48px;border-top:1px solid rgba(244,237,230,.14);position:relative;color:#D9E2EC}
-.rn-steps li::before{counter-increment:s;content:"0" counter(s);position:absolute;left:0;top:20px;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--cu-l)}
+.rn-steps li::before{counter-increment:s;content:"0" counter(s);position:absolute;left:0;top:20px;font:500 14.5px/1 var(--mono);letter-spacing:0;color:var(--cu-l)}
 .rn-steps b{display:block;font:400 24px/1.2 var(--disp);color:#F4EDE6;font-weight:400}
 .reno .eyebrow{color:var(--cu-l)}
 
@@ -382,7 +382,7 @@ h3{margin:0;font:400 clamp(24px,2.1vw,32px)/1.1 var(--disp)}
 .rv:nth-child(2){grid-column:7/13;margin-top:120px}
 .rv:nth-child(3){grid-column:2/7;margin-top:-60px}
 .rv p{font:400 clamp(24px,2.2vw,32px)/1.25 var(--disp);margin:16px 0}
-cite{font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+cite{font:500 14.5px/1 var(--mono);font-style:normal;letter-spacing:0;text-transform:none;color:var(--muted)}
 .rating{display:flex;align-items:center;gap:12px}
 .rating b{font:400 44px/1 var(--disp)}
 
@@ -455,7 +455,7 @@ main{background:var(--page)}
 .ba-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,96px);align-items:center}
 .ba-meta{list-style:none;margin:var(--s4) 0 0;padding:0;border-top:1px solid var(--hair)}
 .ba-meta li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--hair);font-size:15px}
-.ba-meta li span:first-child{font:500 10.5px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ba-meta li span:first-child{font:500 14.5px/1.8 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .ba{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#0F1C2A}
 .ba .ph{position:absolute;inset:0}
 .ba .bef{position:absolute;inset:0;z-index:2;clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
@@ -495,8 +495,8 @@ main{background:var(--page)}
 .jtip.below{transform:translate(-50%,18px)}
 .jtip.on{opacity:1}
 .jtip b{display:block;font:400 19px/1.15 var(--disp);margin:4px 0 2px}
-.jtip .mono{color:var(--cu-l);font-size:9.5px}
-.jtip span{font-size:13px;color:#BCCCDC}
+.jtip .mono{color:var(--cu-l);font-size:14px}
+.jtip span{font-size:14.5px;color:#BCCCDC}
 .chk{border-top:1.5px solid var(--navy);padding-top:22px}
 .chk h3{font-size:clamp(26px,2.2vw,34px)}
 .chk form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:18px}
@@ -526,7 +526,7 @@ main{background:var(--page)}
 .creds{list-style:none;margin:var(--s6) 0 0;padding:28px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid rgba(244,237,230,.14);position:relative}
 .creds li{padding:4px 22px 4px 0;display:grid;gap:8px;align-content:start}
 .creds li+li{padding-left:22px;border-left:1px solid rgba(244,237,230,.12)}
-.creds .mono{color:#9FB3C8;font-size:10px}
+.creds .mono{color:#9FB3C8;font-size:14px}
 .creds b{font:400 22px/1.15 var(--disp);color:#F4EDE6}
 .creds-hd{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:var(--s6)}
 .creds-hd+.creds{margin-top:18px}
@@ -618,6 +618,31 @@ main{background:var(--page)}
 }
 /* the "want this" link is easy to tap */
 .cbar>a{position:relative}.cbar>a::after{content:"";position:absolute;inset:-15px -14px}
+
+/* ===== real photos, plainer and lighter (Dec 2026) ===== */
+:root{--padL:clamp(24px,5vw,96px);--s6:clamp(60px,6.4vw,96px)}
+#pipe,.tee-a,#pipeEnd{display:none!important}
+.mono{line-height:1.45}
+.hero{padding:clamp(20px,3vh,36px) 0 var(--s5)}
+.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;min-height:0}
+.h-txt{padding-top:clamp(16px,5vh,64px)}
+.h-art{align-items:start;grid-template-rows:auto auto}
+.arch,.arch img{transform:none}.arch{grid-area:1/1;opacity:1;width:100%;aspect-ratio:auto;height:clamp(220px,34vh,360px);margin:0;border-radius:12px;background:#D9DEE2}
+.arch img{object-position:50% 45%}
+.qc{grid-area:2/1;width:100%;margin-top:22px;justify-self:stretch}
+.qc-chip span small{font-size:13px;text-transform:none;letter-spacing:0}
+.qc-step[data-step="1"]{min-height:0}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:var(--s4)}.strip figure{margin:0}
+.strip img{display:block;width:100%;height:clamp(210px,20vw,300px);object-fit:cover;border-radius:10px}.strip figcaption{font-size:18px;margin-top:10px}
+.svcs{margin-top:var(--s4)}
+.vans{margin:28px 0 36px}.vans img{display:block;width:100%;height:clamp(220px,32vw,460px);object-fit:cover;border-radius:12px}
+.house .run{stroke-width:3.8}.house .fx{stroke-width:1.8}.house .lbl{font-size:12px;letter-spacing:0;text-transform:none;fill:#52667A}.house .mk text{letter-spacing:0;text-transform:none;font-size:13px}
+.hs-dot i{font-size:12px;width:22px;height:22px;line-height:20px;color:var(--navy)}
+.report{min-height:0}
+:root{--muted:#52667A}.btn{--cu:#B25C31}.eyebrow{color:#A9552B}
+.rv:nth-child(n){grid-column:span 4;margin-top:0;padding-top:20px}.rv p{font-size:clamp(21px,1.7vw,26px)}
+@media (max-width:860px){:root{--padL:20px}.hero .wrap{grid-template-columns:1fr;gap:20px}.h-txt{padding:8px 0 0}.arch{grid-area:2/1;height:240px;margin:20px 0 0}.qc{grid-area:1/1;margin-top:8px}
+.strip{grid-template-columns:1fr}.strip img{height:220px}.rv:nth-child(n){grid-column:1/-1;margin-left:0}}
 </style>
 </head>
 <body>
@@ -679,10 +704,10 @@ main{background:var(--page)}
       </div>
     </div>
     <div class="h-art">
-      <div class="arch"><img src="assets/hero.jpg" srcset="assets/m/hero-640.jpg 640w, assets/m/hero-960.jpg 960w, assets/m/hero-1400.jpg 1400w, assets/hero.jpg 1792w" sizes="(max-width:600px) 60vw, (max-width:1000px) 83vw, 26vw" alt="A finished bathroom with a soaking tub and brass floor-mounted faucet, beside an opened wall showing the new red and blue supply lines and white drain stack" fetchpriority="high" onerror="this.remove()"><div class="arch-cap mono"><span>Bath + rough-in</span><span>Alta Vista</span></div></div>
+      <div class="arch"><img src="assets/hero.webp" srcset="assets/hero-s.webp 800w, assets/hero.webp 2000w" sizes="(max-width:860px) 92vw, 46vw" alt="Plumber tightening a fitting on a pipe" style="object-position:50% 45%" fetchpriority="high"></div>
 
       <form class="qc hero-fade" id="quote" novalidate aria-label="Get a free plumbing quote">
-        <div class="qc-top"><span class="mono">Free quote · 3 taps</span><span class="mono" aria-live="polite"><span class="sr">Step </span><b id="qcN">01</b> / 03</span></div>
+        <div class="qc-top"><span class="mono">Free quote · 3 taps</span><span class="mono" aria-live="polite"><span class="sr">Step </span><b id="qcN">1</b> / 3</span></div>
         <div class="qc-prog" aria-hidden="true"><i id="qcBar"></i></div>
         <div class="qc-body">
           <fieldset class="qc-step" data-step="1">
@@ -764,14 +789,14 @@ main{background:var(--page)}
     <div class="dg-grid">
       <div data-r>
         <div class="signs" id="signs" role="group" aria-label="Signs you're noticing">
-          <button type="button" data-k="pressure" aria-pressed="false"><span class="mono">01</span>Low pressure</button>
-          <button type="button" data-k="smell" aria-pressed="false"><span class="mono">02</span>Sewer smell</button>
-          <button type="button" data-k="ceiling" aria-pressed="false"><span class="mono">03</span>Damp ceiling</button>
-          <button type="button" data-k="heater" aria-pressed="false"><span class="mono">04</span>Water heater rumble</button>
-          <button type="button" data-k="drains" aria-pressed="false"><span class="mono">05</span>Slow drains</button>
-          <button type="button" data-k="frozen" aria-pressed="false"><span class="mono">06</span>Frozen pipe</button>
-          <button type="button" data-k="sink" aria-pressed="false"><span class="mono">07</span>Leak under the sink</button>
-          <button type="button" data-k="sump" aria-pressed="false"><span class="mono">08</span>Sump won't start</button>
+          <button type="button" data-k="pressure" aria-pressed="false"><span class="mono">1</span>Low pressure</button>
+          <button type="button" data-k="smell" aria-pressed="false"><span class="mono">2</span>Sewer smell</button>
+          <button type="button" data-k="ceiling" aria-pressed="false"><span class="mono">3</span>Damp ceiling</button>
+          <button type="button" data-k="heater" aria-pressed="false"><span class="mono">4</span>Water heater rumble</button>
+          <button type="button" data-k="drains" aria-pressed="false"><span class="mono">5</span>Slow drains</button>
+          <button type="button" data-k="frozen" aria-pressed="false"><span class="mono">6</span>Frozen pipe</button>
+          <button type="button" data-k="sink" aria-pressed="false"><span class="mono">7</span>Leak under the sink</button>
+          <button type="button" data-k="sump" aria-pressed="false"><span class="mono">8</span>Sump won't start</button>
         </div>
         <div class="house" id="house">
           <div class="house-in" id="houseIn">
@@ -853,12 +878,12 @@ main{background:var(--page)}
             <div class="hs-dots" id="hsDots"></div>
           </div>
         </div>
-        <div class="hs-cap mono"><span>Fig. 03 · A typical Ottawa house, cut away</span><span>Supply <span style="color:#9FB3C8">—</span> · Drain <span style="color:#C9D3DC">━</span></span></div>
+        <div class="hs-cap mono"><span>A typical Ottawa house, cut away</span><span>Supply <span style="color:#9FB3C8">—</span> · Drain <span style="color:#C9D3DC">━</span></span></div>
       </div>
       <div class="report" id="report" aria-live="polite" data-r style="--d:.1s">
         <div class="empty" id="rpEmpty"><div><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 50 H44 Q56 50 56 38 V8" fill="none" stroke="#C26A3D" stroke-width="6" stroke-linecap="round"/><path d="M6 50 H44 Q56 50 56 38 V8" fill="none" stroke="#E9A57C" stroke-width="2" stroke-linecap="round"/><path d="M70 30 h40" stroke="#B9C7D4" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/></svg><b>Pick a sign.</b>The house shows where it usually starts.</div></div>
         <div id="rpFull" hidden>
-          <div class="rp-top"><span class="mono" style="color:var(--muted)">Probable source · <span id="rpFig">Fig 01</span></span><span class="chip" id="rpChip">Book this week</span></div>
+          <div class="rp-top"><span class="mono" style="color:var(--muted)">Probable source</span><span class="chip" id="rpChip">Book this week</span></div>
           <h3 class="rp-title" id="rpTitle"></h3>
           <div class="rp-body">
             <div><h4>Probable cause</h4><p id="rpCause"></p></div>
@@ -890,6 +915,7 @@ main{background:var(--page)}
   <div class="wrap">
     <p class="eyebrow mono" data-r>Services <span class="tag">Example prices</span></p>
     <h2 id="svTitle" style="margin-top:20px"><span class="ln" data-l><span>Everything that</span></span><span class="ln" data-l><span>carries <em>water</em>.</span></span></h2>
+    <div class="strip"><figure data-r><img src="assets/job-sink.webp" srcset="assets/job-sink-s.webp 800w, assets/job-sink.webp 1200w" sizes="(max-width:860px) 92vw, 30vw" alt="Running water at a kitchen sink with a black faucet" style="object-position:50% 60%" loading="lazy"><figcaption>Sinks and faucets</figcaption></figure><figure data-r><img src="assets/job-heater.webp" srcset="assets/job-heater-s.webp 800w, assets/job-heater.webp 1200w" sizes="(max-width:860px) 92vw, 30vw" alt="Water heater beside a furnace in a clean basement" style="object-position:62% 60%" loading="lazy"><figcaption>Water heaters</figcaption></figure><figure data-r><img src="assets/job-bath.webp" srcset="assets/job-bath-s.webp 800w, assets/job-bath.webp 1200w" sizes="(max-width:860px) 92vw, 30vw" alt="Finished white bathroom with a vanity and washer" style="object-position:50% 60%" loading="lazy"><figcaption>Bathrooms</figcaption></figure></div>
     <div class="svcs">
       <div class="svc" data-r><h3><span class="tee-a"></span>Drains &amp; sewer lines</h3><p>Snaking, hydro-jetting and a camera down the line so you see the problem we found.</p><span class="from">From<b>$165</b></span></div>
       <div class="svc" data-r><h3><span class="tee-a"></span>Water heaters</h3><p>Tank and tankless, gas and electric. Most replacements done the same day.</p><span class="from">From<b>$1,900</b></span></div>
@@ -931,7 +957,7 @@ main{background:var(--page)}
 <!-- 6 RENOVATION -->
 <section class="reno" id="reno" data-pipe="L" data-cross="0" data-wipe aria-labelledby="rnTitle">
   <div class="rn-grid">
-    <div class="rn-photo"><div class="ph" data-ph="side"><span class="cap">Photo · reno-01.jpg</span><img id="rnImg" src="assets/reno-01.jpg" srcset="assets/m/reno-01-640.jpg 640w, assets/m/reno-01-960.jpg 960w, assets/reno-01.jpg 1440w" sizes="(max-width:600px) 73vw, (max-width:1000px) 90vw, 64vw" alt="A plumber's hands soldering a copper fitting inside an opened bathroom wall" loading="lazy" onerror="this.remove()"></div></div>
+    <div class="rn-photo"><div class="ph" data-ph="side"><img id="rnImg" src="assets/reno-01.jpg" srcset="assets/m/reno-01-640.jpg 640w, assets/m/reno-01-960.jpg 960w, assets/reno-01.jpg 1440w" sizes="(max-width:600px) 73vw, (max-width:1000px) 90vw, 64vw" alt="A plumber's hands soldering a copper fitting inside an opened bathroom wall" loading="lazy" onerror="this.remove()"></div></div>
     <div class="rn-txt">
       <p class="eyebrow mono" data-r>Renovation plumbing</p>
       <h2 id="rnTitle" style="margin-top:20px"><span class="ln" data-l><span>Behind the wall,</span></span><span class="ln" data-l><span>done <em>properly</em>.</span></span></h2>
@@ -961,8 +987,8 @@ main{background:var(--page)}
     </div>
     <div data-r style="--d:.1s">
       <div class="ba" id="ba" style="--p:50%">
-        <div class="ph aft"><span class="cap" style="left:auto;right:14px">Photo · job-03.jpg</span><img src="assets/job-03.jpg" srcset="assets/m/job-03-640.jpg 640w, assets/m/job-03-960.jpg 960w, assets/m/job-03-1400.jpg 1400w, assets/job-03.jpg 1800w" sizes="(max-width:600px) 60vw, (max-width:1000px) 83vw, 50vw" alt="After: the oak vanity with a new white counter, a brushed brass faucet, chrome supply lines and a repaired wall and floor" loading="lazy" draggable="false" onerror="this.remove()"></div>
-        <div class="bef"><div class="ph"><span class="cap">Photo · before.jpg</span><img src="assets/before.jpg" srcset="assets/m/before-640.jpg 640w, assets/m/before-960.jpg 960w, assets/m/before-1400.jpg 1400w, assets/before.jpg 1800w" sizes="(max-width:600px) 60vw, (max-width:1000px) 83vw, 50vw" alt="Before: the same vanity with a cracked counter, an old chrome faucet and water-damaged, missing wall tile under the drain" loading="lazy" draggable="false" onerror="this.remove()"></div></div>
+        <div class="ph aft"><img src="assets/job-03.jpg" srcset="assets/m/job-03-640.jpg 640w, assets/m/job-03-960.jpg 960w, assets/m/job-03-1400.jpg 1400w, assets/job-03.jpg 1800w" sizes="(max-width:600px) 60vw, (max-width:1000px) 83vw, 50vw" alt="After: the oak vanity with a new white counter, a brushed brass faucet, chrome supply lines and a repaired wall and floor" loading="lazy" draggable="false" onerror="this.remove()"></div>
+        <div class="bef"><div class="ph"><img src="assets/before.jpg" srcset="assets/m/before-640.jpg 640w, assets/m/before-960.jpg 960w, assets/m/before-1400.jpg 1400w, assets/before.jpg 1800w" sizes="(max-width:600px) 60vw, (max-width:1000px) 83vw, 50vw" alt="Before: the same vanity with a cracked counter, an old chrome faucet and water-damaged, missing wall tile under the drain" loading="lazy" draggable="false" onerror="this.remove()"></div></div>
         <span class="bl l mono">Before</span><span class="bl r mono">After</span>
         <div class="ba-h" id="baH" role="slider" tabindex="0" aria-label="Before and after comparison. Use the arrow keys to reveal more of either photo." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% before"><span class="pp" aria-hidden="true"></span><span class="kn" aria-hidden="true"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="4" fill="#E9A57C"/><rect class="lv" x="2" y="11" width="22" height="4" rx="2" fill="#F4EDE6"/></svg></span></div>
       </div>
@@ -979,9 +1005,9 @@ main{background:var(--page)}
       <div class="rating" data-r><b>4.9</b><span class="mono" style="color:var(--muted)">out of 5</span><span class="tag">Example rating</span></div>
     </div>
     <div class="rv-grid">
-      <blockquote class="rv" data-r><div class="ph rv-ph" data-ph="up"><span class="cap">Photo · job-01.jpg · sump pump + battery backup, sealed cover</span><img src="assets/job-01.jpg" srcset="assets/m/job-01-640.jpg 640w, assets/m/job-01-960.jpg 960w, assets/m/job-01-1400.jpg 1400w, assets/job-01.jpg 1800w" sizes="(max-width:600px) 60vw, (max-width:1000px) 83vw, 41vw" alt="A new sump pump under a clear sealed cover, with a battery backup on the shelf beside it, in a Barrhaven basement" loading="lazy" onerror="this.remove()"></div><span class="tag">Example review</span><p>Sump pump died at 2 a.m. in April. Someone answered, talked me through it, and a plumber was here by 6.</p><cite>Rob K. · Barrhaven</cite></blockquote>
-      <blockquote class="rv" data-r><div class="ph rv-ph" data-ph="up"><span class="cap">Photo · job-02.jpg</span><img src="assets/job-02.jpg" srcset="assets/m/job-02-640.jpg 640w, assets/m/job-02-960.jpg 960w, assets/m/job-02-1400.jpg 1400w, assets/job-02.jpg 1800w" sizes="(max-width:600px) 56vw, (max-width:1000px) 81vw, 41vw" alt="A newly installed water heater with clean copper connections" loading="lazy" onerror="this.remove()"></div><span class="tag">Example review</span><p>The price on the work order was the price on the invoice. That's never happened to me before.</p><cite>Anne-Marie D. · The Glebe</cite></blockquote>
-      <blockquote class="rv" data-r><div class="ph rv-ph" data-ph="up"><span class="cap">Photo · job-03.jpg</span><img src="assets/job-03.jpg" srcset="assets/m/job-03-640.jpg 640w, assets/m/job-03-960.jpg 960w, assets/m/job-03-1400.jpg 1400w, assets/job-03.jpg 1800w" sizes="(max-width:600px) 60vw, (max-width:1000px) 83vw, 50vw" alt="A bathroom vanity with a new faucet and chrome supply lines" loading="lazy" onerror="this.remove()"></div><span class="tag">Example review</span><p>Fresh drop sheets every morning, for nine days. The bathroom was cleaner each night than when they came.</p><cite>Jason W. · Kanata</cite></blockquote>
+      <blockquote class="rv" data-r><div class="ph rv-ph" data-ph="up"><img src="assets/job-01.jpg" srcset="assets/m/job-01-640.jpg 640w, assets/m/job-01-960.jpg 960w, assets/m/job-01-1400.jpg 1400w, assets/job-01.jpg 1800w" sizes="(max-width:600px) 60vw, (max-width:1000px) 83vw, 41vw" alt="A new sump pump under a clear sealed cover, with a battery backup on the shelf beside it, in a Barrhaven basement" loading="lazy" onerror="this.remove()"></div><span class="tag">Example review</span><p>Sump pump died at 2 a.m. in April. Someone answered, talked me through it, and a plumber was here by 6.</p><cite>Rob K. · Barrhaven</cite></blockquote>
+      <blockquote class="rv" data-r><div class="ph rv-ph" data-ph="up"><img src="assets/job-02.jpg" srcset="assets/m/job-02-640.jpg 640w, assets/m/job-02-960.jpg 960w, assets/m/job-02-1400.jpg 1400w, assets/job-02.jpg 1800w" sizes="(max-width:600px) 56vw, (max-width:1000px) 81vw, 41vw" alt="A newly installed water heater with clean copper connections" loading="lazy" onerror="this.remove()"></div><span class="tag">Example review</span><p>The price on the work order was the price on the invoice. That's never happened to me before.</p><cite>Anne-Marie D. · The Glebe</cite></blockquote>
+      <blockquote class="rv" data-r><div class="ph rv-ph" data-ph="up"><img src="assets/job-03.jpg" srcset="assets/m/job-03-640.jpg 640w, assets/m/job-03-960.jpg 960w, assets/m/job-03-1400.jpg 1400w, assets/job-03.jpg 1800w" sizes="(max-width:600px) 60vw, (max-width:1000px) 83vw, 50vw" alt="A bathroom vanity with a new faucet and chrome supply lines" loading="lazy" onerror="this.remove()"></div><span class="tag">Example review</span><p>Fresh drop sheets every morning, for nine days. The bathroom was cleaner each night than when they came.</p><cite>Jason W. · Kanata</cite></blockquote>
     </div>
   </div>
 </section>
@@ -989,7 +1015,7 @@ main{background:var(--page)}
 <!-- 8 FAQ -->
 <section class="sec faq tone" id="faq" data-pipe="L" data-tone="#EEF2F5" aria-labelledby="fqTitle">
   <div class="wrap fq-grid">
-    <div><p class="eyebrow mono" data-r>Questions</p><h2 id="fqTitle" style="margin-top:20px"><span class="ln" data-l><span>Plain <em>answers</em>.</span></span></h2><figure class="fq-fig" data-r><div class="ph" data-ph><span class="cap">Photo · valve-01.jpg</span><img src="assets/valve-01.jpg" srcset="assets/m/valve-01-640.jpg 640w, assets/m/valve-01-960.jpg 960w, assets/valve-01.jpg 1440w" sizes="(max-width:600px) 60vw, (max-width:1000px) 83vw, 24vw" alt="A main water shut-off valve beside the water meter in a basement" loading="lazy" onerror="this.remove()"></div><figcaption class="mono">Know where this is. Main shut-off, usually by the meter.</figcaption></figure></div>
+    <div><p class="eyebrow mono" data-r>Questions</p><h2 id="fqTitle" style="margin-top:20px"><span class="ln" data-l><span>Plain <em>answers</em>.</span></span></h2><figure class="fq-fig" data-r><div class="ph" data-ph><img src="assets/valve-01.jpg" srcset="assets/m/valve-01-640.jpg 640w, assets/m/valve-01-960.jpg 960w, assets/valve-01.jpg 1440w" sizes="(max-width:600px) 60vw, (max-width:1000px) 83vw, 24vw" alt="A main water shut-off valve beside the water meter in a basement" loading="lazy" onerror="this.remove()"></div><figcaption class="mono">Know where this is. Main shut-off, usually by the meter.</figcaption></figure></div>
     <div data-r>
       <details><summary>How do I stop my pipes freezing?<i aria-hidden="true"></i></summary><p>Keep the heat at 15°C or more, even when you're away. Open the cabinet doors under sinks on outside walls, and shut off and drain the outdoor taps in October. If a pipe has frozen before, it'll freeze again: we can insulate or re-route it.</p></details>
       <details><summary>Do you charge for a visit?<i aria-hidden="true"></i></summary><p>The visit is $89 on weekdays from 8 to 6, and $149 on evenings, weekends and holidays. It comes off the price if you go ahead with the work. Quotes for planned work, such as a water heater, a backwater valve or a renovation, are free. You'll know the price before anything starts.</p></details>
@@ -1015,9 +1041,10 @@ main{background:var(--page)}
       <div><p class="eyebrow mono" data-r>Service area</p><h2 id="arTitle" style="margin-top:20px"><span class="ln" data-l><span>Where our vans <em>go</em>.</span></span></h2></div>
       <div class="resp" data-r><b>~75 min</b><span class="mono">Typical emergency arrival, central Ottawa</span><span class="tag">Example stat</span></div>
     </div>
+    <div class="vans" data-r><img src="assets/vans.webp" srcset="assets/vans-s.webp 800w, assets/vans.webp 2000w" sizes="92vw" alt="Two white service vans parked side by side" style="object-position:50% 88%" loading="lazy"></div>
     <div class="map-grid">
       <figure class="map" data-r style="margin:0">
-        <div class="map-hd mono"><span>Fig. 09 · Jobs this year, Ottawa</span><span><span class="tag">Example jobs</span> &nbsp;45.42° N · 75.70° W</span></div>
+        <div class="map-hd mono"><span>Jobs this year, Ottawa</span><span><span class="tag">Example jobs</span></span></div>
         <div class="map-sc" id="mapSc"><div class="map-cv" id="mapCv">
           <svg viewBox="0 0 1000 620" role="img" aria-labelledby="mapT">
             <title id="mapT">Stylised map of Ottawa with the Ottawa River, the Rideau River and sixteen example job locations</title>
@@ -1069,7 +1096,7 @@ main{background:var(--page)}
 <section class="sec own tone" id="owner" data-pipe="R" data-tone="#F6F1EA" aria-labelledby="owTitle">
   <div class="wrap own-grid">
     <figure style="margin:0" data-r>
-      <div class="ph own-ph" data-ph="arch"><span class="cap">Photo · owner.jpg</span><img src="assets/owner.jpg" srcset="assets/m/owner-640.jpg 640w, assets/m/owner-960.jpg 960w, assets/owner.jpg 1120w" sizes="(max-width:600px) 56vw, (max-width:1000px) 47vw, 32vw" alt="Sandro V., owner of Copperline Plumbing, holding a pipe wrench in a basement mechanical room" loading="lazy" onerror="this.remove()"></div>
+      <div class="ph own-ph" data-ph="arch"><img src="assets/owner.jpg" srcset="assets/m/owner-640.jpg 640w, assets/m/owner-960.jpg 960w, assets/owner.jpg 1120w" sizes="(max-width:600px) 56vw, (max-width:1000px) 47vw, 32vw" alt="Sandro V., owner of Copperline Plumbing, holding a pipe wrench in a basement mechanical room" loading="lazy" onerror="this.remove()"></div>
       <figcaption class="own-cap mono"><span>Sandro V. · Owner</span><span>Licensed plumber</span></figcaption>
     </figure>
     <div>
@@ -1078,7 +1105,7 @@ main{background:var(--page)}
       <q data-r>Ottawa houses are hard on plumbing. Minus thirty in January, a flood of meltwater in April, and a lot of 1950s copper and cast iron in between. We price the job before we start, we leave the basement cleaner than we found it, and if something we did fails, <em>we come back</em>.</q>
       <div class="sig" data-r><b>Sandro V.</b><span class="mono">Owner · 19 years on the tools</span><span class="tag">Example</span></div>
       <div class="crew" data-r>
-        <div class="ph" data-ph><span class="cap" style="font-size:8px">reno-01.jpg</span><img src="assets/reno-01.jpg" srcset="assets/m/reno-01-640.jpg 640w, assets/m/reno-01-960.jpg 960w, assets/reno-01.jpg 1440w" sizes="(max-width:600px) 73vw, (max-width:1000px) 90vw, 64vw" alt="A Copperline plumber soldering a copper fitting inside an opened wall" loading="lazy" onerror="this.remove()"></div>
+        <div class="ph" data-ph><img src="assets/reno-01.jpg" srcset="assets/m/reno-01-640.jpg 640w, assets/m/reno-01-960.jpg 960w, assets/reno-01.jpg 1440w" sizes="(max-width:600px) 73vw, (max-width:1000px) 90vw, 64vw" alt="A Copperline plumber soldering a copper fitting inside an opened wall" loading="lazy" onerror="this.remove()"></div>
         <p><b>Six people, all on payroll.</b>Four licensed plumbers and two apprentices. No subcontractors, so the person who quotes the job is on the team that does it.</p>
       </div>
     </div>
@@ -1294,7 +1321,7 @@ var QP={'Drain or sewer':'Drain clearing starts at $165.','Water heater':'A new 
 function setStep(n, focus){
   if(n===3){ var soon=qVal('job')==='Emergency'||qVal('when')==='Right now'; $('#qcP').textContent=(QP[qVal('job')]||'')+(soon?' We call back within 10 minutes.':' Before HST. We call back within one business day.'); }
   qSteps.forEach(function(s){ var k=+s.getAttribute('data-step'), on=k===n; s.classList.toggle('off',!on); s.classList.toggle('back',!on && k<n); if(on) s.removeAttribute('inert'); else s.setAttribute('inert',''); });
-  qStep=n; qN.textContent='0'+n; qBar.style.width=(n/3*100).toFixed(1)+'%';
+  qStep=n; qN.textContent=n; qBar.style.width=(n/3*100).toFixed(1)+'%';
   qBack.setAttribute('aria-hidden', n===1?'true':'false'); qBack.tabIndex = n===1?-1:0;
   qGoT.textContent = n===3 ? 'Get my quote' : 'Continue';
   qErr.textContent='';
@@ -1341,7 +1368,7 @@ function qFinish(nm, pc, em){
   qDoneEl.classList.toggle('urgent', urgent);
   qSteps.forEach(function(s){ s.classList.add('off'); s.classList.add('back'); s.setAttribute('inert',''); });
   qDoneEl.removeAttribute('inert'); qDoneEl.classList.remove('off');
-  qc.classList.add('done'); qDone=true; swapAt=performance.now(); qBar.style.width='100%'; qN.textContent='03'; qShow($('#qdStamp'));
+  qc.classList.add('done'); qDone=true; swapAt=performance.now(); qBar.style.width='100%'; qN.textContent='3'; qShow($('#qdStamp'));
   setTimeout(function(){ qDoneEl.focus({preventScroll:true}); }, RM?0:200);
 }
 function openQuote(){
@@ -1358,14 +1385,14 @@ function openQuote(){
 
 /* ---------- what's that sign? ---------- */
 var S={
-  pressure:{n:'01',t:'Pressure\'s dropping on the supply side.',chip:['week','Book this week'],cause:'A worn pressure-reducing valve by the meter, a main shut-off that isn\'t fully open, or old galvanized pipe closing up with scale. If it\'s only one tap, it\'s usually that tap\'s aerator.',now:'Is it every tap or just one? Unscrew the aerator on the weak tap and rinse it. Check the main valve by the meter is fully open.',price:'$120 – $650 · repiping quoted on site',runs:['svc','riser','upToilet','upShower','kit'],fx:['fxMeter'],pt:[139,420],lab:'Pressure valve · main',dx:-10,dy:-46},
-  smell:{n:'02',t:'A dry trap, or a vent that can\'t breathe.',chip:['week','Book this week'],cause:'Basement floor drains that rarely see water dry out, and the trap stops holding back sewer gas. Less often it\'s a blocked roof vent or a cracked seal on the stack.',now:'Pour a litre of water into each floor drain, then a spoon of mineral oil to slow evaporation. If the smell is back within a day, call us.',price:'$0 – $380 · camera inspection $180',runs:['floorDr','stack'],fx:['fxDrain'],pt:[320,470],lab:'Dry floor-drain trap',dx:20,dy:-40},
-  ceiling:{n:'03',t:'Something upstairs is leaking into the floor.',chip:['now','Look at it today'],cause:'Usually a failed toilet wax ring or a shower valve leaking inside the wall. The stain shows up on the ceiling below, often a little away from the actual leak.',now:'Run the shower for five minutes, then flush a few times and watch the stain. Put a towel down. Don\'t cut into the drywall yet.',price:'$220 – $650 · drywall repair extra',runs:['toiletDr','showerDr','upToilet','upShower'],fx:['fxToilet','fxTub'],pt:[164,250],lab:'Wax ring · shower valve',dx:40,dy:36,stain:true},
-  heater:{n:'04',t:'Sediment in the tank, or a tank at the end of its life.',chip:['week','Book this week'],cause:'Minerals in the water settle on the tank floor. The burner heats through that layer and trapped water pops and rumbles. It wastes gas and shortens the tank\'s life.',now:'Find the date on the tank\'s label. Under 8 years, a flush may fix it. Over 10 to 12, plan the replacement. Any water on the floor around it: call today.',price:'$180 flush · $1,900 – $3,200 new tank',runs:['heatC','heatH'],fx:['fxTank'],pt:[426,425],lab:'Sediment in the tank',dx:-36,dy:-56},
-  drains:{n:'05',t:'A clog, or the main line if it\'s several.',chip:['week','Book this week'],cause:'One slow sink is usually hair and soap in the trap, or grease in the kitchen line. If several drains are slow, or the floor drain gurgles when the washer empties, it\'s the main line.',now:'Skip the chemical cleaners: they eat older pipe. Try a plunger. Run the kitchen tap and listen at the basement floor drain.',price:'$165 for one drain · up to $295 for the main line · camera +$180, only if it clogs again',runs:['kitDr','stack'],fx:['fxDrain'],pt:[230,452],lab:'Main line · cleanout',dx:-150,dy:-50},
-  frozen:{n:'06',t:'A supply line on a cold outside wall.',chip:['now','Do this now'],cause:'Lines that run through an outside wall, a crawlspace or out to the hose bib freeze first, usually below −20°C. Ice can split copper and you won\'t see it until it thaws.',now:'Open the tap so water can move. Open the cabinet doors and warm the wall with a hair dryer, never an open flame. If nothing comes out at all, close the main and call.',price:'$220 – $480 · thaw + insulate',runs:['bib','kit'],fx:['fxBib'],pt:[588,323],lab:'Outside-wall line',dx:-150,dy:-62},
-  sink:{n:'07',t:'A loose fitting or a worn supply line.',chip:['now','Do this now'],cause:'A compression nut that\'s worked loose, a braided supply line that\'s failing, or a cracked trap under the sink.',now:'Close the two small shut-off valves under the sink, clockwise. Put a bucket under it and dry out the cabinet floor. Tighten a loose nut a quarter turn by hand. Still dripping? Stop there and call us.',price:'$150 – $340',runs:['kit','kitDr'],fx:[],pt:[486,312],lab:'Supply line · trap',dx:-160,dy:-54},
-  sump:{n:'08',t:'The float, the pump, or a frozen line.',chip:['now','Do this now'],cause:'A float switch that\'s stuck, a pump that\'s burned out or, in winter, a discharge line frozen solid outside.',now:'Lift the float by hand. If nothing starts, check the outlet and the GFCI. Move anything valuable off the basement floor.',price:'$220 – $480 repair · $750 – $1,400 new pump + backup',runs:['sumpL'],fx:['fxSump'],pt:[536,496],lab:'Float switch · pump',dx:-178,dy:-10}
+  pressure:{n:'1',t:'Pressure\'s dropping on the supply side.',chip:['week','Book this week'],cause:'A worn pressure-reducing valve by the meter, a main shut-off that isn\'t fully open, or old galvanized pipe closing up with scale. If it\'s only one tap, it\'s usually that tap\'s aerator.',now:'Is it every tap or just one? Unscrew the aerator on the weak tap and rinse it. Check the main valve by the meter is fully open.',price:'$120 – $650 · repiping quoted on site',runs:['svc','riser','upToilet','upShower','kit'],fx:['fxMeter'],pt:[139,420],lab:'Pressure valve · main',dx:-10,dy:-46},
+  smell:{n:'2',t:'A dry trap, or a vent that can\'t breathe.',chip:['week','Book this week'],cause:'Basement floor drains that rarely see water dry out, and the trap stops holding back sewer gas. Less often it\'s a blocked roof vent or a cracked seal on the stack.',now:'Pour a litre of water into each floor drain, then a spoon of mineral oil to slow evaporation. If the smell is back within a day, call us.',price:'$0 – $380 · camera inspection $180',runs:['floorDr','stack'],fx:['fxDrain'],pt:[320,470],lab:'Dry floor-drain trap',dx:20,dy:-40},
+  ceiling:{n:'3',t:'Something upstairs is leaking into the floor.',chip:['now','Look at it today'],cause:'Usually a failed toilet wax ring or a shower valve leaking inside the wall. The stain shows up on the ceiling below, often a little away from the actual leak.',now:'Run the shower for five minutes, then flush a few times and watch the stain. Put a towel down. Don\'t cut into the drywall yet.',price:'$220 – $650 · drywall repair extra',runs:['toiletDr','showerDr','upToilet','upShower'],fx:['fxToilet','fxTub'],pt:[164,250],lab:'Wax ring · shower valve',dx:40,dy:36,stain:true},
+  heater:{n:'4',t:'Sediment in the tank, or a tank at the end of its life.',chip:['week','Book this week'],cause:'Minerals in the water settle on the tank floor. The burner heats through that layer and trapped water pops and rumbles. It wastes gas and shortens the tank\'s life.',now:'Find the date on the tank\'s label. Under 8 years, a flush may fix it. Over 10 to 12, plan the replacement. Any water on the floor around it: call today.',price:'$180 flush · $1,900 – $3,200 new tank',runs:['heatC','heatH'],fx:['fxTank'],pt:[426,425],lab:'Sediment in the tank',dx:-36,dy:-56},
+  drains:{n:'5',t:'A clog, or the main line if it\'s several.',chip:['week','Book this week'],cause:'One slow sink is usually hair and soap in the trap, or grease in the kitchen line. If several drains are slow, or the floor drain gurgles when the washer empties, it\'s the main line.',now:'Skip the chemical cleaners: they eat older pipe. Try a plunger. Run the kitchen tap and listen at the basement floor drain.',price:'$165 for one drain · up to $295 for the main line · camera +$180, only if it clogs again',runs:['kitDr','stack'],fx:['fxDrain'],pt:[230,452],lab:'Main line · cleanout',dx:-150,dy:-50},
+  frozen:{n:'6',t:'A supply line on a cold outside wall.',chip:['now','Do this now'],cause:'Lines that run through an outside wall, a crawlspace or out to the hose bib freeze first, usually below −20°C. Ice can split copper and you won\'t see it until it thaws.',now:'Open the tap so water can move. Open the cabinet doors and warm the wall with a hair dryer, never an open flame. If nothing comes out at all, close the main and call.',price:'$220 – $480 · thaw + insulate',runs:['bib','kit'],fx:['fxBib'],pt:[588,323],lab:'Outside-wall line',dx:-150,dy:-62},
+  sink:{n:'7',t:'A loose fitting or a worn supply line.',chip:['now','Do this now'],cause:'A compression nut that\'s worked loose, a braided supply line that\'s failing, or a cracked trap under the sink.',now:'Close the two small shut-off valves under the sink, clockwise. Put a bucket under it and dry out the cabinet floor. Tighten a loose nut a quarter turn by hand. Still dripping? Stop there and call us.',price:'$150 – $340',runs:['kit','kitDr'],fx:[],pt:[486,312],lab:'Supply line · trap',dx:-160,dy:-54},
+  sump:{n:'8',t:'The float, the pump, or a frozen line.',chip:['now','Do this now'],cause:'A float switch that\'s stuck, a pump that\'s burned out or, in winter, a discharge line frozen solid outside.',now:'Lift the float by hand. If nothing starts, check the outlet and the GFCI. Move anything valuable off the basement floor.',price:'$220 – $480 repair · $750 – $1,400 new pump + backup',runs:['sumpL'],fx:['fxSump'],pt:[536,496],lab:'Float switch · pump',dx:-178,dy:-10}
 };
 var house=$('#house'), houseIn=$('#houseIn'), hsAct=$('#hsAct'), hsMk=$('#hsMk'), hsDots=$('#hsDots'), hsSvg=$('#hsSvg');
 var runEls={}; $$('#hsRuns .run').forEach(function(p){ runEls[p.getAttribute('data-r')]=p; });
@@ -1428,7 +1455,7 @@ function pickSign(k, fromChip){
   drawMark(d);
   // report
   $('#rpEmpty').hidden=true; var f=$('#rpFull'); f.hidden=false; f.classList.remove('fadeswap'); void f.offsetWidth; f.classList.add('fadeswap');
-  $('#rpFig').textContent='Fig '+d.n; $('#rpTitle').textContent=d.t; $('#rpCause').textContent=d.cause; $('#rpNow').textContent=d.now; $('#rpPrice').textContent=d.price;
+  $('#rpTitle').textContent=d.t; $('#rpCause').textContent=d.cause; $('#rpNow').textContent=d.now; $('#rpPrice').textContent=d.price;
   var c=$('#rpChip'); c.className='chip '+d.chip[0]; c.textContent=d.chip[1];
   $('#bkSent').classList.remove('show'); $('#bk').style.display=''; $('#bkErr').textContent='';
   if(fromChip && window.innerWidth<1060){ var hr=house.getBoundingClientRect(); var lim=window.innerHeight-(window.innerWidth<768?86:16); if(hr.top<80 || hr.bottom>lim){ /* move only as far as needed, so the signs stay put under the finger */ var ty=window.scrollY+(hr.top<80 ? hr.top-80 : Math.min(hr.bottom-lim, hr.top-80)); if(lenis) lenis.scrollTo(ty,{duration:1}); else window.scrollTo({top:ty,behavior:RM?'auto':'smooth'}); } }
@@ -1445,6 +1472,7 @@ function tickHouse(){
   if(!RM && fine){ hsRx=ease(hsRx,hsTx,.06); hsRy=ease(hsRy,hsTy,.06); if(Math.abs(hsRx)+Math.abs(hsRy)>.0005 || hsTx||hsTy) houseIn.style.transform='rotateY('+(hsRx*5).toFixed(2)+'deg) rotateX('+(-hsRy*3.5).toFixed(2)+'deg)'; }
 }
 
+pickSign('pressure',false);
 /* booking inside the sign report */
 /* offer the next two days we really work: never a Sunday or a holiday */
 (function(){

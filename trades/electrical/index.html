@@ -17,14 +17,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"><style>.pre{display:none}</style></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"><style>.pre{display:none}</style></noscript>
 <link rel="preload" as="image" href="assets/hero.jpg" imagesrcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" imagesizes="(max-width:600px) 144vw, (max-width:1000px) 105vw, 107vw">
 <style>
 :root{
-  --bg:#0C0C0A; --bg2:#121210; --ink:#F3F1EA; --mut:#8B877C; --hair:rgba(243,241,234,.12); --live:#F2C14E; --cool:#EAF4FF;
-  --disp:"Unbounded", "Inter", sans-serif; --text:"Inter", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  --bg:#0C0C0A; --bg2:#121210; --ink:#F3F1EA; --mut:#8B877C; --hair:rgb(var(--i3)/.12); --live:#F2C14E; --cool:#EAF4FF;
+  --disp:"Unbounded", "Inter", sans-serif; --text:"Inter", system-ui, sans-serif; --mono:"Inter", system-ui, sans-serif; --i3:243 241 234;
   --pad:clamp(28px, 5.5vw, 96px);
   --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:144px;
   --ease:cubic-bezier(.2,.75,.15,1); --snap:cubic-bezier(.3,1.7,.45,1);
@@ -38,15 +38,15 @@ a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--live);outline-offset:3px;border-radius:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.lbl{font:500 11px/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.lbl{font:500 14.5px/1.35 var(--mono);letter-spacing:0;text-transform:none;color:var(--mut)}
 .lbl b{color:var(--live);font-weight:500}
 .y{color:var(--live)}
 
 /* concept bar */
-.concept{height:34px;background:#0D0C0B;color:#EDE6DA;font:400 12px/1 "Inter",sans-serif;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);position:relative;z-index:60;border-bottom:1px solid rgba(237,230,218,.07)}
+.concept{height:34px;background:#0D0C0B;color:#EDE6DA;font:400 14.5px/1 "Inter",sans-serif;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);position:relative;z-index:60;border-bottom:1px solid rgba(237,230,218,.07)}
 .concept p{display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap;overflow:hidden}
 .concept__dot{width:6px;height:6px;border-radius:50%;background:#C9A25B;flex:none}
-.concept__tag{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#C9A25B}
+.concept__tag{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:0;text-transform:none;color:#C9A25B}
 .concept__long{min-width:0;overflow:hidden;text-overflow:ellipsis}
 /* on tablets keep the part of the notice that matters: this is not a real company */
 @media (max-width:1100px){.cb1{display:none}}
@@ -55,7 +55,7 @@ button,input,select{font:inherit;color:inherit}
 .concept a:hover{border-color:#C9A25B}
 .concept__short{display:none}
 @media (max-width:760px){.concept__long{display:none}.concept__short{display:inline}}
-@media (max-width:420px){.concept__tag{display:none}.concept{font-size:11.5px}}
+@media (max-width:420px){.concept__tag{display:none}.concept{font-size:14.5px}}
 
 /* preloader: a filament warming up */
 .pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .3s ease-out,visibility .3s;animation:preOut .3s 3s forwards}
@@ -73,11 +73,11 @@ button,input,select{font:inherit;color:inherit}
 .brand svg path{stroke:var(--ink);transition:stroke .6s}
 .on .brand svg .bolt{stroke:var(--live)}
 .nav ul{display:flex;gap:30px;list-style:none}
-.nav ul a{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,241,234,.78);position:relative;padding:6px 0;transition:color .3s}
+.nav ul a{font:500 14.5px var(--mono);letter-spacing:0;text-transform:none;color:rgb(var(--i3)/.78);position:relative;padding:6px 0;transition:color .3s}
 .nav ul a::before{content:"";position:absolute;left:-12px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--live);transform:translateY(-50%) scale(0);transition:transform .35s var(--snap);box-shadow:0 0 8px var(--live)}
 .nav ul a:hover{color:var(--ink)}
 .nav ul a:hover::before,.nav ul a:focus-visible::before{transform:translateY(-50%) scale(1)}
-.menuBtn{display:none;border:1px solid var(--hair);background:rgba(12,12,10,.6);border-radius:99px;padding:10px 16px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.menuBtn{display:none;border:1px solid var(--hair);background:rgba(12,12,10,.6);border-radius:99px;padding:10px 16px;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;cursor:pointer}
 @media (max-width:980px){.nav ul,.nav .btn{display:none}.menuBtn{display:block}}
 .menu{position:fixed;inset:0;z-index:70;background:#0A0A08;display:flex;flex-direction:column;justify-content:center;padding:var(--pad);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}
 .menu::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 80% 10%,rgba(242,193,78,.16),transparent 70%);opacity:0;transition:opacity .6s .2s}
@@ -94,7 +94,7 @@ button,input,select{font:inherit;color:inherit}
 .menu p{margin-top:28px;color:var(--mut);position:relative}
 
 /* buttons */
-.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:16px 24px;border-radius:99px;border:1px solid rgba(242,193,78,.6);font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer;background:transparent;overflow:hidden;isolation:isolate;transition:color .4s var(--ease),border-color .4s,box-shadow .5s}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:16px 24px;border-radius:99px;border:1px solid rgba(242,193,78,.6);font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer;background:transparent;overflow:hidden;isolation:isolate;transition:color .4s var(--ease),border-color .4s,box-shadow .5s}
 .btn::before{content:"";position:absolute;left:var(--mx,50%);top:var(--my,50%);width:10px;height:10px;border-radius:50%;background:var(--live);transform:translate(-50%,-50%) scale(0);transition:transform .6s var(--ease);z-index:-1}
 .btn:hover,.btn:focus-visible{color:var(--bg);border-color:var(--live);box-shadow:0 0 28px rgba(242,193,78,.28)}
 .btn:hover::before,.btn:focus-visible::before{transform:translate(-50%,-50%) scale(60)}
@@ -118,7 +118,7 @@ button,input,select{font:inherit;color:inherit}
 .hero h1 span{display:block;color:color-mix(in srgb,var(--live) calc(var(--pw)*100%),var(--mut))}
 .hero__row{display:flex;align-items:center;gap:clamp(28px,4vw,64px)}
 .hero__copy{max-width:36ch}
-.hero__copy p.sub{color:rgba(243,241,234,.85);font-size:clamp(15px,1.15vw,18px);margin-bottom:26px}
+.hero__copy p.sub{color:rgb(var(--i3)/.85);font-size:clamp(15px,1.15vw,18px);margin-bottom:26px}
 .ctas{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
 .hint{margin-top:22px;display:flex;align-items:center;gap:10px;transition:opacity .5s}
 .hint i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mut);transition:background .3s,box-shadow .3s}
@@ -140,7 +140,7 @@ html:not(.on) .hint i{animation:blink 1.2s steps(1) infinite}
 .lever{position:absolute;left:12%;right:12%;top:8%;bottom:8%;border-radius:6px;transform-origin:50% 50%;transform:translateY(16%) rotateX(38deg) translateZ(6px);transition:transform .32s var(--snap),background .32s;
   background:linear-gradient(0deg,#fffdf7 0%,#e7e2d4 45%,#b5ae9d 100%);box-shadow:0 10px 10px -4px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.8)}
 .on .lever{transform:translateY(-16%) rotateX(-38deg) translateZ(6px);background:linear-gradient(180deg,#fffdf7 0%,#e7e2d4 45%,#b5ae9d 100%);box-shadow:0 -10px 10px -4px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.8)}
-.engr{position:absolute;left:0;right:0;text-align:center;font:600 9px/1 var(--mono);letter-spacing:.2em;color:rgba(40,36,30,.5)}
+.engr{position:absolute;left:0;right:0;text-align:center;font:600 14.5px/1 var(--mono);letter-spacing:0;color:rgba(40,36,30,.5)}
 .engr.e-on{top:21%}.engr.e-off{bottom:21%}
 .pilot{position:absolute;left:50%;bottom:16%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#6d675a;transition:background .2s,box-shadow .2s}
 .on .pilot{background:var(--live);box-shadow:0 0 10px 2px rgba(242,193,78,.8)}
@@ -148,7 +148,7 @@ html:not(.on) .hint i{animation:blink 1.2s steps(1) infinite}
 .switch:active .plate{transform:rotateX(var(--rx)) rotateY(var(--ry)) scale(.985)}
 .switch:focus-visible{outline-offset:8px}
 .swShadow{position:absolute;left:8%;right:8%;bottom:-12%;height:14%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(6px);z-index:-1}
-.spot{position:absolute;left:50%;top:50%;width:260%;height:220%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(243,241,234,.07),transparent);pointer-events:none;z-index:-1}
+.spot{position:absolute;left:50%;top:50%;width:260%;height:220%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgb(var(--i3)/.07),transparent);pointer-events:none;z-index:-1}
 @media (max-width:1020px){
   .hero{grid-template-columns:minmax(0,1fr);row-gap:44px;align-content:end;padding-bottom:88px}
   .qq{max-width:540px}
@@ -166,12 +166,12 @@ html:not(.on) .hint i{animation:blink 1.2s steps(1) infinite}
 /* ===== traces overlay ===== */
 main{position:relative}
 #traces{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:4;overflow:visible}
-#traces .base{fill:none;stroke:rgba(243,241,234,.07);stroke-width:1.5}
+#traces .base{fill:none;stroke:rgb(var(--i3)/.07);stroke-width:1.5}
 #traces .glowp{fill:none;stroke:rgba(242,193,78,.22);stroke-width:7;stroke-linecap:round}
 #traces .litp{fill:none;stroke:var(--live);stroke-width:1.6;stroke-linecap:round}
-#traces .stub{fill:none;stroke:rgba(243,241,234,.1);stroke-width:1.5}
+#traces .stub{fill:none;stroke:rgb(var(--i3)/.1);stroke-width:1.5}
 #traces .stubL{fill:none;stroke:var(--live);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s var(--ease)}
-#traces .pad{fill:var(--bg);stroke:rgba(243,241,234,.2);stroke-width:1.5;transition:fill .3s .35s,stroke .3s .35s}
+#traces .pad{fill:var(--bg);stroke:rgb(var(--i3)/.2);stroke-width:1.5;transition:fill .3s .35s,stroke .3s .35s}
 #traces .lit .stubL{stroke-dashoffset:0}
 #traces .lit .pad{fill:var(--live);stroke:var(--live)}
 #traces .spark{fill:var(--cool)}
@@ -186,15 +186,15 @@ main{position:relative}
 .kicker i{width:8px;height:8px;border-radius:50%;background:#2b2a25;box-shadow:inset 0 0 0 1px var(--hair);transition:background .4s,box-shadow .4s}
 .live .kicker i,.static .kicker i{background:var(--live);box-shadow:0 0 12px var(--live)}
 .h2{font:700 clamp(32px,4.4vw,72px)/1.04 var(--disp);letter-spacing:-.03em;margin:20px 0 22px;max-width:16ch}
-.intro{max-width:52ch;color:rgba(243,241,234,.76);font-size:clamp(15px,1.15vw,18px)}
+.intro{max-width:52ch;color:rgb(var(--i3)/.76);font-size:clamp(15px,1.15vw,18px)}
 .js:not(.static) [data-rv]{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);transition-delay:calc(var(--d,0)*.09s)}
 .js:not(.static) [data-rv].in{opacity:1;transform:none;filter:none}
 
 .ph{position:relative;overflow:hidden;border-radius:6px;background:
   radial-gradient(60% 70% at 70% 30%,rgba(242,193,78,.14),transparent 70%),
-  repeating-linear-gradient(90deg,rgba(243,241,234,.035) 0 1px,transparent 1px 14px),
+  repeating-linear-gradient(90deg,rgb(var(--i3)/.035) 0 1px,transparent 1px 14px),
   linear-gradient(160deg,#1a1915,#0f0f0d);box-shadow:inset 0 0 0 1px var(--hair)}
-.ph::after{content:attr(data-cap);position:absolute;left:14px;bottom:12px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);z-index:0}
+.ph::after{content:attr(data-cap);position:absolute;left:14px;bottom:12px;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--mut);z-index:0}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 
 /* 01 power on */
@@ -205,29 +205,29 @@ main{position:relative}
 .live .feed .lamp,.static .feed .lamp{background:var(--live);box-shadow:0 0 14px var(--live)}
 .feed h3{font:600 clamp(16px,1.4vw,20px)/1.3 var(--disp);letter-spacing:-.01em}
 .feed p{font-size:14px;color:var(--mut);margin-top:4px}
-.feed .v{font:500 11px var(--mono);letter-spacing:.12em;color:var(--mut);transition:color .3s;transition-delay:calc(var(--k)*.35s + .3s)}
+.feed .v{font:500 14.5px var(--mono);letter-spacing:0;color:var(--mut);transition:color .3s;transition-delay:calc(var(--k)*.35s + .3s)}
 .live .feed .v{color:var(--live)}
 @media (max-width:860px){.promise{grid-template-columns:1fr}}
 
 /* 02 services: panel directory */
-.panel{margin-top:clamp(40px,5vw,72px);border-radius:14px;background:linear-gradient(180deg,#1a1916,#121210);box-shadow:inset 0 0 0 1px rgba(243,241,234,.1),0 40px 80px -40px rgba(0,0,0,.8);padding:clamp(16px,2.4vw,36px)}
+.panel{margin-top:clamp(40px,5vw,72px);border-radius:14px;background:linear-gradient(180deg,#1a1916,#121210);box-shadow:inset 0 0 0 1px rgb(var(--i3)/.1),0 40px 80px -40px rgba(0,0,0,.8);padding:clamp(16px,2.4vw,36px)}
 .panel__head{display:flex;justify-content:space-between;gap:16px;padding:0 4px 18px;border-bottom:1px dashed var(--hair);margin-bottom:12px}
 .panel__cols{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,3vw,48px);position:relative}
 .panel__cols::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:linear-gradient(90deg,#3a372f,#6b6556,#3a372f);border-radius:3px;opacity:.7}
 .bk{border-bottom:1px solid var(--hair)}
 .bk__btn{width:100%;display:grid;grid-template-columns:30px 22px 1fr auto;gap:14px;align-items:center;padding:16px 4px;background:none;border:0;text-align:left;cursor:pointer}
-.bk__no{font:500 11px var(--mono);color:var(--mut)}
-.bk__tog{width:22px;height:34px;border-radius:4px;background:#24231e;box-shadow:inset 0 0 0 1px rgba(243,241,234,.14);position:relative}
+.bk__no{font:500 14.5px var(--mono);color:var(--mut)}
+.bk__tog{width:22px;height:34px;border-radius:4px;background:#24231e;box-shadow:inset 0 0 0 1px rgb(var(--i3)/.14);position:relative}
 .bk__tog::after{content:"";position:absolute;left:3px;right:3px;height:14px;top:16px;border-radius:2px;background:linear-gradient(#5a564b,#3c3a33);transition:top .3s var(--snap),background .3s,box-shadow .3s}
 .bk__btn[aria-expanded=true] .bk__tog::after{top:4px;background:var(--live);box-shadow:0 0 10px rgba(242,193,78,.6)}
 .bk__btn:hover .bk__tog::after{background:linear-gradient(#77715f,#4a473e)}
 .bk__btn[aria-expanded=true]:hover .bk__tog::after{background:var(--live)}
 .bk__name{font:600 clamp(15px,1.3vw,19px)/1.25 var(--disp);letter-spacing:-.01em;transition:color .3s}
 .bk__btn:hover .bk__name{color:var(--live)}
-.bk__amp{font:500 11px var(--mono);letter-spacing:.1em;color:var(--mut)}
+.bk__amp{font:500 14.5px var(--mono);letter-spacing:0;color:var(--mut)}
 .bk__body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
 .bk__body>div{overflow:hidden}
-.bk__body p{padding:0 4px 0 70px;color:rgba(243,241,234,.76);font-size:15px}
+.bk__body p{padding:0 4px 0 70px;color:rgb(var(--i3)/.76);font-size:15px}
 .bk__body p.lbl{padding-top:10px;padding-bottom:20px;color:var(--live)}
 .bk.open .bk__body{grid-template-rows:1fr}
 @media (max-width:860px){.panel__cols{grid-template-columns:1fr}.panel__cols::before{display:none}.bk__body p{padding-left:4px}}
@@ -239,14 +239,14 @@ main{position:relative}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;pointer-events:none}
-.chip span{display:inline-block;padding:11px 16px;border-radius:99px;border:1px solid var(--hair);font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .3s var(--ease)}
+.chip span{display:inline-block;padding:11px 16px;border-radius:99px;border:1px solid var(--hair);font:500 14.5px var(--mono);letter-spacing:0;text-transform:none;cursor:pointer;transition:all .3s var(--ease)}
 .chip input:checked+span{border-color:var(--live);color:var(--bg);background:var(--live)}
 .chip input:focus-visible+span{outline:2px solid var(--live);outline-offset:3px}
 .chip span:hover{border-color:rgba(242,193,78,.6)}
 .meter{position:relative;height:56px;border-radius:8px;background:#161512;box-shadow:inset 0 0 0 1px var(--hair);overflow:hidden;margin-top:10px}
 .meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(242,193,78,.4),var(--live));box-shadow:0 0 30px rgba(242,193,78,.4)}
 .meter .commute{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--cool);box-shadow:0 0 10px var(--cool)}
-.meter .commute span{position:absolute;top:6px;left:8px;white-space:nowrap;font-size:9px;color:var(--cool)}
+.meter .commute span{position:absolute;top:6px;left:8px;white-space:nowrap;font-size:14px;color:var(--cool)}
 .meter b{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:700 22px var(--disp);color:var(--ink)}
 @media (max-width:600px){.meter .commute span{display:none}.evRead::after{content:"White line: a week of commuting, 250 km";display:block;margin-top:6px}}
 .meter__on{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--w,0%)) 0 0)}
@@ -268,7 +268,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .step button[aria-disabled=true]{opacity:.3;cursor:default}
 .qrow:last-child{border-bottom:1px solid var(--hair)}
 .qrow h3{font:600 17px/1.25 var(--disp);letter-spacing:-.01em}
-.qrow p{font-size:13px;color:var(--mut);margin-top:3px}
+.qrow p{font-size:14.5px;color:var(--mut);margin-top:3px}
 .qrow .sub{grid-column:2/-1;display:none}
 .qrow.act .sub{display:block}
 .tg{position:relative;width:44px;height:26px}
@@ -282,22 +282,22 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .step button{width:38px;height:38px;border:0;background:none;cursor:pointer;font:500 18px var(--mono);border-radius:50%;transition:background .2s,color .2s}
 .step button:hover{background:rgba(242,193,78,.14);color:var(--live)}
 .step output{min-width:34px;text-align:center;font:600 16px var(--disp)}
-.sel{background:#161512;border:1px solid var(--hair);border-radius:99px;padding:10px 14px;font:500 12px var(--mono);letter-spacing:.06em}
+.sel{background:#161512;border:1px solid var(--hair);border-radius:99px;padding:10px 14px;font:500 14.5px var(--mono);letter-spacing:0}
 .sel:focus{outline:2px solid var(--live);outline-offset:2px}
 .load{position:sticky;top:30px;border-radius:14px;background:linear-gradient(180deg,#191814,#11110f);box-shadow:inset 0 0 0 1px var(--hair);padding:clamp(20px,2.4vw,34px)}
 .gauge{width:100%;max-width:340px;display:block;margin:6px auto 0}
-.gauge .tk{stroke:rgba(243,241,234,.3);stroke-width:1.2}
-.gauge .tk.big{stroke:rgba(243,241,234,.6);stroke-width:1.6}
-.gauge .arc{fill:none;stroke:rgba(243,241,234,.12);stroke-width:2}
+.gauge .tk{stroke:rgb(var(--i3)/.3);stroke-width:1.2}
+.gauge .tk.big{stroke:rgb(var(--i3)/.6);stroke-width:1.6}
+.gauge .arc{fill:none;stroke:rgb(var(--i3)/.12);stroke-width:2}
 .gauge .arcL{fill:none;stroke:var(--live);stroke-width:3;stroke-linecap:round}
 .gauge text{font:500 9px var(--mono);fill:var(--mut);letter-spacing:.08em}
 .gauge .needle{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
 .total{text-align:center;font:700 clamp(30px,3.2vw,48px)/1.05 var(--disp);letter-spacing:-.02em;margin-top:10px;font-variant-numeric:tabular-nums}
 .total.empty{font-size:clamp(18px,1.6vw,24px);color:var(--mut)}
-.total small{display:block;font:500 10px/1.5 var(--mono);letter-spacing:.14em;color:var(--mut);margin-top:8px}
+.total small{display:block;font:500 14.5px/1.5 var(--mono);letter-spacing:0;color:var(--mut);margin-top:8px}
 .lines{list-style:none;margin:20px 0 0;border-top:1px dashed var(--hair)}
 .lines li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--hair);font-size:14px}
-.lines li span:last-child{font:500 12px var(--mono);color:var(--mut);white-space:nowrap}
+.lines li span:last-child{font:500 14.5px var(--mono);color:var(--mut);white-space:nowrap}
 .lines li.none{color:var(--mut)}
 .esa{display:flex;gap:12px;align-items:flex-start;margin:18px 0;padding:14px 16px;border-radius:10px;background:rgba(242,193,78,.08);font-size:14px}
 .esa i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:7px;background:var(--live);box-shadow:0 0 10px var(--live)}
@@ -320,7 +320,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .safe .side{grid-column:9/13}
 .safe .nt{grid-column:span 4;border-top:1px solid var(--hair);padding-top:18px}
 .safe .nt h3{font:600 18px/1.3 var(--disp);margin:10px 0 8px}
-.safe .nt p{font-size:15px;color:rgba(243,241,234,.74)}
+.safe .nt p{font-size:15px;color:rgb(var(--i3)/.74)}
 .signs{list-style:none;margin-top:12px}
 .signs li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:15px}
 .signs li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--live)}
@@ -333,8 +333,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .rv:nth-child(2){grid-column:8/13;margin-top:100px}
 .rv:nth-child(3){grid-column:3/9}
 .rv blockquote{font:400 clamp(20px,1.8vw,28px)/1.35 var(--disp);letter-spacing:-.015em;margin:16px 0 18px}
-.rv cite{font:500 11px var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(242,193,78,.5);color:var(--live);border-radius:99px;padding:6px 10px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.rv cite{font:500 14.5px var(--mono);font-style:normal;letter-spacing:0;text-transform:none;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(242,193,78,.5);color:var(--live);border-radius:99px;padding:6px 10px;font:500 12px/1 var(--mono);letter-spacing:0;text-transform:none}
 .dots{display:inline-flex;gap:4px;margin-left:10px;vertical-align:middle}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--live)}
 .rvph{aspect-ratio:4/3;margin-bottom:22px}
@@ -351,7 +351,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#3a382f;transition:background .3s,box-shadow .3s}
 .faq details[open] summary i::after{background:var(--live);box-shadow:0 0 10px var(--live)}
 .faq summary:hover{color:var(--live)}
-.faq .a{padding:0 60px 24px 0;color:rgba(243,241,234,.76);max-width:68ch}
+.faq .a{padding:0 60px 24px 0;color:rgb(var(--i3)/.76);max-width:68ch}
 
 /* 08 area */
 .areaL{list-style:none;columns:3;column-gap:var(--s7);margin-top:clamp(32px,4vw,56px)}
@@ -375,7 +375,7 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 
 /* ===== phone bar: Call + Quote ===== */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;grid-template-columns:1fr 1.25fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(12,12,10,0),rgba(12,12,10,.92) 34%);transform:translateY(120%);transition:transform .55s var(--ease)}
-.sticky a{height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:99px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:#1a1915;box-shadow:inset 0 0 0 1px rgba(243,241,234,.16);transition:transform .2s,background .3s}
+.sticky a{height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:99px;font:500 14.5px var(--mono);letter-spacing:0;text-transform:none;background:#1a1915;box-shadow:inset 0 0 0 1px rgb(var(--i3)/.16);transition:transform .2s,background .3s}
 .sticky a:active{filter:brightness(.86)}
 .sticky a i{width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 8px var(--live)}
 .sticky a+a{background:var(--live);color:var(--bg)}
@@ -384,9 +384,9 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 @media (max-width:767px){.sticky{display:grid}body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}footer{padding-bottom:36px}}
 
 /* ===== shared: example tag + review line ===== */
-.ex{display:inline-flex;align-items:center;font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--live);border:1px solid rgba(242,193,78,.42);border-radius:99px;padding:4px 7px;white-space:nowrap}
-.rate{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font:500 11px/1.4 var(--mono);letter-spacing:.06em;color:rgba(243,241,234,.72)}
-.rate b{font:700 13px/1 var(--disp);color:var(--ink);letter-spacing:0}
+.ex{display:inline-flex;align-items:center;font:500 12px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--live);border:1px solid rgba(242,193,78,.42);border-radius:99px;padding:4px 7px;white-space:nowrap}
+.rate{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font:500 14.5px/1.4 var(--mono);letter-spacing:0;color:rgb(var(--i3)/.72)}
+.rate b{font:700 14.5px/1 var(--disp);color:var(--ink);letter-spacing:0}
 .rate .dots{margin:0}
 .rate .dots i{width:5px;height:5px;box-shadow:0 0 6px rgba(242,193,78,.6)}
 .cta .rate{justify-content:center;margin-top:22px}
@@ -394,12 +394,12 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 /* ===== HERO QUICK QUOTE: a work order clipped to the panel ===== */
 .qq{position:relative;z-index:2;width:100%;border-radius:16px;padding:20px 24px 20px;color:var(--ink);
   background:linear-gradient(180deg,rgba(29,28,24,.95),rgba(16,16,14,.97));
-  box-shadow:inset 0 0 0 1px rgba(243,241,234,.13),inset 0 1px 0 rgba(255,255,255,.05),0 50px 90px -40px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.55);
+  box-shadow:inset 0 0 0 1px rgb(var(--i3)/.13),inset 0 1px 0 rgba(255,255,255,.05),0 50px 90px -40px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.55);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .qq::before,.qq::after{content:"";position:absolute;top:12px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8d877a,#3b3933 70%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
 .qq::before{left:12px}.qq::after{right:12px}
 .qq__top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 10px}
-.qq__top .lbl{display:flex;align-items:center;gap:9px;color:rgba(243,241,234,.8)}
+.qq__top .lbl{display:flex;align-items:center;gap:9px;color:rgb(var(--i3)/.8)}
 .qq__lamp{width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 10px var(--live)}
 .qq__ct{font-variant-numeric:tabular-nums}
 .qq__ct b{color:var(--live);font-weight:500}
@@ -421,13 +421,13 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 .qo{position:relative;display:block;min-width:0}
 .qo input{position:absolute;opacity:0;pointer-events:none}
 .qo span{display:flex;align-items:center;gap:10px;min-height:46px;height:100%;padding:9px 11px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--hair);font:500 13.5px/1.25 var(--text);cursor:pointer;transition:box-shadow .3s,background .3s,color .3s}
-.qo span::before{content:"";flex:none;width:11px;height:19px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(243,241,234,.16);
+.qo span::before{content:"";flex:none;width:11px;height:19px;border-radius:3px;box-shadow:inset 0 0 0 1px rgb(var(--i3)/.16);
   background:linear-gradient(#6a6556,#3c3a33) no-repeat 50% 86%/7px 7px,#22211c;transition:background-position .35s var(--snap),box-shadow .3s}
 .qo span:hover{box-shadow:inset 0 0 0 1px rgba(242,193,78,.5)}
 .qo input:checked+span{box-shadow:inset 0 0 0 1px var(--live);background:rgba(242,193,78,.07)}
 .qo input:checked+span::before{background:linear-gradient(var(--live),var(--live)) no-repeat 50% 14%/7px 7px,rgba(242,193,78,.16);box-shadow:inset 0 0 0 1px rgba(242,193,78,.5),0 0 10px rgba(242,193,78,.35)}
 .qo input:focus-visible+span{outline:2px solid var(--live);outline-offset:2px}
-.c4 .qo span{justify-content:center;padding:9px 6px;font-size:13px}
+.c4 .qo span{justify-content:center;padding:9px 6px;font-size:14.5px}
 .c4 .qo span::before{display:none}
 .qq__fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
 .qq__fields .qw{grid-column:1/-1}
@@ -436,9 +436,9 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 .qq .field label em{font-style:normal;color:rgba(139,135,124,.8);letter-spacing:.08em}
 .qq .field input{width:100%;min-width:0}
 .qq .field input[aria-invalid=true]{border-color:rgba(242,193,78,.75)}
-.qq__err{min-height:20px;margin-top:10px;font-size:13px;line-height:1.4;color:#F5D58C}
+.qq__err{min-height:20px;margin-top:10px;font-size:14.5px;line-height:1.4;color:#F5D58C}
 .qq__nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px}
-.qq__back{background:none;border:0;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:12px 4px;cursor:pointer;transition:color .3s}
+.qq__back{background:none;border:0;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--mut);padding:12px 4px;cursor:pointer;transition:color .3s}
 .qq__back:hover{color:var(--ink)}
 .qq__back[aria-hidden=true]{visibility:hidden}
 .qq .btn{padding:15px 22px}
@@ -446,31 +446,31 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 /* thank-you */
 .qq__done .lbl{display:flex;align-items:center;gap:9px;color:var(--live)}
 .qq__done h3{font:700 clamp(24px,2vw,30px)/1.1 var(--disp);letter-spacing:-.025em;margin:12px 0 10px;overflow-wrap:anywhere}
-.qq__next{list-style:none;display:grid;gap:7px;font-size:14px;color:rgba(243,241,234,.82)}
+.qq__next{list-style:none;display:grid;gap:7px;font-size:14px;color:rgb(var(--i3)/.82)}
 .qq__next li{display:flex;gap:10px}
 .qq__next li::before{content:"";flex:none;width:5px;height:5px;margin-top:8px;border-radius:50%;background:var(--live)}
 .qq__next a{color:var(--live);border-bottom:1px solid rgba(242,193,78,.4)}
 .qq__urgent{margin-top:10px;padding:10px 12px;border-radius:8px;background:rgba(226,104,60,.12);box-shadow:inset 0 0 0 1px rgba(226,104,60,.35);font-size:13.5px}
 .qq__recap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:14px 0 0;padding:12px 0 0;border-top:1px dashed var(--hair);font-size:13.5px}
-.qq__recap dt{font:500 10.5px/1.9 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.qq__recap dt{font:500 14.5px/1.9 var(--mono);letter-spacing:0;text-transform:none;color:var(--mut)}
 .qq__recap dd{color:var(--ink);overflow-wrap:anywhere}
-.qq__demo{margin-top:14px;font-size:12.5px;line-height:1.5;color:var(--mut)}
-.qq__demo a{color:rgba(243,241,234,.86);border-bottom:1px solid var(--hair);transition:color .3s,border-color .3s}
+.qq__demo{margin-top:14px;font-size:14.5px;line-height:1.5;color:var(--mut)}
+.qq__demo a{color:rgb(var(--i3)/.86);border-bottom:1px solid var(--hair);transition:color .3s,border-color .3s}
 .qq__demo a:hover{color:var(--live);border-color:var(--live)}
-.qq__again{margin-top:4px;background:none;border:0;padding:12px 0;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);cursor:pointer}
+.qq__again{margin-top:4px;background:none;border:0;padding:12px 0;font:500 14.5px var(--mono);letter-spacing:0;text-transform:none;color:var(--mut);cursor:pointer}
 .qq__again:hover{color:var(--ink)}
 .qq.pulse{animation:qqp 1.4s var(--ease)}
-@keyframes qqp{0%{box-shadow:inset 0 0 0 1px var(--live),0 0 0 0 rgba(242,193,78,.45),0 50px 90px -40px rgba(0,0,0,.95)}100%{box-shadow:inset 0 0 0 1px rgba(243,241,234,.13),0 0 0 18px rgba(242,193,78,0),0 50px 90px -40px rgba(0,0,0,.95)}}
+@keyframes qqp{0%{box-shadow:inset 0 0 0 1px var(--live),0 0 0 0 rgba(242,193,78,.45),0 50px 90px -40px rgba(0,0,0,.95)}100%{box-shadow:inset 0 0 0 1px rgb(var(--i3)/.13),0 0 0 18px rgba(242,193,78,0),0 50px 90px -40px rgba(0,0,0,.95)}}
 .hero .alt .tlink{line-height:1.6}
 .hero .alt{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
-.hero .alt a{position:relative;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.hero .alt a{position:relative;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none}
 .hero .alt a::after{content:"";position:absolute;inset:-9px 0 -7px}
 .qq__top .lbl{white-space:nowrap}
 @media (max-width:420px){.qq{padding:18px 16px}.qq__top{padding:0 8px}.qq__top .lbl{letter-spacing:.06em}.qq__bar{margin:14px -16px 18px}.qq__fields{grid-template-columns:1fr}.qq__opts.c4{grid-template-columns:1fr 1fr}}
 
 /* ===== credentials strip ===== */
 .creds{position:relative;padding:22px var(--pad);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);display:flex;flex-wrap:wrap;align-items:center;gap:14px clamp(20px,2.6vw,40px)}
-.cred{display:flex;align-items:center;gap:10px;font:500 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(243,241,234,.84)}
+.cred{display:flex;align-items:center;gap:10px;font:500 14.5px/1.3 var(--mono);letter-spacing:0;text-transform:none;color:rgb(var(--i3)/.84)}
 .cred i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--live);box-shadow:0 0 8px rgba(242,193,78,.7)}
 .cred small{font:inherit;color:var(--mut)}
 .creds .ex{margin-left:auto}
@@ -487,7 +487,7 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 .baf{--x:50%;position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;box-shadow:inset 0 0 0 1px var(--hair),0 40px 80px -40px rgba(0,0,0,.9)}
 .baf>.ph{position:absolute;inset:0;border-radius:0}
 .baf .bb{clip-path:inset(0 calc(100% - var(--x)) 0 0);z-index:2}
-.baf .bb::before{content:"Old fuse panel";position:absolute;left:14px;top:50%;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,241,234,.35)}
+.baf .bb::before{content:"Old fuse panel";position:absolute;left:14px;top:50%;font:500 14.5px var(--mono);letter-spacing:0;text-transform:none;color:rgb(var(--i3)/.35)}
 .baf img{pointer-events:none}
 .bah{position:absolute;top:0;bottom:0;left:var(--x);z-index:3;width:0}
 .bah::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--live);box-shadow:0 0 14px rgba(242,193,78,.75)}
@@ -495,7 +495,7 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 .bak:active{cursor:grabbing;transform:scale(.94)}
 .bak svg{width:22px;height:22px;stroke:var(--live);fill:none;stroke-width:1.6}
 .bak:focus-visible{outline-offset:4px;border-radius:50%}
-.bal{position:absolute;top:14px;z-index:4;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:7px 10px;border-radius:99px;background:rgba(12,12,10,.72);box-shadow:inset 0 0 0 1px var(--hair)}
+.bal{position:absolute;top:14px;z-index:4;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;padding:7px 10px;border-radius:99px;background:rgba(12,12,10,.72);box-shadow:inset 0 0 0 1px var(--hair)}
 .bal{transition:opacity .25s}.bal.off{opacity:0}
 .ph:has(img)::after,.baf .bb:has(img)::before{content:none}
 .bal.l{left:14px}.bal.r{right:14px;color:var(--live)}
@@ -510,21 +510,21 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 .ldw{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:start;margin-top:clamp(40px,5vw,72px)}
 .svc{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .svcSeg{display:inline-flex;padding:4px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--hair)}
-.svcSeg button{border:0;background:none;padding:10px 18px;border-radius:99px;font:500 12px/1 var(--mono);letter-spacing:.12em;cursor:pointer;color:var(--mut);transition:background .35s var(--ease),color .3s}
+.svcSeg button{border:0;background:none;padding:10px 18px;border-radius:99px;font:500 14.5px/1 var(--mono);letter-spacing:0;cursor:pointer;color:var(--mut);transition:background .35s var(--ease),color .3s}
 .svcSeg button:hover{color:var(--ink)}
 .svcSeg button[aria-pressed=true]{background:var(--live);color:var(--bg)}
 .apps{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(18px,2.4vw,36px);border-top:1px solid var(--hair)}
 .ap{width:100%;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 2px;border:0;border-bottom:1px solid var(--hair);background:none;text-align:left;cursor:pointer}
 .ap .n{font:600 clamp(14px,1.15vw,16px)/1.25 var(--disp);letter-spacing:-.01em;transition:color .3s}
-.ap .n small{display:block;font:400 12.5px/1.35 var(--text);color:var(--mut);letter-spacing:0;margin-top:2px}
-.ap .a{font:500 11px var(--mono);letter-spacing:.08em;color:var(--mut);transition:color .3s;font-variant-numeric:tabular-nums}
+.ap .n small{display:block;font:400 14.5px/1.35 var(--text);color:var(--mut);letter-spacing:0;margin-top:2px}
+.ap .a{font:500 14.5px var(--mono);letter-spacing:0;color:var(--mut);transition:color .3s;font-variant-numeric:tabular-nums}
 .ap:hover .n{color:var(--live)}
 .ap[aria-pressed=true] .bk__tog::after{top:4px;background:var(--live);box-shadow:0 0 10px rgba(242,193,78,.6)}
 .ap[aria-pressed=true] .a{color:var(--live)}
 .ap.base{cursor:default}
 .ap.base .bk__tog::after{top:4px;background:#8b877c}
 .ap.base:hover .n{color:inherit}
-.ldNote{margin-top:14px;font-size:13px;color:var(--mut);min-height:20px}
+.ldNote{margin-top:14px;font-size:14.5px;color:var(--mut);min-height:20px}
 .amm{position:relative;border-radius:20px;padding:16px;background:linear-gradient(160deg,#2b2923,#141310);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(0,0,0,.6),0 50px 90px -40px rgba(0,0,0,.95)}
 .amm__face{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(170deg,#f4f1e8 0%,#e2ddd0 55%,#cfc9b9 100%);box-shadow:inset 0 3px 10px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.25);filter:brightness(calc(.5 + var(--pw) * .5))}
 .amm__face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 38%);pointer-events:none}
@@ -532,26 +532,26 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 .amm .tk{stroke:#2a2620;stroke-width:1.2}
 .amm .tk.big{stroke-width:2}
 .amm text{font-family:"JetBrains Mono",monospace;fill:#2a2620}
-.amm .scl{font-size:13px;font-weight:500}
+.amm .scl{font-size:14.5px;font-weight:500}
 .amm .eng{font-size:9px;letter-spacing:.2em;fill:rgba(42,38,32,.6)}
 .amm .bigA{font-family:"Unbounded",sans-serif;font-weight:700;font-size:34px;fill:#2a2620}
 .amm .needle{stroke:#1a1714;stroke-width:2.2;stroke-linecap:round}
 .amm .tip{stroke:#C2462A;stroke-width:2.6;stroke-linecap:round}
 .amm__base{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 6px 2px}
-.amm__base .lbl{color:rgba(243,241,234,.55)}
+.amm__base .lbl{color:rgb(var(--i3)/.55)}
 .ammRead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px}
 .ammRead strong{font:700 clamp(34px,3.4vw,52px)/1 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .ammRead strong small{font-size:.45em;color:var(--mut);margin-left:6px;letter-spacing:0}
-.verdict{display:flex;gap:14px;align-items:flex-start;margin-top:16px;padding:16px 18px;border-radius:12px;background:rgba(243,241,234,.04);box-shadow:inset 0 0 0 1px var(--hair);transition:background .6s,box-shadow .6s}
+.verdict{display:flex;gap:14px;align-items:flex-start;margin-top:16px;padding:16px 18px;border-radius:12px;background:rgb(var(--i3)/.04);box-shadow:inset 0 0 0 1px var(--hair);transition:background .6s,box-shadow .6s}
 .verdict i{flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--cool);box-shadow:0 0 12px var(--cool);transition:background .5s,box-shadow .5s}
 .verdict h3{font:700 clamp(19px,1.6vw,24px)/1.2 var(--disp);letter-spacing:-.02em}
-.verdict p{font-size:14px;color:rgba(243,241,234,.76);margin-top:4px}
+.verdict p{font-size:14px;color:rgb(var(--i3)/.76);margin-top:4px}
 .verdict[data-v=close]{background:rgba(242,193,78,.07);box-shadow:inset 0 0 0 1px rgba(242,193,78,.3)}
 .verdict[data-v=close] i{background:var(--live);box-shadow:0 0 12px var(--live)}
 .verdict[data-v=over]{background:rgba(226,104,60,.09);box-shadow:inset 0 0 0 1px rgba(226,104,60,.4)}
 .verdict[data-v=over] i{background:#E2683C;box-shadow:0 0 12px #E2683C}
 .ldCta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:22px}
-.ldFine{margin-top:16px;font-size:12.5px;color:var(--mut);display:flex;gap:10px;align-items:flex-start}
+.ldFine{margin-top:16px;font-size:14.5px;color:var(--mut);display:flex;gap:10px;align-items:flex-start}
 @media (max-width:900px){.ldw{grid-template-columns:1fr}.amm{order:-1}}
 @media (max-width:560px){.apps{grid-template-columns:1fr}}
 
@@ -562,8 +562,8 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 .map .land{fill:url(#mdots)}
 .map .river{fill:none;stroke:rgba(234,244,255,.16);stroke-linecap:round}
 .map .riverL{fill:none;stroke:rgba(234,244,255,.55);stroke-width:1;stroke-linecap:round}
-.map .belt{fill:none;stroke:rgba(243,241,234,.13);stroke-width:1;stroke-dasharray:3 6}
-.map .hood{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;fill:rgba(243,241,234,.5);transition:fill .4s}
+.map .belt{fill:none;stroke:rgb(var(--i3)/.13);stroke-width:1;stroke-dasharray:3 6}
+.map .hood{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;fill:rgb(var(--i3)/.5);transition:fill .4s}
 .map .hood.hl{fill:var(--live)}
 .map .wlbl{font:500 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;fill:rgba(234,244,255,.42)}
 .map .job{cursor:pointer;outline:none}
@@ -576,14 +576,14 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 .mtip{position:absolute;z-index:3;pointer-events:none;width:max-content;min-width:170px;max-width:220px;padding:10px 12px;border-radius:10px;background:rgba(18,18,16,.96);box-shadow:inset 0 0 0 1px rgba(242,193,78,.4),0 20px 40px -10px rgba(0,0,0,.8);transform:translate(-50%,calc(-100% - 16px));opacity:0;transition:opacity .25s}
 .mtip.show{opacity:1}
 .mtip b{display:block;font:600 14px/1.3 var(--disp)}
-.mtip span{font:500 10.5px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.mtip span{font:500 14.5px/1.6 var(--mono);letter-spacing:0;text-transform:none;color:var(--mut)}
 .mapCap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--hair)}
 .chk{border-top:1px solid var(--hair);padding-top:22px}
 .chk h3{font:600 clamp(18px,1.5vw,22px)/1.25 var(--disp);letter-spacing:-.01em;margin-bottom:14px}
 .chk form{display:flex;gap:10px;align-items:flex-end}
 .chk .field{flex:1}
 .chk .btn{padding:14px 18px}
-.chkOut{margin-top:16px;min-height:48px;font-size:15px;color:rgba(243,241,234,.86);display:flex;gap:12px;align-items:flex-start}
+.chkOut{margin-top:16px;min-height:48px;font-size:15px;color:rgb(var(--i3)/.86);display:flex;gap:12px;align-items:flex-start}
 .chkOut i{flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:#3a382f;transition:background .3s,box-shadow .3s}
 .chkOut.yes i{background:var(--live);box-shadow:0 0 10px var(--live)}
 .chkOut.maybe i{background:var(--cool);box-shadow:0 0 10px var(--cool)}
@@ -602,11 +602,11 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 .sig b{font:700 16px var(--disp)}
 .crew{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:center;margin-top:36px;padding-top:24px;border-top:1px solid var(--hair)}
 .crew .ph{aspect-ratio:4/3;border-radius:6px}
-.crew .ph::after{font-size:8.5px;left:8px;bottom:8px}
-.crew p{font-size:15px;color:rgba(243,241,234,.8)}
+.crew .ph::after{font-size:14px;left:8px;bottom:8px}
+.crew p{font-size:15px;color:rgb(var(--i3)/.8)}
 .crew p+p{margin-top:8px}
-.crew p.lbl{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.qq__fine{display:flex;gap:9px;align-items:center;margin-top:16px;font-size:12.5px;color:var(--mut)}
+.crew p.lbl{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qq__fine{display:flex;gap:9px;align-items:center;margin-top:16px;font-size:14.5px;color:var(--mut)}
 .qq__fine::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--cool);box-shadow:0 0 8px var(--cool)}
 @media (max-width:600px){.map .hood{font-size:19px;letter-spacing:.04em}.map .wlbl{font-size:16px;letter-spacing:.08em}.map .hood.up{transform:translateY(-10px)}.map .job .c{r:7}.map .job .r{r:14}}
 @media (max-width:860px){.own{grid-template-columns:1fr}.own .ph.por{aspect-ratio:4/4.2;max-width:460px}}
@@ -614,6 +614,25 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 /* the "want this" link is easy to tap */
 .concept>a{position:relative}.concept>a::after{content:"";position:absolute;inset:-15px -14px}
+
+/* ===== real photos, plainer and lighter (Dec 2026) ===== */
+#traces,.gauge,.bk__no{display:none!important}
+html,body{overflow-x:clip}
+.sec{padding-block:clamp(60px,6.6vw,104px)}
+.js .sec:not(.live) .lum2{opacity:1;filter:none}
+.lite{--bg:#F6F4EE;--bg2:#fff;--ink:#16150F;--i3:22 21 15;--mut:#55524A;--hair:rgb(22 21 15/.18);--live:#7D5900;background:var(--bg);color:var(--ink)}
+#work,#faq{--bg:#fff}
+.who{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(48px,5.4vw,84px) var(--pad);position:relative;z-index:1}
+.who img{display:block;width:100%;height:clamp(260px,34vw,520px);object-fit:cover}.who .h2{font-size:clamp(28px,3vw,46px);margin-top:0;max-width:14ch}
+.svPics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(28px,3vw,44px)}.svPics figure{margin:0}.svPics img{display:block;width:100%;height:clamp(150px,18vw,270px);object-fit:cover}.svPics figcaption{font-size:18px;margin-top:10px}
+.lite .panel{background:none;box-shadow:none;padding:0;margin-top:clamp(28px,3vw,44px)}.bk__btn{grid-template-columns:22px 1fr auto}.lite .bk__tog{background:#DAD6CB}.lite .bk__tog::after{background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.35)}.lite .bk__btn[aria-expanded=true] .bk__tog::after{background:#E0A91F;box-shadow:none}
+.lite .panel__cols::before{background:var(--hair);width:1px;margin:0}.bk__body p{padding-left:40px}
+.bal{background:rgb(12 12 10/.85);color:#fff!important}.lite .baf{box-shadow:none}.bah::before,.baf{--live:#F2C14E}
+.lite .kicker i,.lite.live .kicker i{background:#C48F13;box-shadow:none}.lite .faq summary i::after{background:#9A9586}.lite .faq details[open] summary i::after{background:#C48F13;box-shadow:none}
+.lite .rv{--live:#7D5900}.rv:nth-child(n){grid-column:span 4;margin-top:0}.rv .rvph{aspect-ratio:4/3}
+.load .total{font-size:clamp(34px,3.6vw,54px)}.load .total.empty{font-size:clamp(20px,1.8vw,26px)}
+.mut,.hint,.engr{letter-spacing:0}
+@media (max-width:860px){.rv:nth-child(n){grid-column:1/-1}.who{grid-template-columns:1fr}.svPics{grid-template-columns:1fr 1fr;gap:16px 14px}.bk__body p{padding-left:4px}}
 </style>
 </head>
 <body>
@@ -738,7 +757,7 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
         <p class="rate"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><b>4.9</b> <span class="sr">out of 5</span> · 212 Google reviews</span><span class="ex">Example</span></p>
       </form>
       <div class="qq__pane qq__done" id="qqDone" role="status" tabindex="-1">
-        <p class="lbl"><i class="qq__lamp" aria-hidden="true"></i>Work order logged · WO-0118</p>
+        <p class="lbl"><i class="qq__lamp" aria-hidden="true"></i>Request received</p>
         <h3 id="qqThanks">Got it.</h3>
         <ul class="qq__next" id="qqNext"></ul>
         <dl class="qq__recap" id="qqRecap"></dl>
@@ -759,11 +778,15 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
   <span class="ex">Example</span>
 </div>
 
+<section class="who lite" aria-labelledby="whoH">
+  <img src="assets/electrician.webp" srcset="assets/electrician-s.webp 800w, assets/electrician.webp 1800w" sizes="(max-width:860px) 92vw, 54vw" alt="Electrician checking an open breaker panel with a flashlight" style="object-position:50% 35%" loading="lazy">
+  <div><h2 class="h2" id="whoH">The person who quotes it wires it.</h2><p class="intro">Dave is a master electrician. Panels, chargers, pot lights and the odd mystery breaker, all across Ottawa.</p></div>
+</section>
 <!-- 01 POWER ON -->
 <section class="sec" id="power" data-node data-bg="#0C0C0A" aria-labelledby="pwH">
   <div class="promise lum2">
     <div>
-      <p class="lbl kicker"><i></i>CKT 01 · Power on</p>
+      <p class="lbl kicker"><i></i>Power on</p>
       <h2 class="h2" id="pwH" data-rv>You flip it. It works. Every time.</h2>
       <p class="intro" data-rv style="--d:1">That's the whole job. Getting there takes a load calculation, a permit, tidy work inside the walls and an inspector's signature. We do all four.</p>
     </div>
@@ -777,27 +800,28 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 </section>
 
 <!-- 02 SERVICES -->
-<section class="sec" id="services" data-node data-bg="#121210" aria-labelledby="svH">
+<section class="sec lite" id="services" data-node data-bg="#121210" aria-labelledby="svH">
   <div class="lum2">
-    <p class="lbl kicker"><i></i>CKT 02 · Services</p>
+    <p class="lbl kicker"><i></i>Services</p>
     <h2 class="h2" id="svH" data-rv>The panel directory.</h2>
     <p class="intro" data-rv style="--d:1">Everything we do, labelled the way your panel should be. Flip a breaker to read more. Small jobs are welcome too: hanging a ceiling fan is $185, changing a dimmer is $95.</p>
+    <div class="svPics"><figure><img src="assets/electrician.webp" srcset="assets/electrician-s.webp 800w, assets/electrician.webp 1800w" sizes="(max-width:860px) 45vw, 22vw" alt="Breaker panel being checked" style="object-position:30% 40%" loading="lazy"><figcaption>Panel upgrades</figcaption></figure><figure><img src="assets/ev-home.webp" srcset="assets/ev-home-s.webp 800w, assets/ev-home.webp 1800w" sizes="(max-width:860px) 45vw, 22vw" alt="Electric car plugged into a wall charger" style="object-position:50% 50%" loading="lazy"><figcaption>EV chargers</figcaption></figure><figure><img src="assets/pot-lights.webp" srcset="assets/pot-lights-s.webp 800w, assets/pot-lights.webp 1800w" sizes="(max-width:860px) 45vw, 22vw" alt="Bright kitchen with small ceiling lights" style="object-position:50% 20%" loading="lazy"><figcaption>Pot lights</figcaption></figure><figure><img src="assets/breakers.webp" srcset="assets/breakers-s.webp 800w, assets/breakers.webp 1800w" sizes="(max-width:860px) 45vw, 22vw" alt="Row of breakers with neat wiring" style="object-position:50% 50%" loading="lazy"><figcaption>Repairs</figcaption></figure></div>
     <div class="panel" data-rv style="--d:2">
       <div class="panel__head"><span class="lbl">Brightwire · Residential</span><span class="lbl"><b>200A</b> main · 10 circuits</span></div>
       <div class="panel__cols">
         <div>
-          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b1"><span class="bk__no">01</span><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Panel upgrade</span><span class="bk__amp">100→200A</span></button><div class="bk__body" id="b1"><div><p>New panel, new main breaker, utility disconnect and reconnect coordinated. Usually one day without power.</p><p class="lbl">From $3,800 · 1 day</p></div></div></div>
-          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b2"><span class="bk__no">03</span><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">EV charger</span><span class="bk__amp">40A</span></button><div class="bk__body" id="b2"><div><p>Level 2 charger on its own circuit, garage or driveway. Load calculation first so your panel isn't overloaded.</p><p class="lbl">From $1,100 · half a day</p></div></div></div>
-          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b3"><span class="bk__no">05</span><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Pot lights</span><span class="bk__amp">15A</span></button><div class="bk__body" id="b3"><div><p>Slim LED pot lights, cut in clean with minimal patching. Dimmers that don't buzz or flicker.</p><p class="lbl">From $165 per light</p></div></div></div>
-          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b4"><span class="bk__no">07</span><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Knob-and-tube replacement</span><span class="bk__amp">Whole home</span></button><div class="bk__body" id="b4"><div><p>Old cloth wiring out, modern grounded circuits in. Fished through walls to keep plaster patching small.</p><p class="lbl">From $12,000 · 1–3 weeks</p></div></div></div>
-          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b5"><span class="bk__no">09</span><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Renovation wiring</span><span class="bk__amp">Per room</span></button><div class="bk__body" id="b5"><div><p>Kitchens, basements, additions. We work to your contractor's schedule and pass rough-in inspection first time.</p><p class="lbl">From $1,800 per room</p></div></div></div>
+          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b1"><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Panel upgrade</span><span class="bk__amp">100→200A</span></button><div class="bk__body" id="b1"><div><p>New panel, new main breaker, utility disconnect and reconnect coordinated. Usually one day without power.</p><p class="lbl">From $3,800 · 1 day</p></div></div></div>
+          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b2"><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">EV charger</span><span class="bk__amp">40A</span></button><div class="bk__body" id="b2"><div><p>Level 2 charger on its own circuit, garage or driveway. Load calculation first so your panel isn't overloaded.</p><p class="lbl">From $1,100 · half a day</p></div></div></div>
+          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b3"><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Pot lights</span><span class="bk__amp">15A</span></button><div class="bk__body" id="b3"><div><p>Slim LED pot lights, cut in clean with minimal patching. Dimmers that don't buzz or flicker.</p><p class="lbl">From $165 per light</p></div></div></div>
+          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b4"><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Knob-and-tube replacement</span><span class="bk__amp">Whole home</span></button><div class="bk__body" id="b4"><div><p>Old cloth wiring out, modern grounded circuits in. Fished through walls to keep plaster patching small.</p><p class="lbl">From $12,000 · 1–3 weeks</p></div></div></div>
+          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b5"><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Renovation wiring</span><span class="bk__amp">Per room</span></button><div class="bk__body" id="b5"><div><p>Kitchens, basements, additions. We work to your contractor's schedule and pass rough-in inspection first time.</p><p class="lbl">From $1,800 per room</p></div></div></div>
         </div>
         <div>
-          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b6"><span class="bk__no">02</span><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Generator interlock</span><span class="bk__amp">30A</span></button><div class="bk__body" id="b6"><div><p>A safe way to run your portable generator through the panel during an ice storm. No back-feeding. We also supply and install automatic standby generators, from $9,000.</p><p class="lbl">From $900</p></div></div></div>
-          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b7"><span class="bk__no">04</span><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Heat pump circuits</span><span class="bk__amp">40A</span></button><div class="bk__body" id="b7"><div><p>Dedicated circuits and disconnects for your heat pump install, coordinated with your HVAC contractor.</p><p class="lbl">From $750</p></div></div></div>
-          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b8"><span class="bk__no">06</span><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Smoke + CO alarms</span><span class="bk__amp">15A</span></button><div class="bk__body" id="b8"><div><p>Hardwired, interconnected alarms on every level. One goes off, they all go off.</p><p class="lbl">From $140 per alarm</p></div></div></div>
-          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b9"><span class="bk__no">08</span><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Outdoor + hot tub</span><span class="bk__amp">50A</span></button><div class="bk__body" id="b9"><div><p>Hot tub feeds, GFCI outlets, landscape and soffit lighting rated for −30°C.</p><p class="lbl">From $1,200</p></div></div></div>
-          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b10"><span class="bk__no">10</span><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Troubleshooting</span><span class="bk__amp">Any</span></button><div class="bk__body" id="b10"><div><p>Breaker keeps tripping, outlet's warm, half the kitchen went dark. We find it and tell you what it costs before fixing.</p><p class="lbl">$145 first hour</p></div></div></div>
+          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b6"><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Generator interlock</span><span class="bk__amp">30A</span></button><div class="bk__body" id="b6"><div><p>A safe way to run your portable generator through the panel during an ice storm. No back-feeding. We also supply and install automatic standby generators, from $9,000.</p><p class="lbl">From $900</p></div></div></div>
+          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b7"><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Heat pump circuits</span><span class="bk__amp">40A</span></button><div class="bk__body" id="b7"><div><p>Dedicated circuits and disconnects for your heat pump install, coordinated with your HVAC contractor.</p><p class="lbl">From $750</p></div></div></div>
+          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b8"><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Smoke + CO alarms</span><span class="bk__amp">15A</span></button><div class="bk__body" id="b8"><div><p>Hardwired, interconnected alarms on every level. One goes off, they all go off.</p><p class="lbl">From $140 per alarm</p></div></div></div>
+          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b9"><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Outdoor + hot tub</span><span class="bk__amp">50A</span></button><div class="bk__body" id="b9"><div><p>Hot tub feeds, GFCI outlets, landscape and soffit lighting rated for −30°C.</p><p class="lbl">From $1,200</p></div></div></div>
+          <div class="bk"><button class="bk__btn" aria-expanded="false" aria-controls="b10"><span class="bk__tog" aria-hidden="true"></span><span class="bk__name">Troubleshooting</span><span class="bk__amp">Any</span></button><div class="bk__body" id="b10"><div><p>Breaker keeps tripping, outlet's warm, half the kitchen went dark. We find it and tell you what it costs before fixing.</p><p class="lbl">$145 first hour</p></div></div></div>
         </div>
       </div>
     </div>
@@ -805,10 +829,10 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 </section>
 
 <!-- 03 BEFORE / AFTER -->
-<section class="sec" id="work" data-node data-bg="#0E0D0B" aria-labelledby="wkH">
+<section class="sec lite" id="work" data-node data-bg="#0E0D0B" aria-labelledby="wkH">
   <div class="ba lum2">
     <div>
-      <p class="lbl kicker"><i></i>CKT 03 · The work</p>
+      <p class="lbl kicker"><i></i>The work</p>
       <h2 class="h2" id="wkH" data-rv>Fuses out. 200A in.</h2>
       <p class="intro" data-rv style="--d:1">One Kanata basement, one working day. Drag the line to see what the house was running on that morning.</p>
       <ul class="baList" data-rv style="--d:2">
@@ -820,8 +844,8 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
     </div>
     <div data-rv style="--d:1">
       <div class="baf" id="baf">
-        <div class="ph ba-a" data-cap="PHOTO · job-kanata.jpg"><img src="assets/job-kanata.jpg" srcset="assets/m/job-kanata-640.jpg 640w, assets/m/job-kanata-960.jpg 960w, assets/m/job-kanata-1400.jpg 1400w, assets/job-kanata.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 55vw" alt="After: a new 200A breaker panel with labelled circuits in a finished Kanata basement." loading="lazy" draggable="false" onerror="this.remove()"></div>
-        <div class="ph bb" data-cap="PHOTO · before.jpg"><img src="assets/before.jpg" srcset="assets/m/before-640.jpg 640w, assets/m/before-960.jpg 960w, assets/m/before-1400.jpg 1400w, assets/before.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 55vw" alt="Before: the same basement wall with an old 60A fuse panel and loose, unlabelled wiring." loading="lazy" draggable="false" onerror="this.remove()"></div>
+        <div class="ph ba-a"><img src="assets/job-kanata.jpg" srcset="assets/m/job-kanata-640.jpg 640w, assets/m/job-kanata-960.jpg 960w, assets/m/job-kanata-1400.jpg 1400w, assets/job-kanata.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 55vw" alt="After: a new 200A breaker panel with labelled circuits in a finished Kanata basement." loading="lazy" draggable="false" onerror="this.remove()"></div>
+        <div class="ph bb"><img src="assets/before.jpg" srcset="assets/m/before-640.jpg 640w, assets/m/before-960.jpg 960w, assets/m/before-1400.jpg 1400w, assets/before.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 55vw" alt="Before: the same basement wall with an old 60A fuse panel and loose, unlabelled wiring." loading="lazy" draggable="false" onerror="this.remove()"></div>
         <span class="bal l" aria-hidden="true">Before</span><span class="bal r" aria-hidden="true">After</span>
         <div class="bah"><div class="bak" id="bak" role="slider" tabindex="0" aria-label="Before and after: drag to compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% before"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M8 6 L3 11 L8 16 M14 6 L19 11 L14 16"/></svg></div></div>
       </div>
@@ -833,9 +857,9 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 <!-- 04 EV -->
 <section class="sec" id="ev" data-node data-bg="#0C0C0A" aria-labelledby="evH">
   <div class="ev lum2">
-    <figure class="ph rev" data-cap="PHOTO · ev-charger.jpg"><img src="assets/ev-charger.jpg" srcset="assets/m/ev-charger-640.jpg 640w, assets/m/ev-charger-960.jpg 960w, assets/ev-charger.jpg 1440w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 42vw" alt="A wall-mounted Level 2 EV charger in a clean Ottawa garage at night, cable coiled, a car's headlight edge in soft focus." loading="lazy" onerror="this.remove()"></figure>
+    <figure class="ph rev"><img src="assets/ev-charger.jpg" srcset="assets/m/ev-charger-640.jpg 640w, assets/m/ev-charger-960.jpg 960w, assets/ev-charger.jpg 1440w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 42vw" alt="A wall-mounted Level 2 EV charger in a clean Ottawa garage at night, cable coiled, a car's headlight edge in soft focus." loading="lazy" onerror="this.remove()"></figure>
     <div>
-      <p class="lbl kicker"><i></i>CKT 04 · EV charging</p>
+      <p class="lbl kicker"><i></i>EV charging</p>
       <h2 class="h2" id="evH" data-rv>Full by morning.</h2>
       <p class="intro" data-rv style="--d:1">A regular outlet adds a few kilometres an hour. A Level 2 charger on its own 240V circuit adds enough overnight for a week of Ottawa commuting, even at −20°C. Shared condo garages too: we prepare the papers your board asks for.</p>
       <div class="evTool" data-rv style="--d:2">
@@ -857,7 +881,7 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 <!-- 05 LOAD CHECK: will my panel handle it? -->
 <section class="sec" id="load" data-node data-bg="#15130E" aria-labelledby="ldH">
   <div class="lum2">
-    <p class="lbl kicker"><i></i>CKT 05 · Load check</p>
+    <p class="lbl kicker"><i></i>Load check</p>
     <h2 class="h2" id="ldH" data-rv>Will my panel handle it?</h2>
     <p class="intro" data-rv style="--d:1">Flip on what you have now and what you're planning. The needle shows roughly how much of your service a cold January evening would use.</p>
     <div class="ldw">
@@ -912,7 +936,7 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 <!-- 06 QUOTE BUILDER -->
 <section class="sec" id="quote" data-node data-bg="#121210" aria-labelledby="qbH">
   <div class="lum2">
-    <p class="lbl kicker"><i></i>CKT 06 · Estimator</p>
+    <p class="lbl kicker"><i></i>Estimator</p>
     <h2 class="h2" id="qbH" data-rv>Build your quote.</h2>
     <p class="intro" data-rv style="--d:1">Switch on what you need. You'll see a ballpark range right away; a firm, written price follows a 30-minute visit.</p>
     <div class="qb">
@@ -923,13 +947,13 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
           <span class="lbl ctl">$3.8k–$6.5k</span>
         </div>
         <div class="qrow" data-q="ev">
-          <span class="tg"><input type="checkbox" id="qEv" aria-label="EV charger, Level 2"><span></span></span>
+          <span class="tg"><input type="checkbox" id="qEv" checked aria-label="EV charger, Level 2"><span></span></span>
           <div><h3>EV charger, Level 2</h3><p>Distance from your panel sets the cable run. The charger itself is extra, usually $600 to $900, or bring your own.</p></div>
           <span class="lbl ctl" id="evDistOut">25 ft</span>
           <div class="sub"><label class="sr" for="qDist">Distance from panel in feet</label><input type="range" id="qDist" min="5" max="100" step="5" value="25"></div>
         </div>
         <div class="qrow" data-q="pots">
-          <span class="tg"><input type="checkbox" id="qPots" aria-label="Pot lights"><span></span></span>
+          <span class="tg"><input type="checkbox" id="qPots" checked aria-label="Pot lights"><span></span></span>
           <div><h3>Pot lights</h3><p>LED, dimmable, cut in clean.</p></div>
           <span class="step ctl"><button type="button" data-step="pots" data-d="-1" aria-label="Fewer pot lights">−</button><output id="potsN">8</output><button type="button" data-step="pots" data-d="1" aria-label="More pot lights">+</button></span>
         </div>
@@ -950,7 +974,7 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
         </div>
       </form>
       <div class="load" id="qOut" aria-live="polite">
-        <p class="lbl">Load summary</p>
+        <p class="lbl">Your price so far</p>
         <svg class="gauge" viewBox="0 0 240 140" aria-hidden="true">
           <path class="arc" d="M30 120 A90 90 0 0 1 210 120"/>
           <path class="arcL" id="gArc" d="M30 120 A90 90 0 0 1 210 120" pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1.02"/>
@@ -987,7 +1011,7 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 <!-- 05 SAFETY / PERMITS -->
 <section class="sec" id="safety" data-node data-bg="#0C0C0A" aria-labelledby="sfH">
   <div class="lum2">
-    <p class="lbl kicker"><i></i>CKT 07 · Permits + safety</p>
+    <p class="lbl kicker"><i></i>Permits + safety</p>
     <h2 class="h2" id="sfH" data-rv>What “signed off” means.</h2>
     <div class="safe">
       <p class="big" data-rv>In Ontario, the Electrical Safety Authority oversees electrical work. Most jobs beyond swapping a fixture need a notification filed and an inspection. At the end you get a <em>certificate of acceptance</em>. Keep it.</p>
@@ -1000,32 +1024,32 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
           <li>A breaker that trips again after you reset it</li>
           <li>A burning or fishy smell near an outlet</li>
         </ul>
-        <div class="ph sfph rev" data-cap="PHOTO · crew-panel.jpg"><img src="assets/crew-panel.jpg" srcset="assets/m/crew-panel-640.jpg 640w, assets/m/crew-panel-960.jpg 960w, assets/crew-panel.jpg 1440w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 29vw" alt="An electrician's gloved hands torquing a breaker into an open panel, tester clipped to the bus, warm work-light against a dark basement." loading="lazy" onerror="this.remove()"></div>
+        <div class="ph sfph rev"><img src="assets/crew-panel.jpg" srcset="assets/m/crew-panel-640.jpg 640w, assets/m/crew-panel-960.jpg 960w, assets/crew-panel.jpg 1440w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 29vw" alt="An electrician's gloved hands torquing a breaker into an open panel, tester clipped to the bus, warm work-light against a dark basement." loading="lazy" onerror="this.remove()"></div>
       </div>
-      <div class="nt" data-rv><p class="lbl"><b>N-01</b></p><h3>Knob-and-tube</h3><p>Common in Ottawa homes built before about 1950: the Glebe, Old Ottawa South, Westboro. Many insurers won't cover it. We replace it room by room.</p></div>
-      <div class="nt" data-rv style="--d:1"><p class="lbl"><b>N-02</b></p><h3>Aluminum wiring</h3><p>Found in some homes from the late '60s and '70s. It can be made safe with approved connectors at every device, without a full rewire. Selling? A check with a written report is $325, usually within three business days.</p></div>
-      <div class="nt" data-rv style="--d:2"><p class="lbl"><b>N-03</b></p><h3>100A panels</h3><p>Add an EV charger and a heat pump and a 100A service can run out of room. A load calculation tells us if you need 200A. Rebates may apply to some upgrades.</p></div>
+      <div class="nt" data-rv><h3>Knob-and-tube</h3><p>Common in Ottawa homes built before about 1950: the Glebe, Old Ottawa South, Westboro. Many insurers won't cover it. We replace it room by room.</p></div>
+      <div class="nt" data-rv style="--d:1"><h3>Aluminum wiring</h3><p>Found in some homes from the late '60s and '70s. It can be made safe with approved connectors at every device, without a full rewire. Selling? A check with a written report is $325, usually within three business days.</p></div>
+      <div class="nt" data-rv style="--d:2"><h3>100A panels</h3><p>Add an EV charger and a heat pump and a 100A service can run out of room. A load calculation tells us if you need 200A. Rebates may apply to some upgrades.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 06 REVIEWS -->
-<section class="sec" id="reviews" data-node data-bg="#11100D" aria-labelledby="rvH">
+<section class="sec lite" id="reviews" data-node data-bg="#11100D" aria-labelledby="rvH">
   <div class="lum2">
-    <p class="lbl kicker"><i></i>CKT 08 · Reviews</p>
+    <p class="lbl kicker"><i></i>Reviews</p>
     <h2 class="h2" id="rvH" data-rv>Lights on in Ottawa.</h2>
     <div class="revs">
-      <figure class="rv" data-rv><div class="ph rvph rev" data-cap="PHOTO · job-kanata.jpg"><img src="assets/job-kanata.jpg" srcset="assets/m/job-kanata-640.jpg 640w, assets/m/job-kanata-960.jpg 960w, assets/m/job-kanata-1400.jpg 1400w, assets/job-kanata.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 55vw" alt="A new 200A panel with neatly dressed, labelled circuits in a Kanata basement, the door open, a work light on the floor." loading="lazy" onerror="this.remove()"></div><span class="pill">Example review</span><span class="dots" aria-label="5 out of 5, example rating"><i></i><i></i><i></i><i></i><i></i></span><blockquote>“Panel upgrade and EV charger in one day. The inspector came the next week and signed it off without a note.”</blockquote><figcaption><cite>Hannah W. · Kanata</cite></figcaption></figure>
-      <figure class="rv" data-rv style="--d:1"><div class="ph rvph rev" data-cap="PHOTO · job-glebe.jpg"><img src="assets/job-glebe.jpg" srcset="assets/m/job-glebe-640.jpg 640w, assets/m/job-glebe-960.jpg 960w, assets/m/job-glebe-1400.jpg 1400w, assets/job-glebe.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 37vw" alt="A Glebe hallway mid-rewire: old knob-and-tube cleats beside new cable, a small neat access hole in the plaster, drop sheet on the floor." loading="lazy" onerror="this.remove()"></div><span class="pill">Example review</span><span class="dots" aria-label="5 out of 5, example rating"><i></i><i></i><i></i><i></i><i></i></span><blockquote>“Our insurer gave us 60 days to get rid of the knob-and-tube. They did it in two weeks, then patched every hole.”</blockquote><figcaption><cite>Sam K. · The Glebe · photo taken mid-job</cite></figcaption></figure>
-      <figure class="rv" data-rv style="--d:2"><div class="ph rvph rev" data-cap="PHOTO · job-orleans.jpg"><img src="assets/job-orleans.jpg" srcset="assets/m/job-orleans-640.jpg 640w, assets/m/job-orleans-960.jpg 960w, assets/m/job-orleans-1400.jpg 1400w, assets/job-orleans.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 44vw" alt="An Orléans living room at dusk with new slim LED pot lights glowing warm in a clean white ceiling." loading="lazy" onerror="this.remove()"></div><span class="pill">Example review</span><span class="dots" aria-label="5 out of 5, example rating"><i></i><i></i><i></i><i></i><i></i></span><blockquote>“Twelve pot lights, zero dust on the couch. The quote was the bill.”</blockquote><figcaption><cite>Louis-Philippe R. · Orléans</cite></figcaption></figure>
+      <figure class="rv" data-rv><div class="ph rvph rev"><img src="assets/job-kanata.jpg" srcset="assets/m/job-kanata-640.jpg 640w, assets/m/job-kanata-960.jpg 960w, assets/m/job-kanata-1400.jpg 1400w, assets/job-kanata.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 55vw" alt="A new 200A panel with neatly dressed, labelled circuits in a Kanata basement, the door open, a work light on the floor." loading="lazy" onerror="this.remove()"></div><span class="pill">Example review</span><span class="dots" aria-label="5 out of 5, example rating"><i></i><i></i><i></i><i></i><i></i></span><blockquote>“Panel upgrade and EV charger in one day. The inspector came the next week and signed it off without a note.”</blockquote><figcaption><cite>Hannah W. · Kanata</cite></figcaption></figure>
+      <figure class="rv" data-rv style="--d:1"><div class="ph rvph rev"><img src="assets/job-glebe.jpg" srcset="assets/m/job-glebe-640.jpg 640w, assets/m/job-glebe-960.jpg 960w, assets/m/job-glebe-1400.jpg 1400w, assets/job-glebe.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 37vw" alt="A Glebe hallway mid-rewire: old knob-and-tube cleats beside new cable, a small neat access hole in the plaster, drop sheet on the floor." loading="lazy" onerror="this.remove()"></div><span class="pill">Example review</span><span class="dots" aria-label="5 out of 5, example rating"><i></i><i></i><i></i><i></i><i></i></span><blockquote>“Our insurer gave us 60 days to get rid of the knob-and-tube. They did it in two weeks, then patched every hole.”</blockquote><figcaption><cite>Sam K. · The Glebe · photo taken mid-job</cite></figcaption></figure>
+      <figure class="rv" data-rv style="--d:2"><div class="ph rvph rev"><img src="assets/job-orleans.jpg" srcset="assets/m/job-orleans-640.jpg 640w, assets/m/job-orleans-960.jpg 960w, assets/m/job-orleans-1400.jpg 1400w, assets/job-orleans.jpg 1800w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 44vw" alt="An Orléans living room at dusk with new slim LED pot lights glowing warm in a clean white ceiling." loading="lazy" onerror="this.remove()"></div><span class="pill">Example review</span><span class="dots" aria-label="5 out of 5, example rating"><i></i><i></i><i></i><i></i><i></i></span><blockquote>“Twelve pot lights, zero dust on the couch. The quote was the bill.”</blockquote><figcaption><cite>Louis-Philippe R. · Orléans</cite></figcaption></figure>
     </div>
   </div>
 </section>
 
 <!-- 07 FAQ -->
-<section class="sec" id="faq" data-node data-bg="#0C0C0A" aria-labelledby="fqH">
+<section class="sec lite" id="faq" data-node data-bg="#0C0C0A" aria-labelledby="fqH">
   <div class="lum2">
-    <p class="lbl kicker"><i></i>CKT 09 · Questions</p>
+    <p class="lbl kicker"><i></i>Questions</p>
     <h2 class="h2" id="fqH" data-rv>Before you call.</h2>
     <div class="faq">
       <details><summary>Do I really need a permit for this?<i aria-hidden="true"></i></summary><p class="a">For anything beyond replacing a fixture or a switch like-for-like, usually yes. We file the ESA notification, book the inspection and give you the certificate when it passes. It's in every price.</p></details>
@@ -1049,7 +1073,7 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 <!-- 08 AREA -->
 <section class="sec" id="area" data-node data-bg="#0B0D0E" aria-labelledby="arH">
   <div class="lum2">
-    <p class="lbl kicker"><i></i>CKT 10 · Service area</p>
+    <p class="lbl kicker"><i></i>Service area</p>
     <h2 class="h2" id="arH" data-rv>Across the city.</h2>
     <p class="intro" data-rv style="--d:1">Every dot is a job from this year. Hover or tap one to see what we did there.</p>
     <div class="mapw">
@@ -1093,14 +1117,14 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 <!-- 11 OWNER + CREW -->
 <section class="sec" id="owner" data-node data-bg="#14120E" aria-labelledby="owH">
   <div class="own lum2">
-    <figure class="ph por rev" data-cap="PHOTO · owner.jpg"><img src="assets/owner.jpg" srcset="assets/m/owner-640.jpg 640w, assets/m/owner-960.jpg 960w, assets/owner.jpg 1120w" sizes="(max-width:600px) 62vw, (max-width:1000px) 51vw, 36vw" alt="Dave R., owner of Brightwire Electric, in a navy work jacket beside an open electrical panel, a work light glowing behind him." loading="lazy" onerror="this.remove()"></figure>
+    <figure class="ph por rev"><img src="assets/owner-photo.webp" srcset="assets/owner-photo-s.webp 800w, assets/owner-photo.webp 1100w" sizes="(max-width:860px) 92vw, 40vw" alt="Dave R., owner of Brightwire Electric, working at a panel" style="object-position:60% 30%" loading="lazy"></figure>
     <div>
-      <p class="lbl kicker"><i></i>CKT 11 · Who shows up</p>
-      <h2 class="h2" id="owH" data-rv>The person who quotes it wires it.</h2>
+      <p class="lbl kicker"><i></i>Who shows up</p>
+      <h2 class="h2" id="owH" data-rv>Dave has seen your wiring before.</h2>
       <blockquote data-rv style="--d:1">“I spent twelve years wiring new builds in Barrhaven and Kanata. Then I started opening walls in the Glebe and Westboro, and that's where the real work is: <em>what's behind the plaster</em>. I still walk every job before we price it.”</blockquote>
       <p class="sig" data-rv style="--d:2"><b>Dave R.</b><span class="lbl">Owner · Master electrician</span><span class="ex">Example</span></p>
       <div class="crew" data-rv style="--d:3">
-        <div class="ph rev" data-cap="PHOTO · crew-panel.jpg"><img src="assets/crew-panel.jpg" srcset="assets/m/crew-panel-640.jpg 640w, assets/m/crew-panel-960.jpg 960w, assets/crew-panel.jpg 1440w" sizes="(max-width:600px) 62vw, (max-width:1000px) 81vw, 29vw" alt="A Brightwire electrician seating a breaker in an open panel under a work light." loading="lazy" onerror="this.remove()"></div>
+        <div class="ph rev"><img src="assets/crew-photo.webp" srcset="assets/crew-photo-s.webp 800w, assets/crew-photo.webp 900w" sizes="160px" alt="Electrician fastening a cover inside a panel" style="object-position:50% 50%" loading="lazy"></div>
         <div><p>Four licensed electricians and two apprentices. Same faces from the quote to the inspection.</p><p class="lbl">Installs: about two weeks out. Repairs and checks: within three business days <span class="ex">Example</span></p></div>
       </div>
     </div>
@@ -1109,7 +1133,7 @@ footer{border-top:1px solid var(--hair);padding:36px var(--pad) 110px;color:var(
 
 <!-- CTA -->
 <section class="sec cta" id="contact" data-node data-bg="#0C0C0A" aria-labelledby="ctaH">
-  <p class="lbl kicker" style="justify-content:center"><i></i>CKT 12 · Ready</p>
+  <p class="lbl kicker" style="justify-content:center"><i></i>Ready</p>
   <h2 id="ctaH" data-rv>Let's get it <span class="y">signed off.</span></h2>
   <div class="ctas" data-rv style="--d:1">
     <a class="btn btn--live" href="#qq">Get a quote <span class="arr" aria-hidden="true">→</span></a>

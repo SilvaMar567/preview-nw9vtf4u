@@ -17,15 +17,15 @@
 <meta name="theme-color" content="#F3EEE6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" id="fontCss" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"><style>.loader{display:none}</style></noscript>
-<link rel="preload" as="image" href="assets/hero.jpg" imagesrcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2048w" imagesizes="(max-width:600px) 65vw, (max-width:1000px) 70vw, 43vw">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" id="fontCss" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Inter:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Inter:wght@400;500&display=swap"><style>.loader{display:none}</style></noscript>
+<link rel="preload" as="image" href="assets/hero-kitchen.webp" imagesrcset="assets/hero-kitchen-s.webp 800w, assets/hero-kitchen.webp 2000w" imagesizes="100vw">
 <style>
 :root{
   --page:#F3EEE6; --ink:#1C1915; --muted:#7A7064; --hair:rgba(28,25,21,.14); --hair2:rgba(28,25,21,.28);
   --walnut:#6B4A33; --brass:#B0823F; --paper2:#EAE3D7;
-  --serif:"Cormorant Garamond", "Times New Roman", serif; --sans:Inter, system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  --serif:"Cormorant Garamond", "Times New Roman", serif; --sans:Inter, system-ui, sans-serif; --mono:Inter, system-ui, sans-serif;
   --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px; --s7:160px;
   --gut:clamp(20px,4vw,64px); --sec:clamp(88px,11vw,168px);
   --ease:cubic-bezier(.16,1,.3,1); --ease2:cubic-bezier(.65,0,.35,1);
@@ -41,7 +41,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 ::selection{background:var(--walnut);color:var(--page)}
 :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted)}
 .wrap{padding-inline:var(--gut);max-width:1600px;margin-inline:auto}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,32px)}
 em{font-style:italic}
@@ -78,16 +78,16 @@ em{font-style:italic}
 .brand__n{font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:-.01em;line-height:1}
 .brand__n i{font-weight:300;color:var(--brass)}
 .nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px)}
-.nav a.l{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;position:relative;padding:6px 0}
+.nav a.l{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;text-decoration:none;position:relative;padding:6px 0}
 .nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 .nav a.l:hover::after{transform:scaleX(1);transform-origin:left}
-.tel{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-decoration:none;color:var(--muted)}
+.tel{font-family:var(--mono);font-size:14.5px;letter-spacing:0;text-decoration:none;color:var(--muted)}
 .tel:hover{color:var(--ink)}
 @media (max-width:980px){.nav a.l{display:none}.brand .mono{display:none}}
 @media (max-width:520px){.hdr .btn{display:none}.brand__n{white-space:nowrap;font-size:24px}.hdr__in{height:62px}}
 
 /* ---------- buttons ---------- */
-.btn{--bg:var(--walnut);--fg:var(--page);position:relative;display:inline-flex;align-items:center;gap:14px;padding:16px 26px;border-radius:999px;border:1px solid var(--bg);background:transparent;color:var(--bg);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
+.btn{--bg:var(--walnut);--fg:var(--page);position:relative;display:inline-flex;align-items:center;gap:14px;padding:16px 26px;border-radius:999px;border:1px solid var(--bg);background:transparent;color:var(--bg);font-family:var(--mono);font-size:14.5px;letter-spacing:0;text-transform:none;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
 .btn::before{content:"";position:absolute;inset:0;background:var(--bg);border-radius:inherit;transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1}
 .btn.fill{color:var(--fg)}
 .btn.fill::before{transform:none}
@@ -100,8 +100,8 @@ em{font-style:italic}
 .btn .ar{display:inline-block;transition:transform .5s var(--ease)}
 .btn:hover .ar{transform:translateX(5px)}
 .btn:active{transform:scale(.98)}
-.btn--sm{padding:11px 18px;font-size:11px}
-.lk{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--hair2);padding-bottom:4px;transition:border-color .3s,color .3s}
+.btn--sm{padding:11px 18px;font-size:14px}
+.lk{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--hair2);padding-bottom:4px;transition:border-color .3s,color .3s}
 .lk:hover{border-color:var(--brass);color:var(--walnut)}
 
 /* ---------- reveal ---------- */
@@ -122,7 +122,7 @@ em{font-style:italic}
   linear-gradient(160deg,#2A211A,#16120F 70%)}
 .ph::before{content:"";position:absolute;inset:0;opacity:.55;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.9'/></svg>")}
 .ph::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(243,238,230,.035) 0 1px,transparent 1px 38px)}
-.ph__cap{position:absolute;left:16px;bottom:14px;z-index:1;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,238,230,.6)}
+.ph__cap{position:absolute;left:16px;bottom:14px;z-index:1;font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:rgba(243,238,230,.6)}
 .ph img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;z-index:2}
 
 .ph:has(img) .ph__cap{display:none} /* file-name caption only when the photo is missing */
@@ -198,7 +198,7 @@ em{font-style:italic}
 .ledger{grid-column:9/13;align-self:start;list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .ledger li{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px}
 .ledger li span:nth-child(2){flex:1;border-bottom:1px dotted var(--hair2);transform:translateY(-4px)}
-.ledger li span:last-child{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--walnut)}
+.ledger li span:last-child{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:var(--walnut)}
 @media (max-width:900px){.promise__st{grid-column:1/-1}.promise__side{display:none}.promise__body,.ledger{grid-column:1/-1}}
 
 /* ---------- material board ---------- */
@@ -221,7 +221,7 @@ em{font-style:italic}
 .sw canvas,.sw .hw{width:100%;aspect-ratio:1.5/1;display:block;border-radius:2px;box-shadow:0 1px 1px rgba(28,25,21,.12),0 8px 14px -8px rgba(28,25,21,.4);transition:transform .45s var(--ease),box-shadow .45s var(--ease);outline:1px solid transparent;outline-offset:3px}
 .sw button:hover canvas,.sw button:hover .hw{transform:translateY(-3px)}
 .sw button[aria-pressed="true"] canvas,.sw button[aria-pressed="true"] .hw{outline-color:var(--ink)}
-.sw span{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;line-height:1.35}
+.sw span{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted);text-align:left;line-height:1.35}
 .sw button[aria-pressed="true"] span{color:var(--ink)}
 .hw{background:var(--paper2);position:relative}
 .hw::after{content:"";position:absolute;left:14%;right:14%;top:44%;height:12%;border-radius:99px;background:var(--fin);box-shadow:0 3px 4px -1px rgba(0,0,0,.35)}
@@ -243,7 +243,7 @@ em{font-style:italic}
 .pc--tag{left:48%;top:4%;width:36%;background:#FBF8F2;padding:14px 16px 16px;box-shadow:0 1px 1px rgba(28,25,21,.14),0 24px 40px -22px rgba(28,25,21,.5);font-size:12px}
 .pc--tag::before{content:"";position:absolute;left:50%;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--brass);box-shadow:0 2px 3px rgba(0,0,0,.3);transform:translateX(-50%)}
 .tag__h{display:flex;justify-content:space-between;border-bottom:1px solid var(--hair);padding-bottom:6px;margin-bottom:8px}
-.tag__row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+.tag__row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-family:var(--mono);font-size:12px;letter-spacing:0;text-transform:none}
 .tag__row b{font-weight:500;color:var(--ink);text-align:right}
 .tag__row span{color:var(--muted)}
 .mb__note{position:absolute;right:0;bottom:-28px}
@@ -289,7 +289,7 @@ em{font-style:italic}
 .fig{position:relative}
 .fig .ph{width:100%}
 .fig figcaption{margin-top:12px;display:flex;gap:14px;align-items:baseline}
-.fig figcaption b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ink);white-space:nowrap}
+.fig figcaption b{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--ink);white-space:nowrap}
 .fig figcaption span{font-family:var(--serif);font-style:italic;font-size:17px;color:#4A433B;line-height:1.35}
 .f1{grid-column:1/8}.f1 .ph{aspect-ratio:4/5}
 .f2{grid-column:9/13;margin-top:28%}.f2 .ph{aspect-ratio:3/4}
@@ -334,12 +334,12 @@ em{font-style:italic}
 
 /* ---------- reviews ---------- */
 .rev .grid{row-gap:40px}
-.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--hair2);border-radius:99px;padding:4px 9px;color:var(--muted);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;letter-spacing:0;text-transform:none;border:1px solid var(--hair2);border-radius:99px;padding:4px 9px;color:var(--muted);white-space:nowrap}
 .rev__big{grid-column:1/8}
 .rev__big blockquote{margin:22px 0 0;font-family:var(--serif);font-weight:300;font-size:clamp(32px,3.6vw,60px);line-height:1.06;letter-spacing:-.02em}
 .rev__big blockquote em{color:var(--walnut)}
 .who{margin-top:22px;display:flex;gap:14px;align-items:center}
-.stars{color:var(--brass);letter-spacing:3px;font-size:13px}
+.stars{color:var(--brass);letter-spacing:3px;font-size:14.5px}
 .rev__side{grid-column:9/13;display:flex;flex-direction:column;gap:40px}
 .rev__s{border-top:1px solid var(--hair2);padding-top:18px}
 .rev__s p{font-family:var(--serif);font-size:22px;line-height:1.3;margin:14px 0 0}
@@ -361,10 +361,10 @@ em{font-style:italic}
 .opt input:focus-visible+label{outline:2px solid var(--brass);outline-offset:3px}
 .opt svg{width:100%;height:46px;stroke:var(--ink);fill:none;stroke-width:1.4}
 .opt input:checked+label svg .fillme{fill:var(--brass);stroke:none}
-.opt .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.opt .t{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .tiers label{gap:4px}
-.tiers .d{font-size:13px;color:var(--muted);line-height:1.4}
+.tiers .d{font-size:14.5px;color:var(--muted);line-height:1.4}
 .range{display:flex;align-items:center;gap:20px}
 .range output{font-family:var(--serif);font-size:34px;min-width:120px;letter-spacing:-.02em}
 input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:28px;background:transparent;cursor:pointer}
@@ -386,8 +386,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 .sheet dl{margin:22px 0 26px;display:grid;grid-template-columns:auto 1fr;gap:0}
 .sheet dt,.sheet dd{margin:0;padding:9px 0;border-bottom:1px solid var(--hair);font-size:14px}
 .sheet dt{color:var(--muted)}
-.sheet dd{text-align:right;font-family:var(--mono);font-size:12px;letter-spacing:.04em}
-.sheet small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:14px}
+.sheet dd{text-align:right;font-family:var(--mono);font-size:14.5px;letter-spacing:0}
+.sheet small{display:block;color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:14px}
 .contact{display:none;margin-top:6px}
 .contact.open{display:block;animation:up .8s var(--ease)}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
@@ -441,7 +441,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 .fin__next .mono{color:#E3C48E;padding-top:3px}
 @media (max-width:900px){.fin__g{grid-template-columns:1fr}}
 .fin .btn{--bg:var(--page);--fg:var(--walnut)}
-.fin__c a{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-decoration:none;display:block;padding:3px 0}
+.fin__c a{font-family:var(--mono);font-size:14.5px;letter-spacing:0;text-decoration:none;display:block;padding:3px 0}
 .fin__c a:hover{color:#E3C48E}
 
 /* ---------- footer ---------- */
@@ -457,17 +457,17 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 /* ---------- mobile sticky call + quote bar ---------- */
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(243,238,230,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--hair);transform:translateY(110%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
 .mbar.on{transform:none;visibility:visible;transition:transform .6s var(--ease),visibility 0s}
-.mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:99px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:transform .3s var(--ease),background-color .3s}
+.mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:99px;font-family:var(--mono);font-size:14.5px;letter-spacing:0;text-transform:none;text-decoration:none;transition:transform .3s var(--ease),background-color .3s}
 .mbar a:active{transform:scale(.97)}
 .mbar__call{border:1px solid var(--ink);color:var(--ink);flex:.75!important}
 .mbar__q{background:var(--walnut);color:var(--page)}
 @media (max-width:767px){.mbar{display:flex}body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}}
 
 /* ---------- rating line (beside every quote button) ---------- */
-.rate{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--muted)}
+.rate{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:14.5px;color:var(--muted)}
 .rate b{font-family:var(--serif);font-weight:500;font-size:20px;color:var(--ink);line-height:1}
-.rate .stars{font-size:12px;letter-spacing:2px}
-.rate .mono{font-size:10px}
+.rate .stars{font-size:14.5px;letter-spacing:2px}
+.rate .mono{font-size:14px}
 .rate--lt{color:rgba(243,238,230,.7)}.rate--lt b{color:var(--page)}.rate--lt .stars{color:#E3C48E}.rate--lt .mono{color:rgba(243,238,230,.7)}.rate--lt .pill{color:rgba(243,238,230,.7);border-color:rgba(243,238,230,.35)}
 
 /* ---------- hero quick quote card (a pinned spec card) ---------- */
@@ -498,8 +498,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 .chip input:focus-visible+span{outline:2px solid var(--brass);outline-offset:3px}
 .qc__fl{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
 .qf{display:block;min-width:0}.qf--w{grid-column:1/-1}
-.qf>span{display:block;font-size:10px;margin-bottom:2px}
-.qf>span i{text-transform:none;letter-spacing:0;line-height:0;font-family:var(--serif);font-size:13px}
+.qf>span{display:block;font-size:14px;margin-bottom:2px}
+.qf>span i{text-transform:none;letter-spacing:0;line-height:0;font-family:var(--serif);font-size:14.5px}
 .qf input{width:100%;padding:8px 0 7px;border:0;border-bottom:1px solid var(--hair2);background:transparent;border-radius:0;font-size:16px;transition:border-color .3s}
 .qf input:focus{outline:none;border-color:var(--walnut)}
 .qf input:focus-visible{outline:none;box-shadow:0 1px 0 var(--brass)}
@@ -507,7 +507,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 .qf__m{display:block;min-height:18px;font-family:var(--serif);font-style:italic;font-size:14px;line-height:1.25;color:#8A4F22;padding-top:3px}
 .qc__msg{min-height:20px;margin:0 0 6px;font-family:var(--serif);font-style:italic;font-size:15px;color:#8A4F22}
 .qc__nav{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--hair);padding-top:14px}
-.qc__back{background:none;border:0;padding:8px 0;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .3s,opacity .4s}
+.qc__back{background:none;border:0;padding:8px 0;cursor:pointer;font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted);transition:color .3s,opacity .4s}
 .qc__back:hover{color:var(--ink)}
 .qc__back[aria-hidden="true"]{opacity:0;pointer-events:none}
 .qc .btn{padding:14px 22px}
@@ -521,11 +521,11 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 .qc__next li{display:flex;gap:14px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:14px;line-height:1.45}
 .qc__next .mono{flex:none;width:54px;padding-top:2px;color:var(--walnut)}
 .qc__next a{text-decoration:none;border-bottom:1px solid var(--hair2)}
-.qc__rc{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0 0 14px;font-size:13px}
+.qc__rc{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0 0 14px;font-size:14.5px}
 .qc__rc dt,.qc__rc dd{margin:0;padding:3px 0}
 .qc__rc dt{color:var(--muted)}
-.qc__rc dd{text-align:right;overflow-wrap:anywhere;padding-left:16px;font-family:var(--mono);font-size:11px;letter-spacing:.04em}
-.qc__demo{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5;border-top:1px dashed var(--hair2);padding-top:10px}
+.qc__rc dd{text-align:right;overflow-wrap:anywhere;padding-left:16px;font-family:var(--mono);font-size:14px;letter-spacing:0}
+.qc__demo{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5;border-top:1px dashed var(--hair2);padding-top:10px}
 .qc__demo a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--hair2);transition:border-color .3s}
 .qc__demo a:hover{border-color:var(--brass)}
 @media (max-width:520px){.qc__fl{grid-template-columns:1fr;gap:6px}.chip span{font-size:13.5px;padding:0 13px}}
@@ -553,11 +553,11 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 .ba__b.ph{position:absolute}
 .ba__b .ph__cap{left:50%;bottom:50%;transform:translate(-50%,50%);white-space:nowrap;text-align:center}
 .ba__b .ph__cap{left:calc(var(--x) / 2)}
-.ba__tag{position:absolute;top:14px;z-index:4;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(251,248,242,.92);color:var(--ink);pointer-events:none;transition:opacity .3s}
+.ba__tag{position:absolute;top:14px;z-index:4;font-family:var(--mono);font-size:12px;letter-spacing:0;text-transform:none;padding:6px 10px;border-radius:99px;background:rgba(251,248,242,.92);color:var(--ink);pointer-events:none;transition:opacity .3s}
 .ba.no-b .ba__tag--b,.ba.no-a .ba__tag--a{opacity:0}
 .ba__tag--b{left:14px}.ba__tag--a{right:14px}
 .ba__line{position:absolute;top:0;bottom:0;left:var(--x);width:1px;margin-left:-.5px;background:rgba(251,248,242,.9);z-index:3;pointer-events:none}
-.ba__knob{position:absolute;top:50%;left:var(--x);z-index:5;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#FBF8F2;color:var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.1em;box-shadow:0 10px 22px -8px rgba(0,0,0,.55);cursor:grab;transition:transform .35s var(--ease)}
+.ba__knob{position:absolute;top:50%;left:var(--x);z-index:5;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#FBF8F2;color:var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:14.5px;letter-spacing:0;box-shadow:0 10px 22px -8px rgba(0,0,0,.55);cursor:grab;transition:transform .35s var(--ease)}
 .ba__knob:hover{transform:scale(1.06)}
 .ba.drag .ba__knob{cursor:grabbing;transform:scale(.94)}
 .ba__knob:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
@@ -589,7 +589,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
   radial-gradient(ellipse 12% 1.8% at 51% 37.6%,rgba(255,212,150,.7),rgba(255,190,120,0) 75%),
   radial-gradient(ellipse 8% 5% at 38% 42%,rgba(255,200,130,.45),rgba(255,190,120,0) 75%)}
 .mt__vig{background:radial-gradient(120% 90% at 50% 40%,transparent 50%,rgba(10,8,6,.7));mix-blend-mode:multiply}
-.mt__stamp{position:absolute;left:14px;bottom:12px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(251,248,242,.85);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.mt__stamp{position:absolute;left:14px;bottom:12px;z-index:2;font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:rgba(251,248,242,.85);text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .mt__copy{grid-column:8/13}
 .mt__copy .h2{font-size:clamp(40px,4.2vw,72px)}
 .mt__time{display:flex;align-items:baseline;gap:12px;margin:clamp(14px,2.6vh,30px) 0 0}
@@ -607,7 +607,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 .mt__knob circle.ring{fill:none;stroke:var(--brass);stroke-opacity:0;stroke-width:1}
 .mt__knob:focus-visible circle.ring{stroke-opacity:1}
 .mt__stops{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(6px,1.4vh,14px) 0 0}
-.mt__stops button{appearance:none;background:none;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 30%,transparent);color:inherit;border-radius:99px;height:32px;padding:0 14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background-color .4s,border-color .4s,color .4s}
+.mt__stops button{appearance:none;background:none;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 30%,transparent);color:inherit;border-radius:99px;height:32px;padding:0 14px;font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;cursor:pointer;transition:background-color .4s,border-color .4s,color .4s}
 .mt__stops button:hover{border-color:currentColor}
 .mt__stops button[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:#1C1915}
 .mt__cap{position:relative;margin-top:clamp(14px,2.6vh,28px);border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent);padding-top:12px;min-height:118px;max-width:440px}
@@ -639,11 +639,11 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 .chk input{flex:1;min-width:0;border:0;background:transparent;padding:10px 0;font-size:17px;border-radius:0}
 .chk input:focus{outline:none}
 .chk__row:focus-within{border-color:var(--brass);box-shadow:0 1px 0 var(--brass)}
-.chk button{background:none;border:0;cursor:pointer;padding:10px 0;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;transition:color .3s}
+.chk button{background:none;border:0;cursor:pointer;padding:10px 0;font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;transition:color .3s}
 .chk button:hover{color:var(--walnut)}
 .chk__out{min-height:52px;margin:12px 0 0;font-family:var(--serif);font-size:20px;line-height:1.3}
 .chk__out em{color:var(--walnut)}
-.chk__out a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--hair2);margin-left:4px;white-space:nowrap}
+.chk__out a{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;text-decoration:none;border-bottom:1px solid var(--hair2);margin-left:4px;white-space:nowrap}
 .map__fig{grid-column:6/13;margin:0;position:relative}
 .map{position:relative;background:#EFE8DC;box-shadow:inset 0 0 0 1px var(--hair)}
 .map svg{display:block;width:100%;height:auto}
@@ -697,7 +697,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 .fin .rate{margin-top:4px}
 
 /* ---------- cursor ---------- */
-.cur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:var(--page);color:var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;transform:scale(0);transition:transform .45s var(--ease);mix-blend-mode:normal}
+.cur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:var(--page);color:var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;transform:scale(0);transition:transform .45s var(--ease);mix-blend-mode:normal}
 .cur.on{transform:scale(1)}
 @media (hover:none),(pointer:coarse){.cur{display:none}.cur-zone{cursor:auto}}
 
@@ -734,12 +734,12 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 @media (max-height:520px){.phm{padding-top:104px;gap:12px}.phm nav{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}}
 @media (prefers-reduced-motion:reduce){.phm,.phm *,.phm::before,.phm::after{transition:none!important}}
 /* two walnut cabinet doors close over the page */
-.phm-btn{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.phm-btn{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none}
 .phm{color:var(--page)}
 .phm::before,.phm::after{content:"";position:fixed;z-index:-1;inset:0 50% 0 0;background:linear-gradient(90deg,#4B3323,#553A28);box-shadow:inset -1px 0 0 rgba(0,0,0,.45);transform:translateX(-101%);transition:transform .55s cubic-bezier(.65,0,.2,1)}
 .phm::after{inset:0 0 0 50%;background:linear-gradient(90deg,#553A28,#4B3323);box-shadow:inset 1px 0 0 rgba(255,255,255,.07);transform:translateX(101%);opacity:1}
 .phm.phm-on::before,.phm.phm-on::after{transform:none}
-.phm__k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,238,230,.66)}
+.phm__k{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:rgba(243,238,230,.66)}
 .phm nav a{padding:.06em 0;font:400 56px/1.06 var(--serif);letter-spacing:-.02em;transition:color .3s;font-size:min(clamp(76px,12vw,118px),max(28px,calc((100vh - 270px)/7.20)));font-size:min(clamp(76px,12vw,118px),max(28px,calc((100svh - 270px)/7.20)))}
 .phm nav b{font-weight:400}
 .phm nav a:hover,.phm nav a:active,.phm nav a[aria-current]{color:#E3B878;font-style:italic}
@@ -750,6 +750,20 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 
 /* the "want this" link is easy to tap */
 .cbar>a{position:relative}.cbar>a::after{content:"";position:absolute;inset:-15px -14px}
+
+/* ===== real photos, plainer and lighter (Dec 2026) ===== */
+:root{--sec:clamp(56px,6vw,92px);--muted:#6A6156}
+#light{--walnut:#8A664A}.fin{clip-path:none;padding-block:clamp(80px,8vw,130px)}
+.h1{line-height:.96}.h2{line-height:1}
+.sec__lab{margin-bottom:18px}
+.hero__g{align-items:start}
+.hero .hero__fig{grid-column:1/-1;grid-row:1;margin:0;order:0}.hero .hero__plate{aspect-ratio:auto;height:clamp(300px,56vh,560px)}.hero__plate img{object-position:50% 60%}
+.hero .hero__txt{grid-column:1/8;grid-row:2;margin-top:40px;align-self:start}.hero .hero__lede{max-width:460px}
+.hero .qc{grid-column:8/13;grid-row:2;align-self:start;margin:40px 0 0;max-width:none}
+.hero .hero__facts{grid-row:3;margin-top:44px}
+#work .grid{row-gap:36px}.k4{margin:0;grid-column:span 6}.k4 img{width:100%;height:clamp(250px,32vw,460px);object-fit:cover}.k4 figcaption{margin-top:12px;font-size:20px;font-weight:500}.pull-q{grid-column:1/-1;margin-top:12px}
+.mb__track,.mt__track{height:auto}.mb__stick,.mt__stick{position:relative;height:auto;min-height:0;padding-block:var(--sec)}
+@media (max-width:900px){.hero .hero__txt,.hero .qc{grid-column:1/-1}.hero .hero__txt{margin-top:26px}.hero .qc{grid-row:3;margin-top:28px}.hero .hero__facts{grid-row:4;margin-top:32px}.hero .hero__plate{height:300px}.hero__txt .h1 [data-r="line"]>span{background:none;padding:0}.k4{grid-column:1/-1}.k4 img{height:250px}#work .grid{row-gap:26px}}
 </style>
 </head>
 <body>
@@ -794,7 +808,6 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 <main id="top">
 <!-- 01 HERO -->
 <section class="hero wrap" aria-labelledby="h-hero">
-  <div class="hero__top mono" data-r="fade"><span>No. 01 — Kitchen renovation</span><span>Ottawa &amp; area</span><span class="hide-sm">Design · Build · Walkthrough</span></div>
   <div class="grid hero__g">
     <div class="hero__txt">
       <h1 class="h1" id="h-hero">
@@ -810,7 +823,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
     </div>
     <aside class="qc" id="quote" aria-labelledby="qcH" data-r="fade" style="--d:.1s">
       <form id="qcForm" novalidate>
-        <div class="qc__h mono"><span id="qcH">Kitchen brief · free quote</span><span aria-live="polite"><b id="qcN">01</b> / 03</span></div>
+        <div class="qc__h mono"><span id="qcH">Kitchen brief · free quote</span><span aria-live="polite"><b id="qcN">1</b> of 3</span></div>
         <div class="qc__bar" aria-hidden="true"><i id="qcBar"></i></div>
         <div class="qc__steps">
           <fieldset class="qc__s" data-s="1">
@@ -861,7 +874,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
         <div class="rate"><b>4.9</b><span class="stars" aria-label="4.9 out of 5 stars">★★★★★</span><span class="mono">212 Google reviews</span><span class="pill">Example</span></div>
       </form>
       <div class="qc__ty" id="qcTy" hidden tabindex="-1" role="status">
-        <div class="qc__h mono"><span>Kitchen brief · received</span><span><b>03</b> / 03</span></div>
+        <div class="qc__h mono"><span>Kitchen brief · received</span><span><b>3</b> of 3</span></div>
         <div class="qc__bar" aria-hidden="true"><i style="--p:1"></i></div>
         <h2 class="qc__got">Got it, <em id="tyName">friend</em>.</h2>
         <ol class="qc__next">
@@ -876,9 +889,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
     </aside>
     <figure class="hero__fig">
       <div class="hero__plate" data-r="plate" style="--d:.15s">
-        <img id="heroImg" src="assets/hero.jpg" srcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2048w" sizes="(max-width:600px) 65vw, (max-width:1000px) 70vw, 43vw" alt="A walnut kitchen with a marble waterfall island under three brass pendants, snow outside the window" fetchpriority="high">
+        <img id="heroImg" src="assets/hero-kitchen.webp" srcset="assets/hero-kitchen-s.webp 800w, assets/hero-kitchen.webp 2000w" sizes="100vw" alt="White kitchen with a granite island under two pendant lamps" style="object-position:50% 60%" fetchpriority="high">
       </div>
-      <figcaption class="figcap mono" data-r="fade" style="--d:.7s"><span>Fig. 01</span><span>Waterfall island in marble-look quartz, walnut, brass pendants</span></figcaption>
     </figure>
     <div class="hero__facts mono" data-r="fade" style="--d:.8s">
       <div><b>i.</b> Fixed price before demolition</div>
@@ -891,7 +903,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 <!-- 02 PROMISE -->
 <section class="sec promise wrap" aria-labelledby="h-promise">
   <div class="grid">
-    <div class="sec__lab mono" style="grid-column:1/-1;margin:0"><span class="n">§ 02</span><span>The promise</span></div>
+    <div class="sec__lab mono" style="grid-column:1/-1;margin:0"><span>The promise</span></div>
     <h2 class="promise__st" id="h-promise" data-r="fade">The price is <em>fixed</em> before a single cabinet comes off the wall. We never raise it without asking you first.</h2>
     <div class="promise__side mono" data-r="fade">Most renovation stress is money you didn't see coming.</div>
     <div class="promise__body" data-r="fade" style="--d:.1s">
@@ -909,6 +921,22 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
   </div>
 </section>
 
+<section class="sec proj wrap" id="work" aria-labelledby="h-work">
+  <div class="grid">
+    <div class="proj__head">
+      <div class="sec__lab mono"><span>Recent kitchens</span></div>
+      <h2 class="h2" id="h-work" data-r="fade">Four kitchens, <em>four</em> different mornings.</h2>
+    </div>
+    <p class="proj__headp" data-r="fade">Every kitchen starts with how the house is actually used: who cooks, who sits at the island with homework, where the dog sleeps.</p>
+
+    <figure class="k4"><img src="assets/work-glebe.webp" srcset="assets/work-glebe-s.webp 800w, assets/work-glebe.webp 1500w" sizes="(max-width:900px) 92vw, 46vw" alt="Kitchen with a dark island, granite top and three black stools" style="object-position:50% 60%" loading="lazy"><figcaption>The Glebe</figcaption></figure>
+    <figure class="k4"><img src="assets/work-westboro.webp" srcset="assets/work-westboro-s.webp 800w, assets/work-westboro.webp 1500w" sizes="(max-width:900px) 92vw, 46vw" alt="White kitchen with a white island and two stools" style="object-position:50% 50%" loading="lazy"><figcaption>Westboro</figcaption></figure>
+    <figure class="k4"><img src="assets/work-rockcliffe.webp" srcset="assets/work-rockcliffe-s.webp 800w, assets/work-rockcliffe.webp 1500w" sizes="(max-width:900px) 92vw, 46vw" alt="Green cabinets and a ribbed blue-green island" style="object-position:50% 50%" loading="lazy"><figcaption>Rockcliffe Park</figcaption></figure>
+    <figure class="k4"><img src="assets/work-kanata.webp" srcset="assets/work-kanata-s.webp 800w, assets/work-kanata.webp 1500w" sizes="(max-width:900px) 92vw, 46vw" alt="Large white island in an open room with wooden beams" style="object-position:50% 50%" loading="lazy"><figcaption>Kanata</figcaption></figure>
+    <blockquote class="pull-q" data-r="fade">“We ask where the <em>coffee</em> happens before we ask about cabinets.”<small class="mono">— Mara D., owner &amp; design lead, at every first visit</small></blockquote>
+  </div>
+</section>
+
 <!-- 03 MATERIAL BOARD -->
 <section class="mb" id="materials" data-tone="#EAE3D7" aria-labelledby="h-mb">
   <div class="mb__track" id="mbTrack">
@@ -917,21 +945,21 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
         <div class="grid mb__g">
           <div class="mb__ctl">
             <div class="mb__head">
-              <div class="sec__lab mono" style="margin-bottom:18px"><span class="n">§ 03</span><span>The material board</span></div>
+              <div class="sec__lab mono" style="margin-bottom:18px"><span>The material board</span></div>
               <h2 class="h2" id="h-mb">Pick it the way <em>we</em> would.</h2>
               <p class="mb__intro">Counter, cabinet, hardware. This is the same board we lay out on your table at the design visit. Change anything; the board and the price follow.</p>
             </div>
             <div class="mb__grps">
               <div class="mb__grp" data-g="0">
-                <div class="mb__gh"><b>01 Counter</b><span class="mono" id="lab0">Calacatta quartz</span></div>
+                <div class="mb__gh"><b>Counter</b><span class="mono" id="lab0">Calacatta quartz</span></div>
                 <div class="sw" role="group" aria-label="Counter material" id="sw0"></div>
               </div>
               <div class="mb__grp" data-g="1">
-                <div class="mb__gh"><b>02 Cabinet</b><span class="mono" id="lab1">White oak</span></div>
+                <div class="mb__gh"><b>Cabinet</b><span class="mono" id="lab1">White oak</span></div>
                 <div class="sw" role="group" aria-label="Cabinet finish" id="sw1"></div>
               </div>
               <div class="mb__grp" data-g="2">
-                <div class="mb__gh"><b>03 Hardware</b><span class="mono" id="lab2">Brass</span></div>
+                <div class="mb__gh"><b>Hardware</b><span class="mono" id="lab2">Brass</span></div>
                 <div class="sw" role="group" aria-label="Hardware finish" id="sw2"></div>
               </div>
             </div>
@@ -948,7 +976,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
             <div class="pc pc--counter" id="pcCounter"><canvas width="560" height="400"></canvas></div>
             <div class="pc pc--door" id="pcDoor"><canvas width="320" height="496"></canvas></div>
             <div class="pc pc--tag" id="pcTag">
-              <div class="tag__h mono"><span>Spec 04</span><span>H&amp;S</span></div>
+              <div class="tag__h mono"><span>Your spec</span><span>H&amp;S</span></div>
               <div class="tag__row"><span>Counter</span><b id="t0">Calacatta quartz 3 cm</b></div>
               <div class="tag__row"><span>Cabinet</span><b id="t1">Rift white oak</b></div>
               <div class="tag__row"><span>Hardware</span><b id="t2">Unlacquered brass</b></div>
@@ -964,39 +992,13 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 </section>
 
 <!-- 04 PROJECTS -->
-<section class="sec proj wrap" id="work" aria-labelledby="h-work">
-  <div class="grid">
-    <div class="proj__head">
-      <div class="sec__lab mono"><span class="n">§ 04</span><span>Recent kitchens</span></div>
-      <h2 class="h2" id="h-work" data-r="fade">Four kitchens, <em>four</em> different mornings.</h2>
-    </div>
-    <p class="proj__headp" data-r="fade">Every kitchen starts with how the house is actually used: who cooks, who sits at the island with homework, where the dog sleeps.</p>
 
-    <figure class="fig f1 cur-zone" data-cur="Fig. 02">
-      <div class="ph" data-r="plate"><span class="ph__cap">Photo · project-glebe.jpg</span><img src="assets/project-glebe.jpg" srcset="assets/m/project-glebe-640.jpg 640w, assets/m/project-glebe-960.jpg 960w, assets/project-glebe.jpg 1440w" sizes="(max-width:600px) 67vw, (max-width:1000px) 85vw, 60vw" alt="Galley kitchen in the Glebe opened to the dining room, soapstone counters and sage cabinets" loading="lazy" data-par=".08" onerror="this.remove()"></div>
-      <figcaption><b>Fig. 02 — The Glebe, 2026</b><span>A narrow galley opened to the dining room. Soapstone, painted sage, a window seat for the cat.</span></figcaption>
-    </figure>
-    <figure class="fig f2 cur-zone" data-cur="Fig. 03">
-      <div class="ph" data-r="plate"><span class="ph__cap">Photo · project-westboro.jpg</span><img src="assets/project-westboro.jpg" srcset="assets/m/project-westboro-640.jpg 640w, assets/m/project-westboro-960.jpg 960w, assets/project-westboro.jpg 1353w" sizes="(max-width:600px) 69vw, (max-width:1000px) 87vw, 38vw" alt="Westboro kitchen with white oak cabinetry and a walnut butcher block island" loading="lazy" data-par=".12" onerror="this.remove()"></div>
-      <figcaption><b>Fig. 03 — Westboro</b><span>Rift oak, walnut block island, nickel pulls.</span></figcaption>
-    </figure>
-    <figure class="fig f3 cur-zone" data-cur="Fig. 04">
-      <div class="ph" data-r="plate"><span class="ph__cap">Photo · project-rockcliffe.jpg</span><img src="assets/project-rockcliffe.jpg" srcset="assets/m/project-rockcliffe-640.jpg 640w, assets/m/project-rockcliffe-960.jpg 960w, assets/m/project-rockcliffe-1400.jpg 1400w, assets/project-rockcliffe.jpg 1800w" sizes="(max-width:600px) 118vw, (max-width:1000px) 105vw, 86vw" alt="Wide view of a Rockcliffe Park kitchen with a long marble-look island and matte black cabinets" loading="lazy" data-par=".06" onerror="this.remove()"></div>
-      <figcaption><b>Fig. 04 — Rockcliffe Park, 2025</b><span>A 1950s kitchen and pantry made into one room. Matte black, quartz, a nine-foot island.</span></figcaption>
-    </figure>
-    <figure class="fig f4 cur-zone" data-cur="Fig. 05">
-      <div class="ph" data-r="plate"><span class="ph__cap">Photo · detail-hardware.jpg</span><img src="assets/detail-hardware.jpg" srcset="assets/m/detail-hardware-640.jpg 640w, assets/m/detail-hardware-960.jpg 960w, assets/m/detail-hardware-1400.jpg 1400w, assets/detail-hardware.jpg 1800w" sizes="(max-width:600px) 42vw, (max-width:1000px) 54vw, 33vw" alt="Close-up of an unlacquered brass pull on a painted cabinet door" loading="lazy" data-par=".1" onerror="this.remove()"></div>
-      <figcaption><b>Fig. 05 — Detail</b><span>Unlacquered brass. It darkens where your hand goes.</span></figcaption>
-    </figure>
-    <blockquote class="pull-q" data-r="fade">“We ask where the <em>coffee</em> happens before we ask about cabinets.”<small class="mono">— Mara D., owner &amp; design lead, at every first visit</small></blockquote>
-  </div>
-</section>
 
 <!-- 05 BEFORE / AFTER -->
 <section class="sec ba-sec wrap" id="before-after" aria-labelledby="h-ba">
   <div class="grid ba__g">
     <div class="ba__txt">
-      <div class="sec__lab mono"><span class="n">§ 05</span><span>Before &amp; after</span></div>
+      <div class="sec__lab mono"><span>Before &amp; after</span></div>
       <h2 class="h2" id="h-ba" data-r="fade">Same walls. <em>New</em> mornings.</h2>
       <p data-r="fade" style="--d:.1s">Westboro, 2026. A tired builder kitchen from the nineties. We kept the window, the plumbing wall and the layout, and changed almost every surface around them.</p>
       <ul class="ba__notes" data-r="fade" style="--d:.2s">
@@ -1014,7 +1016,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
         <span class="ba__tag ba__tag--b" aria-hidden="true">Before</span><span class="ba__tag ba__tag--a" aria-hidden="true">After</span>
         <div class="ba__knob" id="baKnob" role="slider" tabindex="0" aria-label="Before and after comparison, drag to compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% before">‹ ›</div>
       </div>
-      <figcaption class="figcap mono"><span>Fig. 06 — Westboro</span><span>Drag, or use the arrow keys</span></figcaption>
+      <figcaption class="figcap mono"><span>Westboro</span><span>Drag, or use the arrow keys</span></figcaption>
     </figure>
   </div>
 </section>
@@ -1026,7 +1028,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
       <div class="wrap">
         <div class="grid mt__g">
           <figure class="mt__stage" id="mtStage">
-            <img id="mtImg" src="assets/hero.jpg" srcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2048w" sizes="(max-width:600px) 65vw, (max-width:1000px) 70vw, 43vw" alt="The walnut and marble kitchen from the top of the page, lit for the time of day you choose" loading="lazy" onerror="this.remove()">
+            <img id="mtImg" src="assets/hero.jpg" srcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2048w" sizes="(max-width:600px) 65vw, (max-width:1000px) 70vw, 43vw" alt="A walnut and marble kitchen, lit for the time of day you choose" loading="lazy" onerror="this.remove()">
             <div class="mt__l mt__shade" id="mtShade"></div>
             <div class="mt__l mt__sun" id="mtSun"></div>
             <div class="mt__l mt__win mt__wd" id="mtWd"></div>
@@ -1034,11 +1036,11 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
             <div class="mt__l mt__cab" id="mtCab"></div>
             <div class="mt__l mt__glow" id="mtGlow"></div>
             <div class="mt__l mt__vig" id="mtVig"></div>
-            <figcaption class="mt__stamp" aria-hidden="true">Fig. 07 · Same kitchen, <span id="mtStamp">7:00 am</span></figcaption>
+            <figcaption class="mt__stamp" aria-hidden="true">Same kitchen, <span id="mtStamp">7:00 am</span></figcaption>
           </figure>
           <div class="mt__copy">
             <div class="mt__head">
-              <div class="sec__lab mono" style="margin-bottom:16px"><span class="n">§ 06</span><span>Morning to night</span></div>
+              <div class="sec__lab mono" style="margin-bottom:16px"><span>Morning to night</span></div>
               <h2 class="h2" id="h-mt">One kitchen, <em>one</em> whole day.</h2>
             </div>
             <div class="mt__time"><span class="mt__clock" id="mtClock">7:00</span><span class="mono" id="mtAm">am</span></div>
@@ -1073,12 +1075,12 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
   <div class="wrap">
     <div class="proc__top">
       <div>
-        <div class="sec__lab mono"><span class="n">§ 07</span><span>How it goes</span></div>
+        <div class="sec__lab mono"><span>How it goes</span></div>
         <h2 class="h2" id="h-proc" data-r="fade">Four steps. <em>No</em> surprises in the middle.</h2>
       </div>
       <figure class="fig proc__fig">
         <div class="ph" data-r="plate"><span class="ph__cap">Photo · crew-millwork.jpg</span><img src="assets/crew-millwork.jpg" srcset="assets/m/crew-millwork-640.jpg 640w, assets/m/crew-millwork-960.jpg 960w, assets/m/crew-millwork-1400.jpg 1400w, assets/crew-millwork.jpg 1800w" sizes="(max-width:600px) 57vw, (max-width:1000px) 73vw, 40vw" alt="A cabinet installer scribing a filler panel to an uneven plaster wall" loading="lazy" data-par=".08" onerror="this.remove()"></div>
-        <figcaption><b style="color:var(--page)">Fig. 08 — On site</b><span style="color:rgba(243,238,230,.65)">Scribing a filler to a 1920s plaster wall. Nothing in an old house is square.</span></figcaption>
+        <figcaption><b style="color:var(--page)">On site</b><span style="color:rgba(243,238,230,.65)">Scribing a filler to a 1920s plaster wall. Nothing in an old house is square.</span></figcaption>
       </figure>
     </div>
     <ol class="proc__steps" id="procSteps" style="list-style:none;padding:0">
@@ -1096,7 +1098,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
   <h2 class="sr" id="h-rev">Reviews</h2>
   <div class="grid">
     <div class="rev__big" data-r="fade">
-      <div class="sec__lab mono" style="margin-bottom:0"><span class="n">§ 08</span><span>In their words</span></div>
+      <div class="sec__lab mono" style="margin-bottom:0"><span>In their words</span></div>
       <blockquote>“The number on the contract was the number on the last invoice. I didn't know that was <em>possible</em> with a renovation.”</blockquote>
       <div class="who"><span class="stars" aria-label="5 out of 5 stars, example">★★★★★</span><span class="mono" style="color:var(--ink)">Priya S. · Westboro</span><span class="pill">Example review</span></div>
     </div>
@@ -1118,11 +1120,11 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
   <div class="wrap">
     <div class="grid est__g">
       <div class="est__in">
-        <div class="sec__lab mono"><span class="n">§ 09</span><span>Kitchen estimator</span></div>
+        <div class="sec__lab mono"><span>Kitchen estimator</span></div>
         <h2 class="h2" id="h-est" style="margin-bottom:clamp(32px,4vw,56px)">A real range in <em>thirty</em> seconds.</h2>
         <form id="estForm" onsubmit="return false">
           <fieldset class="fs">
-            <legend class="mono"><span>01 · Layout</span></legend>
+            <legend class="mono"><span>Layout</span></legend>
             <div class="lay">
               <div class="opt"><input type="radio" name="lay" id="l-galley" value="galley"><label for="l-galley"><svg viewBox="0 0 80 46" aria-hidden="true"><rect x="6" y="6" width="68" height="9"/><rect x="6" y="31" width="68" height="9"/><rect class="fillme" x="30" y="7" width="12" height="7"/></svg><span class="t">Galley</span></label></div>
               <div class="opt"><input type="radio" name="lay" id="l-l" value="l" checked><label for="l-l"><svg viewBox="0 0 80 46" aria-hidden="true"><path d="M10 6h64v9H19v25h-9z"/><rect class="fillme" x="44" y="7" width="12" height="7"/></svg><span class="t">L-shape</span></label></div>
@@ -1131,11 +1133,11 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
             </div>
           </fieldset>
           <fieldset class="fs">
-            <legend class="mono"><span>02 · Kitchen size</span><span>floor area</span></legend>
+            <legend class="mono"><span>Kitchen size</span><span>floor area</span></legend>
             <div class="range"><output id="sqOut" for="sq">140 sq ft</output><input type="range" id="sq" min="70" max="320" step="5" value="140" aria-label="Kitchen size in square feet"></div>
           </fieldset>
           <fieldset class="fs">
-            <legend class="mono"><span>03 · Finish tier</span></legend>
+            <legend class="mono"><span>Finish tier</span></legend>
             <div class="tiers lay">
               <div class="opt"><input type="radio" name="tier" id="t-ess" value="essential"><label for="t-ess"><span class="t">Essential</span><span class="d">Stock cabinet boxes, quartz, our standard hardware.</span></label></div>
               <div class="opt"><input type="radio" name="tier" id="t-con" value="considered" checked><label for="t-con"><span class="t">Considered</span><span class="d">Custom fronts, stone or block, upgraded lighting.</span></label></div>
@@ -1143,7 +1145,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
             </div>
           </fieldset>
           <fieldset class="fs">
-            <legend class="mono"><span>04 · What changes</span></legend>
+            <legend class="mono"><span>What changes</span></legend>
             <label class="tog"><input type="checkbox" id="dc"> Only new doors and counters, same layout</label>
             <label class="tog"><input type="checkbox" id="mv"> Move the sink or range to a new wall</label>
             <label class="tog"><input type="checkbox" id="wl"> Take out a wall</label>
@@ -1183,7 +1185,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 <section class="sec wrap" aria-labelledby="h-faq">
   <div class="grid faq__g">
     <div class="faq__h">
-      <div class="sec__lab mono"><span class="n">§ 10</span><span>Questions</span></div>
+      <div class="sec__lab mono"><span>Questions</span></div>
       <h2 class="h2" id="h-faq">Asked at <em>every</em> kitchen table.</h2>
     </div>
     <div class="faq__l" id="faq">
@@ -1209,7 +1211,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 <section class="sec area wrap" id="area" aria-labelledby="h-area">
   <div class="grid map__g">
     <div class="map__h">
-      <div class="sec__lab mono"><span class="n">§ 11</span><span>Where we build</span></div>
+      <div class="sec__lab mono"><span>Where we build</span></div>
       <h2 class="h2" id="h-area" style="font-size:clamp(40px,4.2vw,68px);margin-bottom:20px" data-r="fade">Ottawa, <em>mostly.</em></h2>
       <p data-r="fade" style="--d:.1s">Inside the Greenbelt and out: from Stittsville to Orléans, down to Manotick and Greely. Every dot is a kitchen from the last two years.</p>
       <form class="chk" id="chk" novalidate>
@@ -1237,7 +1239,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
         </svg>
       </div>
       <div class="map__tip" id="mapTip" aria-hidden="true"><span class="mono" id="tipM"></span><b id="tipJ"></b><span class="mono" id="tipN" style="color:var(--walnut)"></span></div>
-      <figcaption class="map__leg mono"><span>Fig. 09 — Kitchens, 2025–26</span><span class="pill">Example jobs</span></figcaption>
+      <figcaption class="map__leg mono"><span>Kitchens, 2025–26</span><span class="pill">Example jobs</span></figcaption>
     </figure>
   </div>
 </section>
@@ -1246,16 +1248,16 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 <section class="sec own wrap" id="owner" aria-labelledby="h-own">
   <div class="grid own__g">
     <figure class="own__fig">
-      <div class="ph" data-r="plate"><span class="ph__cap">Photo · owner.jpg</span><img src="assets/owner.jpg" srcset="assets/m/owner-640.jpg 640w, assets/m/owner-960.jpg 960w, assets/owner.jpg 1120w" sizes="(max-width:600px) 48vw, (max-width:1000px) 62vw, 30vw" alt="Mara D., owner and design lead of Hearth and Stone Kitchens, at a client's kitchen table" loading="lazy" onerror="this.remove()"></div>
-      <figcaption class="figcap mono"><span>Fig. 10</span><span>Mara D., owner &amp; design lead</span></figcaption>
+      <div class="ph" data-r="plate"><span class="ph__cap">Photo · owner.jpg</span><img src="assets/owner-photo.webp" srcset="assets/owner-photo-s.webp 800w, assets/owner-photo.webp 1100w" sizes="(max-width:900px) 76vw, 32vw" alt="Mara D., owner and design lead of Hearth and Stone Kitchens" style="object-position:50% 25%" loading="lazy"></div>
+      <figcaption class="figcap mono"><span>Mara D., owner &amp; design lead</span></figcaption>
     </figure>
     <div class="own__txt">
-      <div class="sec__lab mono" style="margin-bottom:0"><span class="n">§ 12</span><span>Who you'll deal with</span><span class="pill">Example</span></div>
+      <div class="sec__lab mono" style="margin-bottom:0"><span>Who you'll deal with</span><span class="pill">Example</span></div>
       <h2 class="sr" id="h-own">The owner and the crew</h2>
       <p class="own__note" data-r="fade">“I installed cabinets in old Ottawa houses for twelve years before I started Hearth &amp; Stone. Nothing in a 1920s Glebe kitchen is square, and I'd rather find that out at the <em>first</em> visit than in week six. I come to that visit myself, and my name goes on your fixed price.”</p>
       <div class="own__sig" data-r="fade" style="--d:.1s"><b>Mara D.</b><span class="mono">Owner &amp; design lead · Hearth &amp; Stone</span></div>
       <div class="crew" data-r="fade" style="--d:.15s">
-        <div class="ph"><img src="assets/crew-millwork.jpg" srcset="assets/m/crew-millwork-640.jpg 640w, assets/m/crew-millwork-960.jpg 960w, assets/m/crew-millwork-1400.jpg 1400w, assets/crew-millwork.jpg 1800w" sizes="(max-width:600px) 57vw, (max-width:1000px) 73vw, 40vw" alt="One of the Hearth and Stone carpenters scribing a filler panel on site" loading="lazy" onerror="this.remove()"></div>
+        <div class="ph"><img src="assets/crew-photo.webp" srcset="assets/crew-photo-s.webp 800w, assets/crew-photo.webp 900w" sizes="260px" alt="A kitchen in the middle of a renovation" style="object-position:50% 50%" loading="lazy"></div>
         <div><span class="mono">The crew</span><p>Two carpentry crews, one finisher, and the same licensed plumber and electrician on every job. One project lead stays with your kitchen from demolition to the walkthrough.</p></div>
       </div>
     </div>
@@ -1265,13 +1267,13 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 <!-- 13 CTA -->
 <section class="fin" id="fin" aria-labelledby="h-fin">
   <div class="wrap">
-    <div class="sec__lab mono"><span class="n" style="color:#E3C48E">§ 13</span><span>Start here</span></div>
+    <div class="sec__lab mono"><span>Start here</span></div>
     <div class="fin__g">
     <h2 class="fin__t" id="h-fin">Start with a<br><em>design visit.</em></h2>
     <ol class="fin__next">
-      <li><span class="mono">01</span>We call you back within one business hour.</li>
-      <li><span class="mono">02</span>A designer comes to your kitchen with the material board.</li>
-      <li><span class="mono">03</span>You get drawings and a fixed price. No charge for the first visit.</li>
+      <li><span class="mono">1</span>We call you back within one business hour.</li>
+      <li><span class="mono">2</span>A designer comes to your kitchen with the material board.</li>
+      <li><span class="mono">3</span>You get drawings and a fixed price. No charge for the first visit.</li>
     </ol>
     </div>
     <div class="fin__row">
@@ -1309,7 +1311,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2);background:v
 "use strict";
 var doc=document.documentElement; doc.classList.add('js');
 var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var PIN=window.matchMedia('(min-width: 900px) and (min-height: 680px)');
+var PIN={matches:false,addEventListener:function(){},addListener:function(){}};
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
 var lerp=function(a,b,t){return a+(b-a)*t};
 var $=function(s,c){return (c||document).querySelector(s)};
@@ -1472,7 +1474,7 @@ function boardFrame(dt,now){
   if(!mbReady)return;
   var desk=PIN.matches&&!RM;mbSec.classList.toggle('desk',desk);
   if(desk){var r=track.getBoundingClientRect(),vh=window.innerHeight;var p=clamp(-r.top/(r.height-vh),0,1);setChapter(p<.28?0:p<.56?1:p<.8?2:3)}
-  else{setChapter(mbVisible?3:-1)}
+  else{setChapter(3)}
   PC.forEach(function(pc){
     var shown=pc.g<=chapter||(pc.g<3&&forced[pc.g]&&chapter>=0);
     pc.y.t=shown?0:-140;pc.op.t=shown?1:0;pc.rot.t=shown?pc.r:pc.r-14;
@@ -1569,7 +1571,7 @@ var qc=$('#quote'),qf=$('#qcForm'),qty=$('#qcTy'),qStep=1,qSteps=$$('.qc__s',qf)
 var dl=$('#hoodList');HOODS.forEach(function(h){var o=document.createElement('option');o.value=h.charAt(0).toUpperCase()+h.slice(1);dl.appendChild(o)});
 function qShow(n,dir){
   qSteps.forEach(function(s){var on=+s.dataset.s===n;s.hidden=!on;s.classList.remove('enter','back');if(on&&dir&&!RM){void s.offsetWidth;s.classList.add('enter');if(dir<0)s.classList.add('back')}});
-  $('#qcN').textContent='0'+n;$('#qcBar').style.setProperty('--p',(n/3).toFixed(4));
+  $('#qcN').textContent=n;$('#qcBar').style.setProperty('--p',(n/3).toFixed(4));
   qBack.setAttribute('aria-hidden',n===1?'true':'false');qBack.tabIndex=n===1?-1:0;
   $('#qcNextT').textContent=n===3?'Send my brief':'Continue';qMsg.textContent='';
 }
@@ -1684,7 +1686,7 @@ function fmtH(h){var m=Math.round(h*60/5)*5,hh=Math.floor(m/60)%24,mm=m%60,ap=hh
 var mtPrg=$('#mtPrg'),mtKnob=$('#mtKnob'),MTLEN=Math.PI*180;mtPrg.style.strokeDasharray=MTLEN.toFixed(1);
 function mtRender(h){
   var o=mtAt(h);
-  mtImg.style.filter='brightness('+o.b.toFixed(3)+') saturate('+o.s.toFixed(3)+') contrast('+o.c.toFixed(3)+') sepia('+o.p.toFixed(3)+')';
+  mtImg.style.filter='brightness('+(o.b*1.25).toFixed(3)+') saturate('+o.s.toFixed(3)+') contrast('+o.c.toFixed(3)+') sepia('+o.p.toFixed(3)+')';
   mtL.sh.style.background=rgb(o.sh);mtL.sh.style.opacity=o.sha.toFixed(3);
   mtL.sun.style.background='linear-gradient('+o.ang.toFixed(1)+'deg,'+rgb(o.sun,o.sa)+' 0%,'+rgb(o.sun,0)+' 68%)';
   mtL.wd.style.background=rgb(o.wd);mtL.wd.style.opacity=o.wda.toFixed(3);

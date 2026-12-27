@@ -18,14 +18,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/hero.jpg" imagesrcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" imagesizes="(max-width:600px) 144vw, (max-width:1000px) 105vw, 118vw">
-<link rel="stylesheet" id="gf" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Geist:wght@300..600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Geist:wght@300..600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap"><style>.pre{display:none}.hero-fade{opacity:1!important;transform:none!important}.ln>span{transform:none!important}</style></noscript>
+<link rel="stylesheet" id="gf" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Geist:wght@300..600&family=Inter:wght@400;500&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Geist:wght@300..600&family=Inter:wght@400;500&display=swap"><style>.pre{display:none}.hero-fade{opacity:1!important;transform:none!important}.ln>span{transform:none!important}</style></noscript>
 <style>
 :root{
   --page:#EFE7DA; --ink:#1F2A22; --muted:#6E6A5E; --cedar:#A4572B; --moss:#55623F;
   --hair:rgba(31,42,34,.14); --night:#15110D; --cream:#F6F0E6;
   --ease:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.65,0,.35,1);
-  --disp:"Fraunces",Georgia,serif; --text:"Geist","Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --disp:"Fraunces",Georgia,serif; --text:"Geist","Inter",system-ui,sans-serif; --mono:"Geist","Inter",system-ui,sans-serif;
   --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px; --s7:160px;
   --pad:clamp(20px,4vw,64px);
 }
@@ -42,14 +42,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 a,button,summary,input[type=range]{touch-action:manipulation}
 :focus-visible{outline:2px solid var(--cedar);outline-offset:3px;border-radius:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mono{font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.mono{font:500 14.5px/1.4 var(--mono);letter-spacing:0;text-transform:none}
 .wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
 
 /* concept bar */
 .cbar{height:34px;background:#0D0C0B;color:#EDE6DA;font:400 12px/1 "Inter",sans-serif;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);position:relative;z-index:60}
 .cbar p{margin:0;display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cdot{width:6px;height:6px;border-radius:50%;background:#C9A25B;flex:none}
-.ctag{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#C9A25B}
+.ctag{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:0;text-transform:none;color:#C9A25B}
 .cbar a{text-decoration:none;white-space:nowrap;opacity:.9}
 .cbar a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .cshort{display:none}
@@ -61,7 +61,7 @@ a,button,summary,input[type=range]{touch-action:manipulation}
 .pre .b:nth-child(odd){background:#97502A}
 .pre .b:nth-child(1){top:0}.pre .b:nth-child(2){top:20%}.pre .b:nth-child(3){top:40%}.pre .b:nth-child(4){top:60%}.pre .b:nth-child(5){top:80%}
 .pre .mark{position:relative;z-index:2;color:#F6F0E6;font:400 clamp(28px,4vw,44px)/1 var(--disp);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.02em;transition:opacity .15s}
-.pre .mark small{display:block;margin-top:14px;text-align:center;font:500 10px/1 var(--mono);letter-spacing:.16em;opacity:.7}
+.pre .mark small{display:block;margin-top:14px;text-align:center;font:500 14.5px/1 var(--mono);letter-spacing:0;opacity:.7}
 .loaded .pre .mark{opacity:0}
 .loaded .pre .b{transform:translateX(101%)}
 .loaded .pre .b:nth-child(2){transition-delay:.03s}.loaded .pre .b:nth-child(3){transition-delay:.06s}.loaded .pre .b:nth-child(4){transition-delay:.09s}.loaded .pre .b:nth-child(5){transition-delay:.12s}
@@ -86,7 +86,7 @@ a,button,summary,input[type=range]{touch-action:manipulation}
 .hdr.stuck{position:fixed;top:0;color:var(--ink);background:rgba(239,231,218,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--hair);animation:drop .6s var(--ease)}
 .hdr.stuck .wrap{height:64px}
 @keyframes drop{from{transform:translateY(-100%)}to{transform:none}}
-.menu-btn{display:none;background:none;border:1px solid currentColor;border-radius:999px;height:40px;padding:0 16px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.menu-btn{display:none;background:none;border:1px solid currentColor;border-radius:999px;height:40px;padding:0 16px;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;cursor:pointer}
 
 /* curtain menu */
 .curtain{position:fixed;inset:0;z-index:80;color:#F1EADB;transition:visibility 0s .7s;display:flex;flex-direction:column;justify-content:safe center;padding:var(--pad);visibility:hidden;pointer-events:none;overflow-y:auto}
@@ -121,7 +121,7 @@ a,button,summary,input[type=range]{touch-action:manipulation}
 .pill.solid{background:var(--cedar);border-color:var(--cedar);color:#F6F0E6}
 .pill.solid::before{background:#F3EBDD}
 .pill.solid:hover{color:var(--ink);border-color:#F3EBDD}
-.tel{text-decoration:none;font:500 12px/1 var(--mono);letter-spacing:.12em;border-bottom:1px solid currentColor;padding-bottom:4px}
+.tel{text-decoration:none;font:500 14.5px/1 var(--mono);letter-spacing:0;border-bottom:1px solid currentColor;padding-bottom:4px}
 .hero-spec{position:absolute;right:var(--pad);top:calc(34px + 120px);z-index:2;text-align:right;color:rgba(243,235,221,.66);display:grid;gap:8px}
 /* the taller card states reach up to these coordinates */
 .hero:has([data-step="3"]:not([hidden])) .hero-spec,.hero:has(.qc-done:not([hidden])) .hero-spec{visibility:hidden}
@@ -146,7 +146,7 @@ h3{margin:0;font:400 clamp(24px,2.2vw,32px)/1.1 var(--disp);font-variation-setti
 .ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(92deg,rgba(60,30,12,.13) 0 2px,transparent 2px 7px,rgba(255,230,200,.06) 7px 8px,transparent 8px 15px),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .04  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");mix-blend-mode:multiply;opacity:.8}
 .ph.moss{background:linear-gradient(160deg,#8E9670 0,#55623F 60%,#323B25 100%)}
 .ph.night{background:linear-gradient(160deg,#5B3A22 0,#2B1D13 60%,#15100B 100%)}
-.ph .cap{position:absolute;left:14px;bottom:12px;z-index:1;color:rgba(246,240,230,.85);font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.ph .cap{position:absolute;left:14px;bottom:12px;z-index:1;color:rgba(246,240,230,.85);font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none}
 .ph:has(img) .cap{display:none}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
 
@@ -220,12 +220,12 @@ h3{margin:0;font:400 clamp(24px,2.2vw,32px)/1.1 var(--disp);font-variation-setti
 .read dd{margin:6px 0 0;font:400 26px/1 var(--disp);font-variation-settings:"SOFT" 100,"opsz" 48}
 .price{padding:22px 0 6px}
 .price .num{display:block;font:300 clamp(40px,4.4vw,64px)/1 var(--disp);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.price small{display:block;color:var(--muted);margin-top:10px;font-size:13px}
+.price small{display:block;color:var(--muted);margin-top:10px;font-size:14.5px}
 .step2{display:none;gap:12px}
 .step2.open{display:grid;animation:qin .5s var(--ease)}
 .field input[aria-invalid="true"]{border-bottom:1px dashed #B0602F}
 .field{display:grid;gap:6px}
-.field label{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.field label{font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .field input,.field select{border:0;border-bottom:1px solid var(--ink);background:transparent;padding:10px 0;font-size:16px;border-radius:0}
 .field input:focus,.field select:focus{outline:none;border-bottom-color:var(--cedar);box-shadow:0 1px 0 var(--cedar)}
 .sent{display:none;gap:8px;padding:18px 0;border-top:1px solid var(--moss);color:var(--moss)}
@@ -245,7 +245,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:15px}
 .cmp thead .chip i{width:44px;height:28px;border-radius:2px;display:block}
 .chip-cedar i{background:repeating-linear-gradient(90deg,#B46A3A 0 3px,#9E5A2F 3px 5px,#BF7A48 5px 9px)}
 .chip-comp i{background:repeating-linear-gradient(90deg,#8C8478 0 2px,#7F776B 2px 3px)}
-.cmp tbody th{font:500 10px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9DA394;width:22%}
+.cmp tbody th{font:500 14.5px/1.5 var(--mono);letter-spacing:0;text-transform:none;color:#9DA394;width:22%}
 .cmp td{color:rgba(237,230,218,.86);width:39%}
 .cmp td b{color:#EDE6DA;font-weight:500}
 .cmp tr{transition:background .3s}
@@ -306,14 +306,14 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
 /* reviews */
 .reviews{padding:var(--s6) 0}
 .r-grid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,96px);margin-top:var(--s5)}
-.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--hair);border-radius:999px;padding:6px 10px;font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--hair);border-radius:999px;padding:6px 10px;font:500 12px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 blockquote{margin:0}
 .q-big p{font:300 clamp(30px,3.2vw,48px)/1.14 var(--disp);font-variation-settings:"SOFT" 100,"opsz" 96;letter-spacing:-.02em;margin:22px 0}
 .q-big p::before{content:"“";color:var(--cedar)}
 .q-big p::after{content:"”";color:var(--cedar)}
 .q-small{padding:26px 0;border-top:1px solid var(--hair)}
 .q-small p{font-size:17px;margin:14px 0}
-cite{font-style:normal;font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+cite{font-style:normal;font:500 14.5px/1.4 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .stars{color:var(--cedar);letter-spacing:.2em;font-size:14px}
 
 /* faq */
@@ -361,7 +361,7 @@ footer a:hover{color:#F3EBDD;border-color:#F3EBDD}
 .mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;height:50px;border-radius:999px;text-decoration:none;font-size:15px;transition:transform .2s,background .3s}
 .mbar a:active{transform:scale(.97)}
 .mbar .m1{flex:.8;border:1px solid rgba(243,235,221,.4);color:#F3EBDD}
-.mbar .m1 small{font:500 11px/1 var(--mono);letter-spacing:.08em;opacity:.7}
+.mbar .m1 small{font:500 14.5px/1 var(--mono);letter-spacing:0;opacity:.7}
 .mbar .m2{background:var(--cedar);color:#F6F0E6}
 
 /* ================= round 2 ================= */
@@ -386,9 +386,9 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
 .js [data-rv].in img{transform:none;transition:transform 2.6s var(--ease) var(--d,0s)}
 
 /* reviews line, beside every quote button */
-.rvl{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0;font-size:13px;line-height:1.3;color:var(--muted)}
+.rvl{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0;font-size:14.5px;line-height:1.3;color:var(--muted)}
 .rvl b{font:400 19px/1 var(--disp);font-variation-settings:"SOFT" 100,"opsz" 48;color:var(--ink)}
-.rvl .stars{font-size:12px;letter-spacing:.12em}
+.rvl .stars{font-size:14.5px;letter-spacing:.12em}
 .rvl.dk{color:rgba(243,235,221,.66)} .rvl.dk b{color:#F3EBDD} .rvl.dk .stars{color:#E9A26F}
 .cta-pair{display:flex;align-items:center;gap:18px 22px;flex-wrap:wrap}
 
@@ -414,22 +414,22 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
 .qchip:hover{border-color:var(--ink)}
 .qchip:active{transform:scale(.96)}
 .qchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#F6F0E6}
-.qchip small{opacity:.62;font-size:12.5px}
+.qchip small{opacity:.62;font-size:14.5px}
 .qc-msg{margin:12px 0 0;font-size:13.5px;color:#8E4D26}
 .qc-msg:empty{display:none}
 .qc-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
 .qc-f{display:grid;gap:4px;min-width:0;align-content:start}
 .qc-f.full{grid-column:1/-1}
-.qc-f label{font:500 10px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.qc-f label{font:500 14.5px/1.3 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .qc-f label small{font:inherit;letter-spacing:.06em;text-transform:none;opacity:.8}
 .qc-f input{width:100%;border:0;border-bottom:1px solid rgba(31,42,34,.45);background:transparent;padding:8px 0 7px;font-size:16px;border-radius:0;transition:border-color .3s,box-shadow .3s}
 .qc-f input::placeholder{color:rgba(31,42,34,.32)}
 .qc-f input:focus{outline:none;border-bottom-color:var(--cedar);box-shadow:0 1px 0 var(--cedar)}
 .qc-f input[aria-invalid="true"]{border-bottom-color:#B0602F;border-bottom-style:dashed}
-.qc-err{font-size:12.5px;line-height:1.35;color:#8E4D26}
+.qc-err{font-size:14.5px;line-height:1.35;color:#8E4D26}
 .qc-err:empty{display:none}
 .qc-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:16px;border-top:1px dashed rgba(31,42,34,.22)}
-.qc-back{background:none;border:0;padding:10px 2px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:color .3s,opacity .4s}
+.qc-back{background:none;border:0;padding:10px 2px;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted);cursor:pointer;transition:color .3s,opacity .4s}
 .qc-back:hover{color:var(--ink)}
 .qc-back[disabled]{opacity:0;pointer-events:none}
 .qc .pill.solid{cursor:pointer}
@@ -446,16 +446,16 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
 .qc-thanks em{font-style:italic;color:var(--cedar)}
 .qc-next{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px;line-height:1.45;color:#3F463F;counter-reset:qn}
 .qc-next li{position:relative;padding-left:30px;counter-increment:qn}
-.qc-next li::before{content:"0" counter(qn);position:absolute;left:0;top:3px;font:500 10px/1 var(--mono);letter-spacing:.1em;color:var(--cedar)}
+.qc-next li::before{content:"0" counter(qn);position:absolute;left:0;top:3px;font:500 14.5px/1 var(--mono);letter-spacing:0;color:var(--cedar)}
 .qc-next a{color:inherit}
 .qc-next a[href^="tel"]{white-space:nowrap}
 .map-foot .mf-k .tch{display:none}
 @media (hover:none){ .map-foot .mf-k .tch{display:flex} .map-foot .mf-k .ptr{display:none} }
 .qc-recap{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed rgba(31,42,34,.22);font-size:14px}
-.qc-recap dt{font:500 10px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.qc-recap dt{font:500 14.5px/1.9 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .qc-recap dd{margin:0;min-width:0;overflow-wrap:anywhere}
 #qdEdit{display:block;margin:10px 0 0}
-.qc-demo{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.qc-demo{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted)}
 .qc-demo a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(31,42,34,.3);transition:border-color .3s}
 .qc-demo a:hover{border-color:var(--cedar)}
 
@@ -465,7 +465,7 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
 .creds ul{list-style:none;margin:0;padding:0;display:flex;flex:1;justify-content:space-between}
 .creds li{display:grid;gap:7px;padding:2px 22px;border-left:1px solid rgba(243,235,221,.14);flex:1}
 .creds li:first-child{border-left:0;padding-left:0}
-.creds li .mono{font-size:10px;color:rgba(243,235,221,.5)}
+.creds li .mono{font-size:14px;color:rgba(243,235,221,.5)}
 .creds li b{font:400 20px/1.15 var(--disp);font-variation-settings:"SOFT" 100,"opsz" 48;letter-spacing:-.01em}
 .creds li b em{font-style:italic;color:#E9A26F}
 
@@ -486,7 +486,7 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
 .tw-b figcaption .mono{color:var(--muted)}
 .tw-cv{position:relative;aspect-ratio:2/1;background:#1E1712;box-shadow:0 30px 40px -28px rgba(43,26,14,.55)}
 .tw-cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tw-flag{position:absolute;right:14px;top:14px;z-index:2;background:#F6F0E6;color:var(--ink);padding:8px 12px 8px 10px;border-radius:2px;font:500 10.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(-8px) rotate(-2deg);transition:opacity .45s var(--ease),transform .7s var(--ease);pointer-events:none;box-shadow:0 10px 18px -10px rgba(0,0,0,.6)}
+.tw-flag{position:absolute;right:14px;top:14px;z-index:2;background:#F6F0E6;color:var(--ink);padding:8px 12px 8px 10px;border-radius:2px;font:500 14.5px/1.2 var(--mono);letter-spacing:0;text-transform:none;display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(-8px) rotate(-2deg);transition:opacity .45s var(--ease),transform .7s var(--ease);pointer-events:none;box-shadow:0 10px 18px -10px rgba(0,0,0,.6)}
 .tw-flag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cedar)}
 .tw-flag.wash::before{background:#7C8A9A}
 .tw-flag.on{opacity:1;transform:none}
@@ -494,14 +494,14 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
 .tw-tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;border-top:1px solid var(--hair)}
 .tw-tally div{padding:12px 12px 0 0}
 .tw-tally div+div{padding-left:14px;border-left:1px solid var(--hair)}
-.tw-tally dt{color:var(--muted);font-size:10px}
+.tw-tally dt{color:var(--muted);font-size:14px}
 .tw-tally dd{margin:8px 0 0;font:400 clamp(22px,2vw,30px)/1 var(--disp);font-variation-settings:"SOFT" 100,"opsz" 48;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .tw-scrub{position:relative;margin-top:44px;padding-top:30px}
 .tw-marks{position:absolute;left:11px;right:11px;top:0;height:30px}
 .tw-marks span{position:absolute;bottom:4px;width:1px;height:6px;background:rgba(31,42,34,.28);transform:translateX(-50%)}
 .tw-marks span.oil{height:12px;width:2px;background:var(--cedar)}
 .tw-marks span.swap{height:16px;width:2px;background:var(--ink)}
-.tw-marks span b{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font:500 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cedar);white-space:nowrap}
+.tw-marks span b{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--cedar);white-space:nowrap}
 .tw-marks span.swap b{color:var(--ink);bottom:20px}
 .tw-ends{display:flex;justify-content:space-between;color:var(--muted);margin-top:6px}
 .tw-note{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 0;font-size:14px;color:var(--muted)}
@@ -568,7 +568,7 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
 #map .job:focus-visible .d{stroke:#F6F0E6}
 .map-tip{position:absolute;z-index:6;left:0;top:0;min-width:190px;max-width:240px;background:#F6F0E6;color:var(--ink);padding:12px 14px;border-radius:2px;box-shadow:0 18px 30px -14px rgba(0,0,0,.55);pointer-events:none;transform:translate(var(--tx,-50%),calc(-100% - 16px));opacity:0;transition:opacity .3s var(--ease)}
 .map-tip.on{opacity:1}
-.map-tip .mono{color:var(--muted);font-size:10px;display:block}
+.map-tip .mono{color:var(--muted);font-size:14px;display:block}
 .map-tip b{display:block;margin-top:6px;font:400 19px/1.15 var(--disp);font-variation-settings:"SOFT" 100,"opsz" 48}
 .map-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#C3C8AF;margin-top:14px}
 .a-list li.hot{color:#F0B07E;font-style:italic}
@@ -713,6 +713,16 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
 }
 /* the "want this" link is easy to tap */
 .cbar>a{position:relative}.cbar>a::after{content:"";position:absolute;inset:-15px -14px}
+
+/* ===== real photos, plainer and lighter (Dec 2026) ===== */
+:root{--s6:clamp(56px,5.4vw,78px);--s7:clamp(68px,7vw,100px);--muted:#625E52}
+h2{line-height:1.02}
+.wk,.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;margin-top:44px}.wk figure,.f3 figure{margin:0}.wk img,.f3 img{display:block;width:100%;height:clamp(190px,24vw,340px);object-fit:cover}.f3 img{height:clamp(180px,19vw,270px)}
+.wk figcaption{display:grid;gap:2px;margin-top:12px}.wk b{font:400 23px/1.2 var(--disp)}.wk span,.wkx{font-size:16px;color:var(--muted)}.wkx{margin:22px 0 0}.f3{margin-top:56px}.f3 figcaption{margin-top:10px;font-size:18px}
+.tw-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.eyebrow::before{display:none}
+@media (max-width:760px){.wk,.f3{grid-template-columns:1fr;gap:26px}.wk{grid-template-columns:1fr 1fr;gap:22px 14px}.wk img{height:44vw}.wk b{font-size:19px}.wk span{font-size:15px}.f3 img{height:210px}}
+.hero-cta .pill{white-space:nowrap}@media (min-width:768px) and (max-width:1100px){.hero-cta{flex-direction:column;align-items:flex-start;gap:14px}}
 </style>
 </head>
 <body>
@@ -757,11 +767,6 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
 <!-- 1 HERO -->
 <section class="hero" aria-label="Introduction">
   <div class="ph-hero" id="heroImg"><img src="assets/hero.jpg" srcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" sizes="(max-width:600px) 144vw, (max-width:1000px) 105vw, 118vw" alt="A cedar deck at night with a built-in bench, warm lights under the bench and along the steps, and a horizontal cedar privacy fence behind it" fetchpriority="high" onerror="this.remove()"></div>
-  <div class="hero-spec mono hero-fade" aria-hidden="true">
-    <span>45.42° N · 75.69° W</span>
-    <span>Footings to 4 ft</span>
-    <span>Cedar · Composite</span>
-  </div>
   <div class="hero-in">
     <div class="wrap">
       <div class="hero-copy">
@@ -780,7 +785,7 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
       <aside class="qc hero-fade" id="quote" aria-labelledby="qcTitle">
         <div class="qc-top">
           <span class="mono" id="qcTitle">Free quote · about a minute</span>
-          <span class="mono qc-count" id="qcCount"><span class="sr">Step </span><b id="qcN">01</b> / 03</span>
+          <span class="mono qc-count" id="qcCount"><span class="sr">Step </span><b id="qcN">1</b> of 3</span>
         </div>
         <div class="qc-rule" aria-hidden="true"><i id="qcBar"></i></div>
         <form id="qcForm" novalidate>
@@ -850,12 +855,21 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
   </div>
 </section>
 
+<section class="gallery" id="work" data-tone="#EBE2D2" aria-labelledby="workTitle">
+  <div class="wrap">
+    <p class="eyebrow mono" data-r>Recent work</p>
+    <h2 id="workTitle" style="margin-top:22px"><span class="ln" data-l><span>Summers we've</span></span><span class="ln" data-l><span><em>built</em>.</span></span></h2>
+    <div class="wk"><figure><img src="assets/work-kanata.webp" srcset="assets/work-kanata-s.webp 800w, assets/work-kanata.webp 1300w" sizes="(max-width:760px) 92vw, 31vw" alt="Grey composite deck with a railing behind a house" style="object-position:50% 50%" loading="lazy"><figcaption><b>Kanata</b><span>Composite deck</span></figcaption></figure><figure><img src="assets/work-barrhaven.webp" srcset="assets/work-barrhaven-s.webp 800w, assets/work-barrhaven.webp 1300w" sizes="(max-width:760px) 92vw, 31vw" alt="Covered wooden porch at the back of a house" style="object-position:50% 50%" loading="lazy"><figcaption><b>Barrhaven</b><span>Covered porch</span></figcaption></figure><figure><img src="assets/work-westboro.webp" srcset="assets/work-westboro-s.webp 800w, assets/work-westboro.webp 1300w" sizes="(max-width:760px) 92vw, 31vw" alt="Wooden fence along a yard" style="object-position:50% 50%" loading="lazy"><figcaption><b>Westboro</b><span>Cedar fence</span></figcaption></figure><figure><img src="assets/work-orleans.webp" srcset="assets/work-orleans-s.webp 800w, assets/work-orleans.webp 1300w" sizes="(max-width:760px) 92vw, 31vw" alt="Deck with a screened room and stairs" style="object-position:50% 50%" loading="lazy"><figcaption><b>Orléans</b><span>Screened deck</span></figcaption></figure><figure><img src="assets/work-manotick.webp" srcset="assets/work-manotick-s.webp 800w, assets/work-manotick.webp 1300w" sizes="(max-width:760px) 92vw, 31vw" alt="Wooden deck in a green backyard" style="object-position:50% 50%" loading="lazy"><figcaption><b>Manotick</b><span>Backyard deck</span></figcaption></figure><figure><img src="assets/work-nepean.webp" srcset="assets/work-nepean-s.webp 800w, assets/work-nepean.webp 1300w" sizes="(max-width:760px) 92vw, 31vw" alt="Tall wooden fence boards" style="object-position:50% 50%" loading="lazy"><figcaption><b>Nepean</b><span>Cedar fence</span></figcaption></figure></div>
+    <p class="wkx">Example projects</p>
+  </div>
+</section>
+
 <!-- 2 BUILDER -->
 <section class="builder" id="build" data-mat="cedar" data-tone="#EFE7DA" aria-labelledby="buildTitle">
   <div class="wrap">
     <div class="b-head">
       <div>
-        <p class="eyebrow mono" data-r>01 — Build your deck</p>
+        <p class="eyebrow mono" data-r>Build your deck</p>
         <h2 id="buildTitle" style="margin-top:22px"><span class="ln" data-l><span>Drag the corner.</span></span><span class="ln" data-l><span>Watch the <em>price</em>.</span></span></h2>
       </div>
       <p class="lead" data-r style="--d:.15s">This is the same drawing we start from on a site visit. Pull the handles to size it, pick the boards and the railing, and you'll see a real ballpark before anyone comes out.</p>
@@ -967,7 +981,7 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
 <section class="mats wipe" id="materials" aria-labelledby="matTitle">
   <div class="wbg" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="eyebrow mono" data-r>02 — Cedar or composite</p>
+    <p class="eyebrow mono" data-r>Cedar or composite</p>
     <div class="m-grid">
       <div>
         <h2 id="matTitle" style="margin-top:22px"><span class="ln" data-l><span>An honest</span></span><span class="ln" data-l><span><em>table</em>.</span></span></h2>
@@ -995,7 +1009,7 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
   <div class="wrap">
     <div class="b-head">
       <div>
-        <p class="eyebrow mono" data-r>03 — Twenty summers</p>
+        <p class="eyebrow mono" data-r>Twenty summers</p>
         <h2 id="twTitle" style="margin-top:22px"><span class="ln" data-l><span>Twenty summers,</span></span><span class="ln" data-l><span><em>side</em> by side.</span></span></h2>
       </div>
       <p class="lead" data-r style="--d:.15s">Drag the years. Watch what Ottawa sun and twenty winters do to each board, and what it takes to keep each one looking good.</p>
@@ -1009,7 +1023,7 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
       <div class="tw-boards">
         <figure class="tw-b">
           <figcaption><span class="chip chip-cedar"><i></i>Western red cedar</span><span class="mono">Face-screwed · re-oiled every 3 yrs</span></figcaption>
-          <div class="tw-cv"><canvas id="twCedar" role="img" aria-label="Three cedar deck boards, new"></canvas><span class="tw-flag" id="twFlagC" aria-hidden="true"></span></div>
+          <div class="tw-cv"><img id="twCedar" src="assets/boards-cedar.webp" srcset="assets/boards-cedar-s.webp 800w, assets/boards-cedar.webp 1300w" sizes="(max-width:860px) 92vw, 46vw" alt="Cedar deck boards, new" style="object-position:50% 50%" loading="lazy"><span class="tw-flag" id="twFlagC" aria-hidden="true"></span></div>
           <p class="tw-state" id="twStC">Fresh cut. Smells like cedar for a month.</p>
           <dl class="tw-tally">
             <div><dt class="mono">Your hours</dt><dd id="twHC">0 h</dd></div>
@@ -1019,7 +1033,7 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
         </figure>
         <figure class="tw-b">
           <figcaption><span class="chip chip-comp"><i></i>Composite</span><span class="mono">Hidden fasteners · washed each spring</span></figcaption>
-          <div class="tw-cv"><canvas id="twComp" role="img" aria-label="Three composite deck boards, new"></canvas><span class="tw-flag wash" id="twFlagK" aria-hidden="true"></span></div>
+          <div class="tw-cv"><img id="twComp" src="assets/boards-composite.webp" srcset="assets/boards-composite-s.webp 800w, assets/boards-composite.webp 1300w" sizes="(max-width:860px) 92vw, 46vw" alt="Composite deck boards, new" style="object-position:50% 50%" loading="lazy"><span class="tw-flag wash" id="twFlagK" aria-hidden="true"></span></div>
           <p class="tw-state" id="twStK">New. Driftwood grey.</p>
           <dl class="tw-tally">
             <div><dt class="mono">Your hours</dt><dd id="twHK">0 h</dd></div>
@@ -1043,7 +1057,7 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
   <div class="wrap">
     <div class="f-grid">
       <div>
-        <p class="eyebrow mono" data-r>04 — Fences</p>
+        <p class="eyebrow mono" data-r>Fences</p>
         <h2 id="fenceTitle" style="margin-top:22px"><span class="ln" data-l><span>Good fences,</span></span><span class="ln" data-l><span><em>quick</em> quote.</span></span></h2>
         <p class="lead" data-r style="margin-top:24px">Posts set in concrete below the frost line, every 8 feet. Pick a style and the length of your property line. Pool fences, storm repairs and one fence split between two neighbours are fine too. <a href="#faq" style="text-decoration:underline">See how each works</a>.</p>
         <div class="f-tool" data-r style="--d:.1s">
@@ -1083,31 +1097,18 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
         <p class="mono" style="color:var(--muted);margin-top:12px" id="fNote">15 posts · 1 gate · locates called before we dig</p>
       </div>
     </div>
+    <div class="f3"><figure><img src="assets/fence-wood.webp" srcset="assets/fence-wood-s.webp 800w, assets/fence-wood.webp 1200w" sizes="(max-width:760px) 92vw, 31vw" alt="Wooden fence along a yard" style="object-position:50% 50%" loading="lazy"><figcaption>Wood</figcaption></figure><figure><img src="assets/fence-privacy.webp" srcset="assets/fence-privacy-s.webp 800w, assets/fence-privacy.webp 1200w" sizes="(max-width:760px) 92vw, 31vw" alt="Tall privacy fence" style="object-position:50% 50%" loading="lazy"><figcaption>Privacy</figcaption></figure><figure><img src="assets/fence-metal.webp" srcset="assets/fence-metal-s.webp 800w, assets/fence-metal.webp 1200w" sizes="(max-width:760px) 92vw, 31vw" alt="Black metal fence" style="object-position:50% 50%" loading="lazy"><figcaption>Metal</figcaption></figure></div>
   </div>
 </section>
 
 <!-- 5 GALLERY -->
-<section class="gallery" id="work" data-tone="#EBE2D2" aria-labelledby="workTitle">
-  <div class="wrap">
-    <p class="eyebrow mono" data-r>05 — Recent work</p>
-    <h2 id="workTitle" style="margin-top:22px"><span class="ln" data-l><span>Summers we've</span></span><span class="ln" data-l><span><em>built</em>.</span></span></h2>
-    <div class="g-stage" id="gStage">
-      <figure class="g-item g1" data-speed=".06"><div class="in2"><div class="ph" data-rv="side" style="--d:0s"><span class="cap">Photo · deck-01.jpg</span><img src="assets/deck-01.jpg" srcset="assets/m/deck-01-640.jpg 640w, assets/m/deck-01-960.jpg 960w, assets/deck-01.jpg 1440w" sizes="(max-width:600px) 65vw, (max-width:1000px) 83vw, 45vw" alt="Two-level cedar deck with wide stairs down to a lawn" loading="lazy" onerror="this.remove()"></div><figcaption class="mono">Kanata · 20′ × 14′ cedar, two levels</figcaption></div></figure>
-      <figure class="g-item g2" data-speed="-.04"><div class="in2"><div class="ph moss" data-rv style="--d:0.12s"><span class="cap">Photo · fence-01.jpg</span><img src="assets/fence-01.jpg" srcset="assets/m/fence-01-640.jpg 640w, assets/m/fence-01-960.jpg 960w, assets/m/fence-01-1400.jpg 1400w, assets/fence-01.jpg 1800w" sizes="(max-width:600px) 31vw, (max-width:1000px) 41vw, 23vw" alt="Horizontal cedar privacy fence along a garden" loading="lazy" onerror="this.remove()"></div><figcaption class="mono">Westboro · 96 ft horizontal cedar</figcaption></div></figure>
-      <figure class="g-item g3" data-speed=".1"><div class="in2"><div class="ph" data-rv="side" style="--d:0.24s"><span class="cap">Photo · deck-02.jpg</span><img src="assets/deck-02.jpg" srcset="assets/m/deck-02-640.jpg 640w, assets/m/deck-02-960.jpg 960w, assets/deck-02.jpg 1353w" sizes="(max-width:600px) 32vw, (max-width:1000px) 41vw, 25vw" alt="Composite deck in driftwood grey with black aluminium railing" loading="lazy" onerror="this.remove()"></div><figcaption class="mono">Barrhaven · composite, aluminium rail</figcaption></div></figure>
-      <figure class="g-item g4" data-speed="-.06"><div class="in2"><div class="ph night" data-rv style="--d:0s"><span class="cap">Photo · deck-03.jpg</span><img src="assets/deck-03.jpg" srcset="assets/m/deck-03-640.jpg 640w, assets/m/deck-03-960.jpg 960w, assets/m/deck-03-1400.jpg 1400w, assets/deck-03.jpg 1800w" sizes="(max-width:600px) 31vw, (max-width:1000px) 41vw, 26vw" alt="Cedar deck with glass railing overlooking a backyard at dusk" loading="lazy" onerror="this.remove()"></div><figcaption class="mono">The Glebe · glass rail, step lights</figcaption></div></figure>
-      <figure class="g-item g5" data-speed=".08"><div class="in2"><div class="ph" data-rv="side" style="--d:0.12s"><span class="cap">Photo · crew-01.jpg</span><img src="assets/crew-01.jpg" srcset="assets/m/crew-01-640.jpg 640w, assets/m/crew-01-960.jpg 960w, assets/crew-01.jpg 1353w" sizes="(max-width:600px) 48vw, (max-width:1000px) 41vw, 21vw" alt="Hands fastening a cedar deck board with hidden fasteners" loading="lazy" onerror="this.remove()"></div><figcaption class="mono">On site · hidden fasteners</figcaption></div></figure>
-      <figure class="g-item g6" data-speed="-.03"><div class="in2"><div class="ph moss" data-rv style="--d:0.24s"><span class="cap">Photo · fence-02.jpg</span><img src="assets/fence-02.jpg" srcset="assets/m/fence-02-640.jpg 640w, assets/m/fence-02-960.jpg 960w, assets/m/fence-02-1400.jpg 1400w, assets/fence-02.jpg 1800w" sizes="(max-width:600px) 31vw, (max-width:1000px) 41vw, 20vw" alt="Black aluminium picket fence and gate in front of a garden" loading="lazy" onerror="this.remove()"></div><figcaption class="mono">Manotick · aluminium + gate</figcaption></div></figure>
-      <p class="g-note" data-r>Every project here is a placeholder for a real one. On your site these are your jobs, with the neighbourhood and the size.</p>
-    </div>
-  </div>
-</section>
+
 
 <!-- 5b BEFORE / AFTER -->
 <section class="ba" id="before-after" data-tone="#E6DCCB" aria-labelledby="baTitle">
   <div class="wrap ba-grid">
     <div class="ba-copy">
-      <p class="eyebrow mono" data-r>06 — One summer apart</p>
+      <p class="eyebrow mono" data-r>One summer apart</p>
       <h2 id="baTitle" style="margin-top:22px"><span class="ln" data-l><span>Same yard.</span></span><span class="ln" data-l><span><em>New</em> deck.</span></span></h2>
       <p class="lead" data-r style="--d:.1s">A 1990s deck on posts sunk two feet deep: heaved, soft at the stairs, and pulling away from the house. We took it out, poured eight footings to four feet and built two levels in cedar.</p>
       <p class="mono ba-cap" data-r style="--d:.2s"><span>Kanata · 20′ × 14′ cedar · 6 working days</span><span class="tag">Example</span></p>
@@ -1126,15 +1127,15 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
 <!-- 6 PROCESS -->
 <section class="process" id="process" data-tone="#E4D9C6" aria-labelledby="procTitle">
   <div class="wrap">
-    <p class="eyebrow mono" data-r>07 — How it goes</p>
+    <p class="eyebrow mono" data-r>How it goes</p>
     <h2 id="procTitle" style="margin-top:22px"><span class="ln" data-l><span>Five steps,</span></span><span class="ln" data-l><span>one <em>crew</em>.</span></span></h2>
     <div class="p-track" id="pTrack">
       <div class="p-line" aria-hidden="true"><i></i></div>
-      <div class="p-step" data-r><span class="n">01</span><h3>Measure</h3><p>We walk the yard with you, check grade and drainage, and take the photos for the drawing.</p><span class="mono">45 min · free</span></div>
-      <div class="p-step" data-r style="--d:.08s"><span class="n">02</span><h3>Drawing + price</h3><p>A scaled plan and one fixed price in writing. Change it as many times as you like before you sign. Then 10% books your dates.</p><span class="mono">Within 5 business days</span></div>
-      <div class="p-step" data-r style="--d:.16s"><span class="n">03</span><h3>Permit</h3><p>If your deck needs a City of Ottawa permit, we prepare the drawings and pull it.</p><span class="mono">Usually 2–4 weeks</span></div>
-      <div class="p-step" data-r style="--d:.24s"><span class="n">04</span><h3>Footings + frame</h3><p>Footings to 4 ft below grade, so frost can't lift them. Then the frame, square and level.</p><span class="mono">Day 1–2</span></div>
-      <div class="p-step" data-r style="--d:.32s"><span class="n">05</span><h3>Boards + walk</h3><p>Boards, stairs and rail. We walk the finished deck with you and leave a care sheet for each season.</p><span class="mono">Day 3–6</span></div>
+      <div class="p-step" data-r><span class="n">1</span><h3>Measure</h3><p>We walk the yard with you, check grade and drainage, and take the photos for the drawing.</p><span class="mono">45 min · free</span></div>
+      <div class="p-step" data-r style="--d:.08s"><span class="n">2</span><h3>Drawing + price</h3><p>A scaled plan and one fixed price in writing. Change it as many times as you like before you sign. Then 10% books your dates.</p><span class="mono">Within 5 business days</span></div>
+      <div class="p-step" data-r style="--d:.16s"><span class="n">3</span><h3>Permit</h3><p>If your deck needs a City of Ottawa permit, we prepare the drawings and pull it.</p><span class="mono">Usually 2–4 weeks</span></div>
+      <div class="p-step" data-r style="--d:.24s"><span class="n">4</span><h3>Footings + frame</h3><p>Footings to 4 ft below grade, so frost can't lift them. Then the frame, square and level.</p><span class="mono">Day 1–2</span></div>
+      <div class="p-step" data-r style="--d:.32s"><span class="n">5</span><h3>Boards + walk</h3><p>Boards, stairs and rail. We walk the finished deck with you and leave a care sheet for each season.</p><span class="mono">Day 3–6</span></div>
     </div>
   </div>
 </section>
@@ -1144,7 +1145,7 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
   <div class="wrap">
     <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
       <div>
-        <p class="eyebrow mono" data-r>08 — From the backyard</p>
+        <p class="eyebrow mono" data-r>From the backyard</p>
         <h2 id="revTitle" style="margin-top:22px"><span class="ln" data-l><span>What people <em>say</em>.</span></span></h2>
       </div>
       <p data-r style="margin:0;display:flex;align-items:center;gap:12px"><span class="stars" aria-hidden="true">★★★★★</span><span>4.9 average</span><span class="tag">Example rating</span></p>
@@ -1167,7 +1168,7 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
 <section class="faq" id="faq" data-tone="#F2ECE2" aria-labelledby="faqTitle">
   <div class="wrap faq-grid">
     <div>
-      <p class="eyebrow mono" data-r>09 — Questions</p>
+      <p class="eyebrow mono" data-r>Questions</p>
       <h2 id="faqTitle" style="margin-top:22px"><span class="ln" data-l><span>Before you</span></span><span class="ln" data-l><span><em>call</em>.</span></span></h2>
     </div>
     <div data-r>
@@ -1195,7 +1196,7 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
   <div class="wrap">
     <div class="a-head">
       <div>
-        <p class="eyebrow mono" data-r>10 — Where we build</p>
+        <p class="eyebrow mono" data-r>Where we build</p>
         <h2 id="areaTitle" style="margin-top:22px"><span class="ln" data-l><span>Ottawa, and about</span></span><span class="ln" data-l><span><em>40 km</em> around it.</span></span></h2>
       </div>
       <form class="a-check" id="aCheck" data-r style="--d:.1s" novalidate>
@@ -1271,11 +1272,11 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
 <section class="owner" id="owner" data-tone="#ECE3D3" aria-labelledby="ownTitle">
   <div class="wrap own-grid">
     <figure class="own-pic">
-      <div class="ph" data-rv><span class="cap">Photo · owner.jpg</span><span class="mono-mark" aria-hidden="true">B.L.</span><img src="assets/owner.jpg" srcset="assets/m/owner-640.jpg 640w, assets/m/owner-960.jpg 960w, assets/owner.jpg 1120w" sizes="(max-width:600px) 61vw, (max-width:1000px) 36vw, 34vw" alt="Ben L., owner of Cedar &amp; Rail, standing on a finished cedar deck" loading="lazy" onerror="this.remove()"></div>
+      <div class="ph" data-rv><span class="cap">Photo · owner.jpg</span><img src="assets/owner-photo.webp" srcset="assets/owner-photo-s.webp 800w, assets/owner-photo.webp 1100w" sizes="(max-width:860px) 340px, 36vw" alt="Ben L., owner of Cedar &amp; Rail" style="object-position:50% 25%" loading="lazy"></div>
       <figcaption class="mono"><span>Ben L. · Owner, lead carpenter</span><span class="tag">Example</span></figcaption>
     </figure>
     <div class="own-copy">
-      <p class="eyebrow mono" data-r>11 — Who shows up</p>
+      <p class="eyebrow mono" data-r>Who shows up</p>
       <h2 id="ownTitle" style="margin-top:22px"><span class="ln" data-l><span>One owner,</span></span><span class="ln" data-l><span>on <em>every</em> job.</span></span></h2>
       <blockquote class="own-note" data-r>
         <p>I've built decks in Ottawa since 2009, and I've torn out enough of other people's to know what fails first: footings that stop at two feet. Ours go to four, every time. I lay out every job myself and I'm there for the final walk, so the person who quoted your deck is the one who answers the phone.</p>
@@ -1285,7 +1286,7 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
         </div>
       </blockquote>
       <div class="own-crew" data-r>
-        <div class="ph" data-rv="side"><span class="cap">Photo · crew-01.jpg</span><img src="assets/crew-01.jpg" srcset="assets/m/crew-01-640.jpg 640w, assets/m/crew-01-960.jpg 960w, assets/crew-01.jpg 1353w" sizes="(max-width:600px) 48vw, (max-width:1000px) 41vw, 21vw" alt="A Cedar &amp; Rail carpenter fastening a cedar deck board on site" loading="lazy" onerror="this.remove()"></div>
+        <div class="ph" data-rv="side"><span class="cap">Photo · crew-01.jpg</span><img src="assets/crew-photo.webp" srcset="assets/crew-photo-s.webp 800w, assets/crew-photo.webp 900w" sizes="260px" alt="A Cedar &amp; Rail carpenter at work" style="object-position:50% 50%" loading="lazy"></div>
         <p><b>The crew.</b>Four carpenters, one job at a time. The people who pour your footings are the people who lay your last board and sweep up after. <span class="tag" style="margin-top:10px">Example</span></p>
       </div>
     </div>
@@ -1296,7 +1297,7 @@ body{background:var(--tone,#EFE7DA);transition:background-color .7s var(--ease)}
 <section class="cta wipe" id="cta" aria-labelledby="ctaTitle">
   <div class="wbg" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="eyebrow mono" style="color:rgba(243,235,221,.6)" data-r>12 — Start here</p>
+    <p class="eyebrow mono" style="color:rgba(243,235,221,.6)" data-r>Start here</p>
     <h2 id="ctaTitle" style="margin-top:22px"><span class="ln" data-l><span>Your summer</span></span><span class="ln" data-l><span>starts with a</span></span><span class="ln" data-l><span><em>drawing</em>.</span></span></h2>
     <div class="cta-row" data-r>
       <span class="magnet"><a class="pill solid" href="#quote">Get your free quote <span class="ar">→</span></a></span>
@@ -1657,7 +1658,7 @@ function qFill2(){
   $('[data-name="mat"]',qc).innerHTML=k.mat.map(function(o){return qChip(o,Q.mat)}).join('');
 }
 function qChrome(){
-  $('#qcN').textContent='0'+Q.step;
+  $('#qcN').textContent=Q.step;
   qBar.style.width = Q.done ? '100%' : (Q.step/3*100).toFixed(1)+'%';
   qBack.disabled = Q.step===1;
   $('#qcGoT').textContent = Q.step===3 ? 'Send my request' : 'Continue';
@@ -1913,88 +1914,18 @@ $('#aCheck').addEventListener('submit', function(e){
 /* ---------- twenty summers ---------- */
 var OIL=[2,5,8,11,14,17,20], SWAP=12, UP={c:12400,k:19400};
 var CF=[182,100,56], CO=[150,72,36], CS=[152,148,140], KN=[140,132,120], KF=[163,156,145];
-var twCv=[$('#twCedar'),$('#twComp')], twCtx=twCv.map(function(c){return c.getContext('2d')}), twB=[[],[]], twW=0, twH=0, twDpr=1;
+var twCv=[$('#twCedar'),$('#twComp')], twB=[[],[]], twW=0, twH=0, twDpr=1;
 var TW={y:0, t:0, drawn:-1, vis:false, play:null, shown:{hc:0,cc:0,hk:0,ck:0}, yr:-1};
 function prng(seed){ var s=seed%2147483647; if(s<=0) s+=2147483646; return function(){ s=s*16807%2147483647; return (s-1)/2147483646; }; }
 function mixC(a,b,t){ return [lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)]; }
 function rgbS(c,k){ k=k||0; return 'rgb('+Math.round(clamp(c[0]+k,0,255))+','+Math.round(clamp(c[1]+k,0,255))+','+Math.round(clamp(c[2]+k,0,255))+')'; }
-function twBuild(){
-  var r=twCv[0].getBoundingClientRect(), w=Math.round(r.width), h=Math.round(r.height);
-  if(w<10||h<10) return false;
-  twDpr=Math.min(2,window.devicePixelRatio||1); twW=w; twH=h;
-  twCv.forEach(function(cv){ cv.width=Math.round(w*twDpr); cv.height=Math.round(h*twDpr); });
-  var gap=Math.max(4,Math.round(h*.028)), bh=(h-gap*2)/3;
-  [0,1].forEach(function(m){
-    twB[m]=[];
-    for(var i=0;i<3;i++){
-      var R=prng(1013+i*277+m*59), y=i*(bh+gap);
-      var g=document.createElement('canvas'); g.width=Math.ceil(w*twDpr); g.height=Math.ceil(bh*twDpr);
-      var x=g.getContext('2d'); x.scale(twDpr,twDpr);
-      var knots=[]; if(m===0){ var nk=1+Math.floor(R()*2); for(var k=0;k<nk;k++) knots.push({x:w*(.12+R()*.76), y:bh*(.3+R()*.4), r:2.5+R()*4}); }
-      var n = m===0 ? Math.round(bh/2.4) : Math.round(bh/1.6);
-      for(var L=0;L<n;L++){
-        var y0=(L+R()*.8)/n*bh, A=m===0?(.5+R()*2.4):.18, f=(m===0?.003:.012)+R()*.005, ph=R()*6.283;
-        x.beginPath();
-        for(var px=0;px<=w+6;px+=5){
-          var yy=y0+A*Math.sin(px*f+ph)+(m===0?A*.45*Math.sin(px*f*3.3+ph*1.7):0);
-          for(var q=0;q<knots.length;q++){ var kn=knots[q], dx=px-kn.x, dy=yy-kn.y, sp=kn.r*3.2; yy+=(dy>=0?1:-1)*kn.r*2.2*Math.exp(-dx*dx/(2*sp*sp))*Math.max(0,1-Math.abs(dy)/(kn.r*5)); }
-          if(px===0) x.moveTo(px,yy); else x.lineTo(px,yy);
-        }
-        if(m===0){ x.strokeStyle='rgba(72,30,10,'+(.07+R()*.24).toFixed(3)+')'; x.lineWidth=.5+R()*1.3; }
-        else { x.strokeStyle= L%2 ? 'rgba(255,255,255,.075)' : 'rgba(0,0,0,.085)'; x.lineWidth=.7; }
-        x.stroke();
-      }
-      knots.forEach(function(kn){ x.fillStyle='rgba(62,24,8,.5)'; x.beginPath(); x.ellipse(kn.x,kn.y,kn.r*1.7,kn.r*.75,0,0,6.283); x.fill(); x.strokeStyle='rgba(62,24,8,.28)'; x.lineWidth=.8; for(var q=1;q<4;q++){ x.beginPath(); x.ellipse(kn.x,kn.y,kn.r*1.7+q*2.4,kn.r*.75+q*1.3,0,0,6.283); x.stroke(); } });
-      var cracks=[]; if(m===0){ var nc=4+Math.floor(R()*4); for(var c=0;c<nc;c++){ var end=R()<.45; cracks.push({x: end ? (R()<.5? w*(.02+R()*.1) : w*(.88+R()*.1)) : w*(.15+R()*.7), y:bh*(.22+R()*.56), len:w*(.04+R()*.13), bend:(R()-.5)*3, at:3+R()*13}); } }
-      twB[m].push({y:y, h:bh, g:g, cracks:cracks, tone:(R()-.5)*14, joint:(m===0&&i===1)?w*.58:(m===0&&i===2)?w*.24:(m===1&&i===0)?w*.7:-1});
-    }
-  });
-  TW.drawn=-1; return true;
-}
+function twBuild(){ twW=Math.round(twCv[0].getBoundingClientRect().width); TW.drawn=-1; return twW>10; }
 function cedarGrey(t,start){
   var last=start; for(var i=0;i<OIL.length;i++){ if(OIL[i]<=t && OIL[i]>start) last=OIL[i]; }
   var since=t-last, age=t-start;
   return { g: clamp(Math.min(1,since/3.2)*.6 + Math.min(.24,age*.012),0,1), sheen: clamp(1-since/.7,0,1) };
 }
-function twDraw(t){
-  [0,1].forEach(function(m){
-    var cx=twCtx[m]; cx.setTransform(twDpr,0,0,twDpr,0,0);
-    cx.fillStyle='#1C1510'; cx.fillRect(0,0,twW,twH);
-    twB[m].forEach(function(b,i){
-      var start=(m===0 && i===1 && t>=SWAP) ? SWAP : 0, age=t-start, col, gw=0;
-      if(m===0){ var cg=cedarGrey(t,start); gw=cg.g; col=mixC(mixC(CF,CS,gw),CO,cg.sheen*.55); }
-      else col=mixC(KN,KF,Math.min(1,t)*.5);
-      cx.fillStyle=rgbS(col,b.tone*(m===0?1:.35)); cx.fillRect(0,b.y,twW,b.h);
-      cx.globalAlpha = m===0 ? .9 : 1; cx.drawImage(b.g,0,b.y,twW,b.h); cx.globalAlpha=1;
-      if(m===0 && gw>.05){ cx.globalAlpha=gw*.35; cx.globalCompositeOperation='screen'; cx.drawImage(b.g,0,b.y+1,twW,b.h); cx.globalCompositeOperation='source-over'; cx.globalAlpha=1; }
-      if(m===0){
-        b.cracks.forEach(function(c){
-          var e=clamp((age-c.at)/5,0,1); if(e<=0) return;
-          var Lh=c.len*e/2, yy=b.y+c.y;
-          cx.strokeStyle='rgba(28,14,6,'+(.45+.35*e).toFixed(2)+')'; cx.lineWidth=.7+e*1.1;
-          cx.beginPath(); cx.moveTo(c.x-Lh,yy); cx.quadraticCurveTo(c.x,yy+c.bend,c.x+Lh,yy+c.bend*.3); cx.stroke();
-          cx.strokeStyle='rgba(255,235,210,'+(.12*e).toFixed(2)+')'; cx.lineWidth=.6;
-          cx.beginPath(); cx.moveTo(c.x-Lh,yy+1.3); cx.quadraticCurveTo(c.x,yy+c.bend+1.3,c.x+Lh,yy+c.bend*.3+1.3); cx.stroke();
-        });
-        for(var j=0;j<5;j++){
-          var sx=twW*(j+.5)/5;
-          [.28,.72].forEach(function(f){
-            var sy=b.y+b.h*f, rh=2+Math.min(3.4,age*.2);
-            var rg=cx.createRadialGradient(sx,sy,0,sx,sy,rh*2.2); rg.addColorStop(0,'rgba(40,20,10,'+(.12+age*.008).toFixed(3)+')'); rg.addColorStop(1,'rgba(40,20,10,0)');
-            cx.fillStyle=rg; cx.fillRect(sx-rh*2.2,sy-rh*2.2,rh*4.4,rh*4.4);
-            cx.fillStyle='#2A211B'; cx.beginPath(); cx.arc(sx,sy,1.7,0,6.283); cx.fill();
-          });
-        }
-      }
-      if(b.joint>0){ cx.fillStyle='rgba(20,12,8,.75)'; cx.fillRect(b.joint,b.y,1.6,b.h); }
-      var gr=cx.createLinearGradient(0,b.y,0,b.y+b.h);
-      gr.addColorStop(0,'rgba(255,242,222,.26)'); gr.addColorStop(.07,'rgba(255,242,222,0)'); gr.addColorStop(.86,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,.2)');
-      cx.fillStyle=gr; cx.fillRect(0,b.y,twW,b.h);
-    });
-    var lg=cx.createLinearGradient(0,0,twW,twH); lg.addColorStop(0,'rgba(255,232,200,.12)'); lg.addColorStop(.6,'rgba(0,0,0,0)'); lg.addColorStop(1,'rgba(20,10,4,.2)');
-    cx.fillStyle=lg; cx.fillRect(0,0,twW,twH);
-  });
-}
+function twDraw(t){ var c=cedarGrey(t,0); twCv[0].style.filter='saturate('+(1-c.g*.85).toFixed(3)+') brightness('+(1+c.g*.1).toFixed(3)+')'; twCv[1].style.filter='saturate('+(1-Math.min(1,t)*.2).toFixed(3)+')'; }
 function twEv(y){
   var c=[], k=[];
   if(y>=1){
@@ -2043,8 +1974,8 @@ function twSetYear(y,fromUser){
   [fc,fk].forEach(function(f){ f.classList.remove('on'); if(f.textContent){ void f.offsetWidth; f.classList.add('on'); } });
   TW.tot=tot;
   twRange.setAttribute('aria-valuetext','Year '+y+(y===0?', built':'')+'. Cedar: '+tot.hc+' hours or '+money(tot.cc)+'. Composite: '+tot.hk+' hours or '+money(tot.ck)+'.');
-  twCv[0].setAttribute('aria-label','Three cedar deck boards at year '+y+'. '+st2[0]);
-  twCv[1].setAttribute('aria-label','Three composite deck boards at year '+y+'. '+st2[1]);
+  twCv[0].setAttribute('aria-label','Cedar deck boards at year '+y+'. '+st2[0]);
+  twCv[1].setAttribute('aria-label','Composite deck boards at year '+y+'. '+st2[1]);
 }
 function twStop(){ if(TW.play){ clearInterval(TW.play); TW.play=null; $('#twPlay').firstChild.nodeValue='Play twenty summers '; } }
 ['pointerdown','keydown'].forEach(function(ev){ twRange.addEventListener(ev, function(e){ if(e.key!=='Tab') twStop(); }); });

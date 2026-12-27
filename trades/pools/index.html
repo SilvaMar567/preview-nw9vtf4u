@@ -17,15 +17,15 @@
 <meta name="theme-color" content="#06232A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
-<link rel="stylesheet" id="gf" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
-<link rel="preload" as="image" href="assets/hero.jpg" imagesrcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" imagesizes="(max-width:600px) 144vw, (max-width:1000px) 105vw, 112vw">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" id="gf" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500&display=swap">
+<link rel="preload" as="image" href="assets/hero-pool.webp" imagesrcset="assets/hero-pool-s.webp 800w, assets/hero-pool.webp 2000w" imagesizes="100vw">
 <style>
 :root{
   --deep:#06232A; --deep2:#0A2D35; --lime:#EAE4D8; --ink:#0F1E21; --aqua:#7EC8C0; --sand:#CBB89A;
   --on-d:#EAE4D8; --mut-d:rgba(234,228,216,.62); --mut-l:#5E6B6A;
   --hair-d:rgba(234,228,216,.14); --hair-l:rgba(15,30,33,.14);
-  --serif:"Cormorant Garamond", Georgia, serif; --sans:Inter, system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  --serif:"Cormorant Garamond", Georgia, serif; --sans:Inter, system-ui, sans-serif; --mono:Inter, system-ui, sans-serif;
   --gut:clamp(20px,4.4vw,72px); --sec:clamp(96px,12vw,180px);
   --ease:cubic-bezier(.22,1,.36,1); --ease2:cubic-bezier(.65,0,.35,1);
 }
@@ -42,7 +42,7 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:2px}
 .light :focus-visible{outline-color:#2E7F78}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-d)}
+.mono{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:var(--mut-d)}
 .light .mono{color:var(--mut-l)}
 .wrap{padding-inline:var(--gut);max-width:1640px;margin-inline:auto}
 .serif{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-height:.98;margin:0}
@@ -81,17 +81,17 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 .hdr__in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:100%;gap:20px}
 .hdr nav{display:flex;gap:clamp(18px,2.4vw,38px)}
 .hdr nav:last-child{justify-content:flex-end;align-items:center}
-.hdr nav a.l{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:rgba(234,228,216,.82);background:linear-gradient(var(--aqua),var(--aqua)) 0 100%/0 1px no-repeat;padding:5px 0;transition:background-size .55s var(--ease),color .3s}
+.hdr nav a.l{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;text-decoration:none;color:rgba(234,228,216,.82);background:linear-gradient(var(--aqua),var(--aqua)) 0 100%/0 1px no-repeat;padding:5px 0;transition:background-size .55s var(--ease),color .3s}
 .hdr nav a.l:hover{background-size:100% 1px;color:var(--on-d)}
 .brand{text-decoration:none;text-align:center;line-height:1}
 .brand b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:.34em;text-transform:uppercase;padding-left:.34em}
-.brand span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--mut-d);margin-top:6px;padding-left:.3em}
-.tel{font-family:var(--mono);font-size:12px;text-decoration:none}
+.brand span{display:block;font-family:var(--mono);font-size:14px;letter-spacing:0;color:var(--mut-d);margin-top:6px;padding-left:.3em}
+.tel{font-family:var(--mono);font-size:14.5px;text-decoration:none}
 @media (max-width:960px){.hdr nav a.l{display:none}.hdr__in{grid-template-columns:auto 1fr;}.hdr nav:first-child{display:none}.brand{text-align:left}.brand b{padding-left:0;font-size:20px;letter-spacing:.26em}.brand span{padding-left:0}}
 @media (max-width:520px){.hdr .btn{display:none}}
 
 /* buttons */
-.btn{position:relative;display:inline-flex;align-items:center;gap:14px;padding:16px 28px;border-radius:999px;border:1px solid var(--aqua);color:var(--deep);background:var(--aqua);font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .5s var(--ease),transform .2s}
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;padding:16px 28px;border-radius:999px;border:1px solid var(--aqua);color:var(--deep);background:var(--aqua);font-family:var(--mono);font-size:14.5px;letter-spacing:0;text-transform:none;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .5s var(--ease),transform .2s}
 .btn::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--on-d);transform:scale(0);transition:transform .7s var(--ease);z-index:-1}
 .btn:hover::after{transform:scale(32)}
 .btn .ar{transition:transform .5s var(--ease)}
@@ -102,7 +102,7 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 .light .btn{background:var(--deep);border-color:var(--deep);color:var(--lime)}
 .light .btn::after{background:var(--aqua)}
 .light .btn:hover{color:var(--deep)}
-.btn--sm{padding:11px 18px;font-size:10.5px}
+.btn--sm{padding:11px 18px;font-size:14px}
 
 /* reveals */
 .js [data-r="rise"]{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--ease),transform 1.3s var(--ease);transition-delay:var(--d,0s)}
@@ -120,7 +120,7 @@ a,button,label{-webkit-tap-highlight-color:transparent}
   radial-gradient(60% 60% at 20% 90%,rgba(203,184,154,.22),transparent 70%),
   linear-gradient(165deg,#0E3A44,#06232A 75%)}
 .ph::before{content:"";position:absolute;inset:0;opacity:.45;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='turbulence' baseFrequency='.012 .04' numOctaves='3' seed='4'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:cover}
-.ph__cap{position:absolute;left:16px;bottom:14px;z-index:1;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(234,228,216,.55)}
+.ph__cap{position:absolute;left:16px;bottom:14px;z-index:1;font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:rgba(234,228,216,.55)}
 .ph:has(img) .ph__cap{display:none}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
 .light .ph{background:radial-gradient(70% 60% at 70% 30%,rgba(126,200,192,.35),transparent 65%),linear-gradient(165deg,#D9D1C1,#C9BFAE)}
@@ -167,16 +167,16 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 .season__g p{margin:0;color:#3E4B4C;max-width:470px}
 .yr{position:relative}
 .yr__months{display:grid;grid-template-columns:repeat(12,1fr);border-top:1px solid var(--ink)}
-.yr__months span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;padding-top:12px;color:var(--mut-l);border-left:1px solid var(--hair-l);padding-left:8px;height:150px}
+.yr__months span{font-family:var(--mono);font-size:14px;letter-spacing:0;padding-top:12px;color:var(--mut-l);border-left:1px solid var(--hair-l);padding-left:8px;height:150px}
 .yr__months span:first-child{border-left:0}
 .yr__band{position:absolute;top:40px;height:64px;left:calc(var(--a) * 100%);width:calc((var(--b) - var(--a)) * 100%);background:linear-gradient(90deg,rgba(126,200,192,.0),rgba(126,200,192,.75) 12%,rgba(126,200,192,.75) 88%,rgba(126,200,192,0));border-radius:40px;overflow:hidden}
 .yr__band::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.0) 0 18px,rgba(255,255,255,.22) 18px 20px);animation:drift 6s linear infinite}
 @keyframes drift{to{background-position:200px 0}}
 .yr__base{position:absolute;top:40px;height:64px;left:calc(5.5/12*100%);width:calc(2.6/12*100%);border:1px dashed rgba(15,30,33,.45);border-radius:40px;pointer-events:none}
-.yr__lab{position:absolute;top:116px;left:calc(var(--a) * 100%);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#2E7F78;white-space:nowrap}
+.yr__lab{position:absolute;top:116px;left:calc(var(--a) * 100%);font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:#2E7F78;white-space:nowrap}
 .yr__ctl{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:99px;border:1px solid rgba(15,30,33,.3);background:none;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;transition:background .35s,color .35s,border-color .35s}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:99px;border:1px solid rgba(15,30,33,.3);background:none;cursor:pointer;font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;transition:background .35s,color .35s,border-color .35s}
 .chip i{width:8px;height:8px;border-radius:50%;border:1px solid currentColor;transition:background .3s}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--lime);border-color:var(--ink)}
 .chip[aria-pressed="true"] i{background:var(--aqua);border-color:var(--aqua)}
@@ -186,7 +186,7 @@ a,button,label{-webkit-tap-highlight-color:transparent}
   .season__g{grid-template-columns:1fr}
   .yr__inner{position:relative}
 }
-@media (max-width:760px){.yr__months span{font-size:9px;letter-spacing:.02em;padding-left:4px}.yr__lab{left:0}}
+@media (max-width:760px){.yr__months span{font-size:14px;letter-spacing:.02em;padding-left:4px}.yr__lab{left:0}}
 
 /* ============ CONFIGURATOR ============ */
 .cfg__g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,90px);align-items:start}
@@ -204,14 +204,14 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 .opts input:focus-visible+span{outline:2px solid var(--aqua);outline-offset:3px}
 .opts input[type=checkbox]+span::before{content:"";width:9px;height:9px;border-radius:50%;border:1px solid currentColor;transition:background .3s}
 .opts input[type=checkbox]:checked+span::before{background:var(--aqua);border-color:var(--aqua)}
-.opts small{font-family:var(--mono);font-size:10px;letter-spacing:.08em;opacity:.65}
+.opts small{font-family:var(--mono);font-size:14px;letter-spacing:0;opacity:.65}
 .quote{border-top:1px solid var(--on-d);padding-top:20px;margin-top:8px}
 .quote__n{font-family:var(--serif);font-weight:300;font-size:clamp(52px,5.4vw,90px);line-height:.9;letter-spacing:-.03em;white-space:nowrap;margin:12px 0 14px}
 .quote__n span{color:var(--aqua);font-style:italic}
 .quote dl{display:grid;grid-template-columns:1fr auto;margin:0 0 24px}
 .quote dt,.quote dd{margin:0;padding:9px 0;border-bottom:1px solid var(--hair-d);font-size:14px}
 .quote dt{color:var(--mut-d)}
-.quote dd{font-family:var(--mono);font-size:12px;text-align:right}
+.quote dd{font-family:var(--mono);font-size:14.5px;text-align:right}
 .contact{display:none;margin-top:28px}
 .contact.open{display:block;animation:up .8s var(--ease)}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
@@ -220,7 +220,7 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 .fld input,.fld select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--hair-d);padding:10px 0;font-size:16px;border-radius:0}
 .fld select option{background:var(--deep)}
 .fld input:focus,.fld select:focus{outline:none;border-color:var(--aqua)}
-.fld small{display:block;min-height:17px;font-size:12px;line-height:1.3;color:var(--sand);padding-top:4px}
+.fld small{display:block;min-height:17px;font-size:14.5px;line-height:1.3;color:var(--sand);padding-top:4px}
 .fld input,.fld select,.qc__f input,.sent{scroll-margin:96px 0 90px}
 .fld input[aria-invalid="true"]{border-color:var(--sand)}
 .sent{display:none;padding:16px 0;outline:none}
@@ -245,9 +245,9 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 .pj__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair-d)}
 .pj__list li{border-bottom:1px solid var(--hair-d)}
 .pj__list button{width:100%;text-align:left;background:none;border:0;padding:clamp(18px,2.4vw,30px) 0;cursor:pointer;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:baseline}
-.pj__list .n{font-family:var(--mono);font-size:11px;color:var(--mut-d)}
+.pj__list .n{font-family:var(--mono);font-size:14px;color:var(--mut-d)}
 .pj__list .t{font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:-.02em;transition:color .4s,transform .7s var(--ease)}
-.pj__list .m{grid-column:2;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut-d)}
+.pj__list .m{grid-column:2;font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:var(--mut-d)}
 .pj__list button:hover .t,.pj__list button[aria-selected="true"] .t{color:var(--aqua);transform:translateX(10px)}
 .pj__list button[aria-selected="true"] .t{font-style:italic}
 .pj__view{position:relative;aspect-ratio:4/3.2;border-radius:4px;overflow:hidden}
@@ -267,8 +267,8 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 .rq{width:clamp(300px,34vw,520px);flex:none;border-top:1px solid var(--hair-l);padding-top:20px}
 .rq blockquote{margin:0 0 20px;font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,38px);line-height:1.12;letter-spacing:-.015em}
 .rq footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.pill{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;border-radius:99px;padding:4px 9px;opacity:.7}
-.stars{color:#B39463;letter-spacing:3px;font-size:13px}
+.pill{font-family:var(--mono);font-size:12px;letter-spacing:0;text-transform:none;border:1px solid currentColor;border-radius:99px;padding:4px 9px;opacity:.7}
+.stars{color:#B39463;letter-spacing:3px;font-size:14.5px}
 
 /* ============ MAINTENANCE ============ */
 .quote dl dd{text-align:right}.cfg__n{margin:0 0 18px;font-size:13.5px;line-height:1.5;opacity:.75}.plans__b{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px}
@@ -277,11 +277,11 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 .plan::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--aqua);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
 .plan:hover::before{transform:scaleX(1)}
 .plan h3{font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.4vw,56px);line-height:1;margin:0;letter-spacing:-.02em}
-.plan h3 small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-d);margin-top:10px}
+.plan h3 small{display:block;font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:var(--mut-d);margin-top:10px}
 .plan ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
 .plan li{font-size:13.5px;border:1px solid var(--hair-d);border-radius:99px;padding:5px 12px;color:rgba(234,228,216,.85)}
 .plan .pr{font-family:var(--serif);font-size:clamp(26px,2.4vw,38px);white-space:nowrap;text-align:right}
-.plan .pr small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut-d)}
+.plan .pr small{display:block;font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:var(--mut-d)}
 @media (max-width:900px){.plan{grid-template-columns:1fr}.plan .pr{text-align:left}}
 
 /* ============ FAQ ============ */
@@ -319,7 +319,7 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 .fin p{position:relative;max-width:460px;margin:24px auto 34px;color:rgba(234,228,216,.8)}
 .fin__row{position:relative;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .fin__c{position:relative;margin-top:30px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
-.fin__c a{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-decoration:none}
+.fin__c a{font-family:var(--mono);font-size:14.5px;letter-spacing:0;text-decoration:none}
 .fin__c a:hover{color:var(--aqua)}
 
 /* footer */
@@ -339,7 +339,7 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 .hero__tint{mix-blend-mode:color;background:#7EC8C0}
 .hero__dim{mix-blend-mode:multiply;background:#06141A}
 .gl .hero__tint,.gl .hero__dim{display:none}
-.hero__alt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:rgba(234,228,216,.86);padding:6px 0;background:linear-gradient(var(--aqua),var(--aqua)) 0 100%/100% 1px no-repeat;transition:background-size .55s var(--ease),color .3s;display:inline-flex;gap:10px;align-items:center}
+.hero__alt{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;text-decoration:none;color:rgba(234,228,216,.86);padding:6px 0;background:linear-gradient(var(--aqua),var(--aqua)) 0 100%/100% 1px no-repeat;transition:background-size .55s var(--ease),color .3s;display:inline-flex;gap:10px;align-items:center}
 .hero__alt:hover{background-size:0 1px;color:var(--on-d)}
 .hero__alt .ar{transition:transform .5s var(--ease)}.hero__alt:hover .ar{transform:translateX(5px)}
 .hero__cta{align-items:center;gap:18px 26px}
@@ -372,23 +372,23 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 .qc__ch input:checked+span{background:rgba(126,200,192,.14);border-color:var(--aqua)}
 .qc__ch input:checked+span::before{background:var(--aqua);border-color:var(--aqua);box-shadow:0 0 0 4px rgba(126,200,192,.18)}
 .qc__ch input:focus-visible+span{outline:2px solid var(--aqua);outline-offset:2px}
-.qc__g3 .qc__ch span{justify-content:center;text-align:center;padding:7px 6px;font-size:13px}
+.qc__g3 .qc__ch span{justify-content:center;text-align:center;padding:7px 6px;font-size:14.5px}
 .qc__g3 .qc__ch span::before{display:none}
 @media (max-width:350px){.lw{max-width:calc(100vw - 32px);overflow:hidden}#qcGo{padding-inline:18px}*:has(>.map__txt){grid-template-columns:minmax(0,1fr)!important}.chk__row input{min-width:0;width:100%}.quote,.cfg__g>*{min-width:0}}
-.qc__f{display:block;position:relative}.qc__w{grid-column:1/-1}.qc__when{margin:0;font-size:12.5px;opacity:.75}
-.qc__f>span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-d);margin-bottom:2px}
+.qc__f{display:block;position:relative}.qc__w{grid-column:1/-1}.qc__when{margin:0;font-size:14.5px;opacity:.75}
+.qc__f>span{display:block;font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:var(--mut-d);margin-bottom:2px}
 .qc__f>span i{font-style:normal;opacity:.7;text-transform:none;letter-spacing:.04em}
 .qc__f input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(234,228,216,.24);padding:7px 0 6px;font-size:16px;border-radius:0;transition:border-color .3s}
 .qc__f input:focus{outline:none;border-color:var(--aqua)}
 .qc__f input[aria-invalid="true"]{border-color:var(--sand)}
-.qc__f small{display:block;min-height:15px;font-size:11.5px;line-height:1.3;color:var(--sand);padding-top:3px}
+.qc__f small{display:block;min-height:15px;font-size:14.5px;line-height:1.3;color:var(--sand);padding-top:3px}
 .qc__g.f{gap:9px 16px}
 .qc__ft{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
-.qc__back{background:none;border:0;padding:8px 2px;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-d);transition:color .3s}
+.qc__back{background:none;border:0;padding:8px 2px;cursor:pointer;font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:var(--mut-d);transition:color .3s}
 .qc__back:hover{color:var(--on-d)}
 .qc__back[aria-hidden="true"]{visibility:hidden}
 .qc__go{padding:13px 22px}
-.qc__msg{min-height:0;margin:8px 0 0;font-size:12.5px;color:var(--sand)}
+.qc__msg{min-height:0;margin:8px 0 0;font-size:14.5px;color:var(--sand)}
 .qc__msg:empty{display:none}
 .qc .rate{margin-top:12px;padding-top:11px;border-top:1px solid var(--hair-d)}
 .qc__done{outline:none;overflow-wrap:anywhere}
@@ -396,11 +396,11 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 .qc__done h3 em{color:var(--aqua)}
 .qc__done ol{margin:0 0 12px;padding:0;list-style:none;counter-reset:n}
 .qc__done li{counter-increment:n;display:grid;grid-template-columns:26px 1fr;font-size:13.5px;line-height:1.45;padding:6px 0;border-top:1px solid var(--hair-d);color:rgba(234,228,216,.86)}
-.qc__done li::before{content:"0" counter(n);font-family:var(--mono);font-size:10px;color:var(--aqua);padding-top:3px}
-.qc__recap{margin:0 0 12px;font-family:var(--mono);font-size:10px;line-height:1.7;letter-spacing:.1em;text-transform:uppercase;color:rgba(234,228,216,.78)}
+.qc__done li::before{content:"0" counter(n);font-family:var(--mono);font-size:14px;color:var(--aqua);padding-top:3px}
+.qc__recap{margin:0 0 12px;font-family:var(--mono);font-size:14px;line-height:1.7;letter-spacing:0;text-transform:none;color:rgba(234,228,216,.78)}
 .qc__recap span:not(:last-child)::after{content:" · ";color:var(--aqua)}
 .qc.is-done .rate{display:none}
-.qc__demo{margin:0;font-size:12px;line-height:1.5;color:var(--mut-d)}
+.qc__demo{margin:0;font-size:14.5px;line-height:1.5;color:var(--mut-d)}
 .qc__demo a{white-space:nowrap;color:rgba(234,228,216,.85);text-decoration:none;border-bottom:1px solid rgba(234,228,216,.3)}
 .qc__demo a:hover{border-color:var(--aqua);color:var(--on-d)}
 @media (max-height:800px) and (min-width:1025px){
@@ -409,10 +409,10 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 }
 
 /* rating line */
-.rate{display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap;margin:14px 0 0;font-size:12.5px;line-height:1.3;color:var(--mut-d)}
+.rate{display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap;margin:14px 0 0;font-size:14.5px;line-height:1.3;color:var(--mut-d)}
 .rate b{font-variant-numeric:lining-nums;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1;color:var(--on-d)}
-.rate .stars{font-size:11px;letter-spacing:2px}
-.rate .pill{font-size:9px;padding:3px 8px}
+.rate .stars{font-size:14px;letter-spacing:2px}
+.rate .pill{font-size:12px;padding:3px 8px}
 .light .rate{color:var(--mut-l)}.light .rate b{color:var(--ink)}
 .rate--c{justify-content:center}
 
@@ -431,7 +431,7 @@ a,button,label{-webkit-tap-highlight-color:transparent}
 .sw--off i::after{content:"";position:absolute;left:50%;top:2px;bottom:2px;width:1px;background:rgba(234,228,216,.6);transform:rotate(45deg)}
 .lw.cyc .sw[aria-checked="true"]{border-color:rgba(234,228,216,.28)}
 .lw.cyc .sw.cur{border-color:var(--on-d)}
-.lw__cyc{margin-left:6px;display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px;border-radius:99px;border:1px solid rgba(234,228,216,.28);background:none;cursor:pointer;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(234,228,216,.85);transition:border-color .35s,background .35s,color .35s}
+.lw__cyc{margin-left:6px;display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px;border-radius:99px;border:1px solid rgba(234,228,216,.28);background:none;cursor:pointer;font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:rgba(234,228,216,.85);transition:border-color .35s,background .35s,color .35s}
 .lw__cyc i{width:10px;height:10px;border-radius:50%;background:conic-gradient(#7EC8C0,#3F6BE0,#34C88B,#F2A04A,#E8708F,#7EC8C0);opacity:.6;transition:opacity .3s}
 .lw__cyc:hover{border-color:rgba(234,228,216,.6)}
 .lw__cyc[aria-pressed="true"]{background:var(--on-d);color:var(--deep);border-color:var(--on-d)}
@@ -503,10 +503,10 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
 .jd:focus-visible circle:last-child,.jd.on circle:last-child{fill:var(--aqua)}
 .jd.hit circle:first-child{animation:pulse 2.4s var(--ease) infinite}
 @keyframes pulse{0%{transform:scale(.6);fill:rgba(126,200,192,.5)}100%{transform:scale(3);fill:rgba(126,200,192,0)}}
-.map__tip{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 16px));width:max-content;max-width:250px;padding:11px 14px;border-radius:12px;background:var(--lime);color:var(--ink);font-size:13px;line-height:1.35;pointer-events:none;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);opacity:0;transition:opacity .3s,transform .45s var(--ease)}
+.map__tip{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 16px));width:max-content;max-width:250px;padding:11px 14px;border-radius:12px;background:var(--lime);color:var(--ink);font-size:14.5px;line-height:1.35;pointer-events:none;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);opacity:0;transition:opacity .3s,transform .45s var(--ease)}
 .map__tip.on{opacity:1}
 .map__tip b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.05;margin-bottom:3px}
-.map__tip span{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut-l)}
+.map__tip span{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:var(--mut-l)}
 .chk{margin-top:clamp(32px,4vw,52px);border-top:1px solid var(--on-d);padding-top:18px;max-width:460px}
 .chk label{display:block;margin-bottom:10px}
 .chk__row{display:flex;gap:10px;align-items:center}
@@ -538,14 +538,14 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
 .cred li{padding:22px clamp(14px,1.6vw,24px) 20px;border-left:1px solid var(--hair-d)}
 .cred li:first-child{border-left:0}
 .cred b{font-variant-numeric:lining-nums;display:block;font-family:var(--serif);font-weight:300;font-size:clamp(30px,2.6vw,42px);line-height:1;letter-spacing:-.02em;margin-bottom:8px}
-.cred span{font-size:13px;line-height:1.4;color:var(--mut-d);display:block}
+.cred span{font-size:14.5px;line-height:1.4;color:var(--mut-d);display:block}
 .cred__tag{position:relative;margin-top:12px}
 @media (max-width:900px){.cred{grid-template-columns:1fr 1fr}.cred li{border-left:0;border-top:1px solid var(--hair-d)}.cred li:nth-child(even){border-left:1px solid var(--hair-d)}.cred li:nth-child(-n+2){border-top:0}.cred li:last-child{grid-column:1/-1}}
 
 /* sticky call + quote bar (phones) */
 .sbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(4,26,31,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--hair-d);transform:translateY(110%);visibility:hidden;transition:transform .7s var(--ease),visibility 0s .7s}
 .sbar.on{transform:none;visibility:visible;transition:transform .7s var(--ease)}
-.sbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:99px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:transform .2s,background .3s}
+.sbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:99px;font-family:var(--mono);font-size:14.5px;letter-spacing:0;text-transform:none;text-decoration:none;transition:transform .2s,background .3s}
 .sbar a:active{filter:brightness(.85)}
 .sbar__call{flex:.75!important;border:1px solid rgba(234,228,216,.35);color:var(--on-d)}
 .sbar__q{background:var(--aqua);color:var(--deep)}
@@ -582,11 +582,11 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
 @media (max-height:520px){.phm{padding-top:104px;gap:12px}.phm nav{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}}
 @media (prefers-reduced-motion:reduce){.phm,.phm *,.phm::before,.phm::after{transition:none!important}}
 /* the water rises */
-.phm-btn{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.phm-btn{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none}
 .phm{color:var(--on-d)}
 .phm::before{inset:-16vh -30vw 0;background:linear-gradient(#0D3A43,var(--deep) 62%);border-top:1px solid var(--aqua);border-radius:50% 50% 0 0/14vh 14vh 0 0;transform:translateY(104%);transition:transform .7s var(--ease2)}
 .phm.phm-on::before{transform:none}
-.phm__k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-d)}
+.phm__k{font-family:var(--mono);font-size:14px;letter-spacing:0;text-transform:none;color:var(--mut-d)}
 .phm nav a{padding:.06em 0;font:300 58px/1.06 var(--serif);letter-spacing:-.02em;transition:color .3s;font-size:min(clamp(76px,12vw,118px),max(28px,calc((100vh - 270px)/7.20)));font-size:min(clamp(76px,12vw,118px),max(28px,calc((100svh - 270px)/7.20)))}
 .phm nav b{font-weight:300;transition:padding .4s}
 .phm nav a:hover,.phm nav a:active,.phm nav a[aria-current]{color:var(--aqua);font-style:italic}
@@ -596,6 +596,21 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
 
 /* the "want this" link is easy to tap */
 .cbar>a{position:relative}.cbar>a::after{content:"";position:absolute;inset:-15px -14px}
+
+/* ===== real photos, plainer and lighter (Dec 2026) ===== */
+:root{--sec:clamp(64px,7vw,108px);--mut-l:#536160;--mut-d:rgba(234,228,216,.74)}
+#water,#lw,#tint,#dim{display:none!important}
+.light .serif em{color:#2E7F78}
+.serif{line-height:1.02}
+.hero__shade{background:linear-gradient(180deg,rgb(6 35 42/.72),transparent 22%),linear-gradient(0deg,rgb(6 35 42/.9),rgb(6 35 42/.62) 45%,transparent 78%)}
+.hero__sub{color:#EAE4D8}
+#season{z-index:3}.rv{padding-top:20px}
+.w3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.w3 figure,.dig{margin:0}.w3 img{width:100%;height:clamp(250px,27vw,380px);object-fit:cover;display:block;border-radius:4px}.w3 figcaption{font-size:30px;margin-top:14px}.w3x{margin:18px 0 0;color:var(--mut-d)}
+.dig{align-self:start}.dig img{width:100%;height:clamp(240px,37vw,560px);object-fit:cover;display:block;border-radius:4px}.dig figcaption{margin-top:10px}
+.own__crew{display:block!important}
+.bstep{opacity:1;padding:26px 0}
+@media (min-width:901px){.dig{position:sticky;top:100px}}
+@media (max-width:900px){.w3{grid-template-columns:1fr;gap:28px}.bstep{padding:24px 0}.w3 img{height:250px}.hero__shade{background:linear-gradient(180deg,rgb(6 35 42/.6),rgb(6 35 42/.35) 30%,rgb(6 35 42/.9))}}
 </style>
 </head>
 <body>
@@ -634,7 +649,7 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
 <!-- 01 HERO -->
 <section class="hero" id="hero" aria-labelledby="h-hero">
   <div class="hero__stage" id="stage">
-  <img class="hero__img" id="heroImg" src="assets/hero.jpg" srcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" sizes="(max-width:600px) 144vw, (max-width:1000px) 105vw, 112vw" alt="A long pool lit teal at night beside a limestone deck and a curtained cabana with lanterns" fetchpriority="high">
+  <img class="hero__img" id="heroImg" src="assets/hero-pool.webp" srcset="assets/hero-pool-s.webp 800w, assets/hero-pool.webp 2200w" sizes="100vw" alt="Backyard pool with a stone deck, loungers and a covered patio" style="object-position:50% 60%" fetchpriority="high">
   <canvas id="water" aria-hidden="true"></canvas>
   <div class="hero__tint" id="tint" aria-hidden="true"></div><div class="hero__dim" id="dim" aria-hidden="true"></div>
   <div class="hero__shade"></div>
@@ -664,7 +679,7 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
   <div class="qc-wrap" id="quote" data-r="rise" style="--d:.05s">
     <div class="qc" id="qc" style="--p:.333">
       <form id="qf" novalidate aria-labelledby="qcT">
-        <div class="qc__hd mono"><span id="qcT">Free quote · about a minute</span><span><b id="qcN">01</b> / 03</span></div>
+        <div class="qc__hd mono"><span id="qcT">Free quote · about a minute</span><span><b id="qcN">1</b> of 3</span></div>
         <div class="qc__prog" aria-hidden="true"><i></i></div>
         <fieldset class="qc__st on" data-s="0">
           <legend>What are we <em>building?</em></legend>
@@ -710,7 +725,7 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
         </div>
       </form>
       <div class="qc__done" id="qcDone" hidden tabindex="-1">
-        <div class="mono">Request received · 03 / 03</div>
+        <div class="mono">Request received</div>
         <div class="qc__prog" aria-hidden="true" style="--p:1"><i></i></div>
         <h3 id="qcDoneT">Got it.</h3>
         <ol>
@@ -726,12 +741,31 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
   </div>
 </section>
 
+<section class="sec dark" id="work" aria-labelledby="h-work">
+  <div class="wrap">
+    <div class="mono" style="margin-bottom:22px">Recent pools</div>
+    <h2 class="serif h2" id="h-work" data-r="rise" style="margin-bottom:clamp(40px,5vw,80px)">Three yards, ready to swim.</h2>
+    <div class="w3"><figure><img src="assets/work-manotick.webp" srcset="assets/work-manotick-s.webp 800w, assets/work-manotick.webp 1300w" sizes="(max-width:900px) 92vw, 31vw" alt="Rectangular pool on a lawn in front of a timber house" style="object-position:50% 80%" loading="lazy"><figcaption class="serif">Manotick</figcaption></figure><figure><img src="assets/work-kanata.webp" srcset="assets/work-kanata-s.webp 800w, assets/work-kanata.webp 1300w" sizes="(max-width:900px) 92vw, 31vw" alt="Curved pool with steps behind a white house" style="object-position:50% 60%" loading="lazy"><figcaption class="serif">Kanata</figcaption></figure><figure><img src="assets/work-rockcliffe.webp" srcset="assets/work-rockcliffe-s.webp 800w, assets/work-rockcliffe.webp 1300w" sizes="(max-width:900px) 92vw, 31vw" alt="Bright blue pool with a stone wall behind it" style="object-position:50% 60%" loading="lazy"><figcaption class="serif">Rockcliffe Park</figcaption></figure></div>
+    <p class="w3x">Example projects</p>
+    <div class="ba__head">
+      <div><div class="mono" style="margin-bottom:14px">Before / after</div><h3 class="serif" data-r="rise">The Kanata yard, <em>one summer</em> apart.</h3></div>
+      <p class="mono">Drag to compare</p>
+    </div>
+    <div class="ba" id="ba" data-r="photo">
+      <div class="ph ba__after"><span class="ph__cap">Photo · project-kanata.jpg</span><img src="assets/project-kanata.jpg" srcset="assets/m/project-kanata-640.jpg 640w, assets/m/project-kanata-960.jpg 960w, assets/m/project-kanata-1400.jpg 1400w, assets/project-kanata.jpg 1800w" sizes="(max-width:600px) 74vw, (max-width:1000px) 93vw, 92vw" alt="After: the finished lap pool in the same Kanata backyard at dusk" loading="lazy" onerror="this.remove()"></div>
+      <div class="ph ba__before"><span class="ph__cap">Photo · before.jpg</span><img src="assets/before.jpg" srcset="assets/m/before-640.jpg 640w, assets/m/before-960.jpg 960w, assets/m/before-1400.jpg 1400w, assets/before.jpg 1800w" sizes="(max-width:600px) 74vw, (max-width:1000px) 93vw, 92vw" alt="Before: the Kanata backyard as a plain lawn, before the dig" loading="lazy" onerror="this.remove()"></div>
+      <span class="ba__lab ba__lab--b mono" aria-hidden="true">Before</span><span class="ba__lab ba__lab--a mono" aria-hidden="true">After</span>
+      <div class="ba__h" id="baH" role="slider" tabindex="0" aria-label="Before and after comparison of the Kanata yard" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Showing 50% before, 50% after"><i></i></div>
+    </div>
+  </div>
+</section>
+
 <!-- 02 SEASON -->
 <section class="sec light" id="season" aria-labelledby="h-season">
   <div class="wrap">
     <div class="season__g">
       <div>
-        <div class="mono" style="margin-bottom:22px">02 · The Ottawa season</div>
+        <div class="mono" style="margin-bottom:22px">The Ottawa season</div>
         <h2 class="serif h2" id="h-season" data-r="rise">Ten weeks of summer. <em>Twenty-two</em> of swimming.</h2>
       </div>
       <p data-r="rise" style="--d:.1s">An unheated pool here is warm enough from about late June to the end of August. A heat pump stretches that into May and September. An automatic cover holds the heat overnight and buys you October.</p>
@@ -757,7 +791,7 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
 <!-- 03 CONFIGURATOR -->
 <section class="sec dark" id="design" aria-labelledby="h-design">
   <div class="wrap">
-    <div class="mono" style="margin-bottom:22px">03 · Pool configurator</div>
+    <div class="mono" style="margin-bottom:22px">Pool configurator</div>
     <h2 class="serif h2" id="h-design" data-r="rise" style="margin-bottom:clamp(40px,5vw,80px);max-width:900px">Draw it here. <em>Swim</em> in it in July.</h2>
     <div class="cfg__g">
       <div class="cfg__stage">
@@ -786,18 +820,18 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
       </div>
       <div>
         <form id="cfgForm" onsubmit="return false">
-          <div class="ctl"><span class="mono">01 · Shape</span><div class="opts">
+          <div class="ctl"><span class="mono">Shape</span><div class="opts">
             <label><input type="radio" name="shape" value="rect" checked><span>Rectangle</span></label>
             <label><input type="radio" name="shape" value="l"><span>L-shape</span></label>
             <label><input type="radio" name="shape" value="free"><span>Freeform</span></label>
             <label><input type="radio" name="shape" value="plunge"><span>Plunge</span></label>
           </div></div>
-          <div class="ctl"><span class="mono">02 · Size</span><div class="opts">
+          <div class="ctl"><span class="mono">Size</span><div class="opts">
             <label><input type="radio" name="size" value="0"><span>Compact</span></label>
             <label><input type="radio" name="size" value="1" checked><span>Classic</span></label>
             <label><input type="radio" name="size" value="2"><span>Grand</span></label>
           </div></div>
-          <div class="ctl"><span class="mono">03 · Add-ons</span><div class="opts">
+          <div class="ctl"><span class="mono">Add-ons</span><div class="opts">
             <label><input type="checkbox" name="add" value="heat" checked><span>Heat pump</span></label>
             <label><input type="checkbox" name="add" value="cover"><span>Automatic cover</span></label>
             <label><input type="checkbox" name="add" value="spa"><span>Attached spa</span></label>
@@ -836,31 +870,15 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
 <!-- 04 BUILD TIMELINE -->
 <section class="sec light" id="build" aria-labelledby="h-build">
   <div class="wrap">
-    <div class="mono" style="margin-bottom:22px">04 · How it's built</div>
+    <div class="mono" style="margin-bottom:22px">How it's built</div>
     <h2 class="serif h2" id="h-build" data-r="rise" style="margin-bottom:clamp(40px,5vw,80px)">Dig to <em>first swim</em>, in five steps.</h2>
     <div class="build__g">
-      <div class="build__fig">
-        <svg viewBox="0 0 640 380" id="xsec" aria-label="Cross-section of a pool being built" role="img">
-          <defs>
-            <pattern id="soil" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#D6CCB9"/><circle cx="3" cy="4" r="1" fill="#B9AC94"/><circle cx="10" cy="10" r="1.2" fill="#B9AC94"/></pattern>
-            <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EC8C0"/><stop offset="1" stop-color="#2D817D"/></linearGradient>
-            <clipPath id="shellClip"><path d="M96 120 H544 V150 L500 300 H140 L96 150 Z"/></clipPath>
-          </defs>
-          <rect x="0" y="120" width="640" height="260" fill="url(#soil)"/>
-          <line x1="0" y1="120" x2="640" y2="120" stroke="#0F1E21" stroke-width="1"/>
-          <path id="xDig" d="M80 120 V156 L130 316 H510 L560 156 V120" fill="#EAE4D8" stroke="#0F1E21" stroke-width="1.2" stroke-dasharray="900" stroke-dashoffset="900"/>
-          <g id="xSteel" opacity="0" stroke="#8B5E3C" stroke-width="1"></g>
-          <path id="xShell" d="M88 120 V153 L136 308 H504 L552 153 V120 H544 V150 L500 300 H140 L96 150 V120 Z" fill="#9FA6A3" opacity="0"/>
-          <g id="xWater" clip-path="url(#shellClip)"><rect id="xWaterR" x="90" y="300" width="460" height="200" fill="url(#wl)"/><path id="xWave" fill="none" stroke="#EAF7F5" stroke-width="1.5"/></g>
-          <g id="xCoping" opacity="0"><rect x="72" y="110" width="40" height="12" fill="#EFE8DA" stroke="#0F1E21" stroke-width=".8"/><rect x="528" y="110" width="40" height="12" fill="#EFE8DA" stroke="#0F1E21" stroke-width=".8"/><rect x="20" y="114" width="52" height="7" fill="#C9BFAE"/><rect x="568" y="114" width="52" height="7" fill="#C9BFAE"/></g>
-          <g font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4" fill="#5E6B6A"><text x="20" y="104" id="xLab">FIG. 04 · SECTION · WEEK 1</text><text x="620" y="104" text-anchor="end" id="xDepth">DEPTH 1.2 → 2.4 M</text></g>
-        </svg>
-      </div>
+      <figure class="dig"><img src="assets/dig-day.webp" srcset="assets/dig-day-s.webp 800w, assets/dig-day.webp 1500w" sizes="(max-width:900px) 92vw, 46vw" alt="Yellow excavator working on a mound of soil" style="object-position:50% 50%" loading="lazy"><figcaption>Dig day</figcaption></figure>
       <ol class="bsteps" id="bsteps">
         <li class="bstep"><span class="mono">Week 1 · Dig</span><h3 class="serif">The hole, and the frost line.</h3><p>Locates, permits, then excavation. We go below the frost line for the equipment pad and haul the soil away, not into your gardens.</p></li>
         <li class="bstep"><span class="mono">Week 2 · Steel</span><h3 class="serif">A cage of rebar.</h3><p>Steel tied on a tight grid, plumbing and light niches set in place, and a City inspection before anything gets covered.</p></li>
-        <li class="bstep"><span class="mono">Week 3 · Shell</span><h3 class="serif">Shotcrete or liner.</h3><p>Concrete sprayed and cured for a shell that lasts, or a steel-wall liner pool when budget matters more. Both built for −30°C winters.</p><div class="bstep__fr" data-r="photo"><img class="bstep__ph" src="assets/crew-shotcrete.jpg" srcset="assets/m/crew-shotcrete-640.jpg 640w, assets/m/crew-shotcrete-960.jpg 960w, assets/m/crew-shotcrete-1400.jpg 1400w, assets/crew-shotcrete.jpg 1800w" sizes="(max-width:600px) 65vw, (max-width:1000px) 51vw, 33vw" alt="A crew spraying shotcrete over a rebar cage inside an excavated backyard pool" loading="lazy" onerror="this.parentNode.remove()"></div></li>
-        <li class="bstep"><span class="mono">Weeks 4–6 · Coping &amp; deck</span><h3 class="serif">The edge you'll sit on.</h3><p>Natural stone coping, then the interlock deck, set on a compacted base so it doesn't heave after the first thaw.</p><div class="bstep__fr" data-r="photo"><img class="bstep__ph" src="assets/crew-coping.jpg" srcset="assets/m/crew-coping-640.jpg 640w, assets/m/crew-coping-960.jpg 960w, assets/m/crew-coping-1400.jpg 1400w, assets/crew-coping.jpg 1800w" sizes="(max-width:600px) 65vw, (max-width:1000px) 83vw, 32vw" alt="Two builders setting limestone coping stones along the edge of a new concrete pool shell" loading="lazy" onerror="this.parentNode.remove()"></div></li>
+        <li class="bstep"><span class="mono">Week 3 · Shell</span><h3 class="serif">Shotcrete or liner.</h3><p>Concrete sprayed and cured for a shell that lasts, or a steel-wall liner pool when budget matters more. Both built for −30°C winters.</p></li>
+        <li class="bstep"><span class="mono">Weeks 4–6 · Coping &amp; deck</span><h3 class="serif">The edge you'll sit on.</h3><p>Natural stone coping, then the interlock deck, set on a compacted base so it doesn't heave after the first thaw.</p></li>
         <li class="bstep"><span class="mono">Weeks 7–8 · Water</span><h3 class="serif">Fill, balance, swim.</h3><p>We bring the water in by truck if you're on a well, balance it, start the equipment and walk you through every valve. Then you swim.</p></li>
       </ol>
     </div>
@@ -868,39 +886,12 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
 </section>
 
 <!-- 05 PROJECTS -->
-<section class="sec dark" id="work" aria-labelledby="h-work">
-  <div class="wrap">
-    <div class="mono" style="margin-bottom:22px">05 · Recent pools</div>
-    <h2 class="serif h2" id="h-work" data-r="rise" style="margin-bottom:clamp(40px,5vw,80px)">Three yards, <em>three</em> kinds of quiet.</h2>
-    <div class="pj__g">
-      <ul class="pj__list" id="pjList" role="tablist" aria-label="Projects">
-        <li><button role="tab" aria-selected="true" data-i="0"><span class="n">01</span><span class="t">The Kanata lap pool</span><span class="m">Rectangle · 14 × 40 ft · heat pump, auto cover · about $115k</span></button><div class="ph pj__mob" data-r="photo"><span class="ph__cap">Photo · project-kanata.jpg</span><img src="assets/project-kanata.jpg" srcset="assets/m/project-kanata-640.jpg 640w, assets/m/project-kanata-960.jpg 960w, assets/m/project-kanata-1400.jpg 1400w, assets/project-kanata.jpg 1800w" sizes="(max-width:600px) 74vw, (max-width:1000px) 93vw, 92vw" alt="Long rectangular lap pool in a Kanata backyard at dusk" loading="lazy" onerror="this.remove()"></div></li>
-        <li><button role="tab" aria-selected="false" data-i="1"><span class="n">02</span><span class="t">A Greely freeform</span><span class="m">Freeform · attached spa · natural stone · about $165k</span></button><div class="ph pj__mob" data-r="photo"><span class="ph__cap">Photo · project-greely.jpg</span><img src="assets/project-greely.jpg" srcset="assets/m/project-greely-640.jpg 640w, assets/m/project-greely-960.jpg 960w, assets/m/project-greely-1400.jpg 1400w, assets/project-greely.jpg 1800w" sizes="(max-width:600px) 65vw, (max-width:1000px) 83vw, 52vw" alt="Freeform pool with attached spa surrounded by natural stone in Greely" loading="lazy" onerror="this.remove()"></div></li>
-        <li><button role="tab" aria-selected="false" data-i="2"><span class="n">03</span><span class="t">Rockcliffe plunge</span><span class="m">Plunge · 10 × 16 ft · in a heritage garden · about $58k</span></button><div class="ph pj__mob" data-r="photo"><span class="ph__cap">Photo · project-rockcliffe.jpg</span><img src="assets/project-rockcliffe.jpg" srcset="assets/m/project-rockcliffe-640.jpg 640w, assets/m/project-rockcliffe-960.jpg 960w, assets/m/project-rockcliffe-1400.jpg 1400w, assets/project-rockcliffe.jpg 1800w" sizes="(max-width:600px) 65vw, (max-width:1000px) 83vw, 52vw" alt="Small plunge pool in a walled heritage garden in Rockcliffe Park" loading="lazy" onerror="this.remove()"></div></li>
-      </ul>
-      <div class="pj__view" id="pjView" data-r="blur">
-        <div class="ph on"><span class="ph__cap">Photo · project-kanata.jpg</span><img src="assets/project-kanata.jpg" srcset="assets/m/project-kanata-640.jpg 640w, assets/m/project-kanata-960.jpg 960w, assets/m/project-kanata-1400.jpg 1400w, assets/project-kanata.jpg 1800w" sizes="(max-width:600px) 74vw, (max-width:1000px) 93vw, 92vw" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div class="ph"><span class="ph__cap">Photo · project-greely.jpg</span><img src="assets/project-greely.jpg" srcset="assets/m/project-greely-640.jpg 640w, assets/m/project-greely-960.jpg 960w, assets/m/project-greely-1400.jpg 1400w, assets/project-greely.jpg 1800w" sizes="(max-width:600px) 65vw, (max-width:1000px) 83vw, 52vw" alt="" loading="lazy" onerror="this.remove()"></div>
-        <div class="ph"><span class="ph__cap">Photo · project-rockcliffe.jpg</span><img src="assets/project-rockcliffe.jpg" srcset="assets/m/project-rockcliffe-640.jpg 640w, assets/m/project-rockcliffe-960.jpg 960w, assets/m/project-rockcliffe-1400.jpg 1400w, assets/project-rockcliffe.jpg 1800w" sizes="(max-width:600px) 65vw, (max-width:1000px) 83vw, 52vw" alt="" loading="lazy" onerror="this.remove()"></div>
-      </div>
-    </div>
-    <div class="ba__head">
-      <div><div class="mono" style="margin-bottom:14px">Before / after</div><h3 class="serif" data-r="rise">The Kanata yard, <em>one summer</em> apart.</h3></div>
-      <p class="mono">Drag to compare</p>
-    </div>
-    <div class="ba" id="ba" data-r="photo">
-      <div class="ph ba__after"><span class="ph__cap">Photo · project-kanata.jpg</span><img src="assets/project-kanata.jpg" srcset="assets/m/project-kanata-640.jpg 640w, assets/m/project-kanata-960.jpg 960w, assets/m/project-kanata-1400.jpg 1400w, assets/project-kanata.jpg 1800w" sizes="(max-width:600px) 74vw, (max-width:1000px) 93vw, 92vw" alt="After: the finished lap pool in the same Kanata backyard at dusk" loading="lazy" onerror="this.remove()"></div>
-      <div class="ph ba__before"><span class="ph__cap">Photo · before.jpg</span><img src="assets/before.jpg" srcset="assets/m/before-640.jpg 640w, assets/m/before-960.jpg 960w, assets/m/before-1400.jpg 1400w, assets/before.jpg 1800w" sizes="(max-width:600px) 74vw, (max-width:1000px) 93vw, 92vw" alt="Before: the Kanata backyard as a plain lawn, before the dig" loading="lazy" onerror="this.remove()"></div>
-      <span class="ba__lab ba__lab--b mono" aria-hidden="true">Before</span><span class="ba__lab ba__lab--a mono" aria-hidden="true">After</span>
-      <div class="ba__h" id="baH" role="slider" tabindex="0" aria-label="Before and after comparison of the Kanata yard" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Showing 50% before, 50% after"><i></i></div>
-    </div>
-  </div>
-</section>
+
 
 <!-- 06 REVIEWS -->
 <section class="sec light rv" aria-labelledby="h-rv">
   <div class="wrap rv__head">
-    <div><div class="mono" style="margin-bottom:22px">06 · From the deck chairs</div><h2 class="serif h2" id="h-rv" data-r="rise">Said <em>poolside.</em></h2></div>
+    <div><div class="mono" style="margin-bottom:22px">From the deck chairs</div><h2 class="serif h2" id="h-rv" data-r="rise">Said <em>poolside.</em></h2></div>
     <p class="mono" style="max-width:300px;line-height:1.8">Example reviews, written as placeholders for this concept.</p>
   </div>
   <div class="mq" id="mq">
@@ -916,7 +907,7 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
 <!-- 07 MAINTENANCE -->
 <section class="sec dark" id="care" aria-labelledby="h-care">
   <div class="wrap">
-    <div class="mono" style="margin-bottom:22px">07 · Care, liners and repairs</div>
+    <div class="mono" style="margin-bottom:22px">Care, liners and repairs</div>
     <h2 class="serif h2" id="h-care" data-r="rise" style="margin-bottom:clamp(40px,5vw,80px)">You swim. <em>We</em> keep the water.</h2>
     <div class="plans">
       <div class="plan" data-r="rise"><h3>Open &amp; close<small>Spring and fall</small></h3><ul><li>Spring opening</li><li>Water balance</li><li>Equipment start-up</li><li>Fall winterizing</li><li>Blow out lines</li><li>Cover on</li></ul><div class="pr">$950 – $1,300<small>per year</small></div></div>
@@ -933,7 +924,7 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
 <!-- 08 FAQ -->
 <section class="sec light" aria-labelledby="h-faq">
   <div class="wrap faq__g">
-    <div><div class="mono" style="margin-bottom:22px">08 · Questions</div><h2 class="serif h2" id="h-faq" data-r="rise">Before you <em>dig.</em></h2></div>
+    <div><div class="mono" style="margin-bottom:22px">Questions</div><h2 class="serif h2" id="h-faq" data-r="rise">Before you <em>dig.</em></h2></div>
     <div id="faq">
       <div class="qa"><button aria-expanded="false">How do you winterize a pool in Ottawa?<i></i></button><div class="qa__a"><div><p>We lower the water below the skimmers, blow out and plug every line, add winter chemistry, drain the heater and pump, and put the safety cover on. Done right, nothing freezes and cracks at −30°C.</p></div></div></div>
       <div class="qa"><button aria-expanded="false">Do I need a permit?<i></i></button><div class="qa__a"><div><p>Yes. Ottawa requires a pool enclosure permit, and the fence and gates must meet the bylaw before the pool is filled. We prepare the drawings, apply, and book the inspection for you.</p></div></div></div>
@@ -958,7 +949,7 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
 <section class="sec dark mapsec" id="area" aria-labelledby="h-area">
   <div class="wrap map__g">
     <div class="map__txt">
-      <div class="mono" style="margin-bottom:22px">09 · Where we build</div>
+      <div class="mono" style="margin-bottom:22px">Where we build</div>
       <h2 class="serif h2" id="h-area" data-r="rise" style="font-size:clamp(44px,4.8vw,84px)">Ottawa and the <em>green</em> edges of it.</h2>
       <p data-r="rise" style="--d:.1s">Every dot is a pool we built or rebuilt in the last two seasons. Hover or tap one to see what went in.</p>
       <form class="chk" id="chk" novalidate>
@@ -1013,14 +1004,14 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
 <!-- 10 OWNER -->
 <section class="sec light own" id="owner" aria-labelledby="h-own">
   <div class="wrap own__g">
-    <figure class="ph own__pic" data-r="photo" style="margin:0"><span class="ph__cap">Photo · owner.jpg</span><img src="assets/owner.jpg" srcset="assets/m/owner-640.jpg 640w, assets/m/owner-960.jpg 960w, assets/owner.jpg 1120w" sizes="(max-width:600px) 65vw, (max-width:1000px) 83vw, 39vw" alt="Elise R., owner of Stillwater Pools, by the edge of a finished pool" loading="lazy" onerror="this.remove()"></figure>
+    <figure class="ph own__pic" data-r="photo" style="margin:0"><span class="ph__cap">Photo · owner.jpg</span><img src="assets/owner-pool.webp" srcset="assets/owner-pool-s.webp 800w, assets/owner-pool.webp 1400w" sizes="(max-width:900px) 88vw, 40vw" alt="A finished pool beside a modern house" style="object-position:50% 60%" loading="lazy"></figure>
     <div class="own__txt">
-      <div class="mono">10 · Who walks your yard</div>
+      <div class="mono">Who walks your yard</div>
       <h2 class="serif h2" id="h-own" data-r="rise">I'll be there for the <em>first swim.</em></h2>
       <blockquote class="own__note" data-r="rise" style="--d:.1s"><p style="margin:0">“I built pools for other companies for twelve summers before starting Stillwater. I still walk every yard myself before we draw a line, because in Ottawa the sun, the slope and a 1.5-metre frost line decide more than the shape does. When the water goes in, I'm usually the one testing it.”</p></blockquote>
       <p class="own__sig"><span class="serif">Elise R.</span><span class="mono">Owner &amp; lead designer</span><span class="pill">Example</span></p>
       <div class="own__crew">
-        <div class="ph own__crewpic" data-r="photo" style="--d:.15s"><span class="ph__cap">Photo · crew-coping.jpg</span><img src="assets/crew-coping.jpg" srcset="assets/m/crew-coping-640.jpg 640w, assets/m/crew-coping-960.jpg 960w, assets/m/crew-coping-1400.jpg 1400w, assets/crew-coping.jpg 1800w" sizes="(max-width:600px) 65vw, (max-width:1000px) 83vw, 32vw" alt="Two Stillwater builders setting limestone coping on a new pool" loading="lazy" onerror="this.remove()"></div>
+        
         <p><span class="mono">The crew</span>Six builders in two crews, all on our own payroll. The people who set your coping in June are the people who open your pool next May. <span class="pill">Example</span></p>
       </div>
     </div>
@@ -1031,7 +1022,7 @@ main>section::after{content:"";position:absolute;inset:0;border-radius:inherit;b
 <section class="dark fin" aria-labelledby="h-fin">
   <div class="fin__rings" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
-    <div class="mono" style="position:relative;margin-bottom:26px">11 · Next summer starts now</div>
+    <div class="mono" style="position:relative;margin-bottom:26px">Next summer starts now</div>
     <h2 class="serif" id="h-fin"><span class="ln"><span>Let's walk</span></span><span class="ln" style="--d:.1s"><span>the <em>yard.</em></span></span></h2>
     <p>A designer comes over, measures, looks at the sun and the slope, and leaves you with a drawing and a real number.</p>
     <div class="fin__row"><a class="btn" href="#quote" data-quote>Get a free quote <span class="ar">→</span></a><a class="btn btn--line" href="#design">Draw your pool</a></div>
@@ -1153,7 +1144,7 @@ var FS=[
 ' col=mix(vec3(.024,.137,.165),col,rv);',
 ' gl_FragColor=vec4(col,1.);}'
 ].join('\n');
-function initGL(){
+function initGL(){return false;
   if(RM)return false;
   try{gl=cv.getContext('webgl',{antialias:false,alpha:false,premultipliedAlpha:false})}catch(e){gl=null}
   if(!gl)return false;
@@ -1288,23 +1279,6 @@ function ctPhone(){return fErr(ctP,phoneMsg(ctP.value))}
 ctF.addEventListener('focusin',function(){$('.cfg__g').classList.add('booking')});
 ctF.addEventListener('submit',function(e){e.preventDefault();var ok=[ctName(),ctPhone()];if(ok.indexOf(false)>-1){(ok[0]?ctP:ctN).focus();return}ctF.style.display='none';$('#sent').classList.add('on');$('#sbar').classList.add('done');$('#sent').focus()});
 
-/* ---------- build cross-section ---------- */
-var steel=$('#xSteel');for(var sx=120;sx<=520;sx+=20)steel.appendChild(mk('line',{x1:sx,y1:sx<150||sx>490?140:150,x2:sx,y2:300}));for(var sy=150;sy<=296;sy+=18)steel.appendChild(mk('line',{x1:100+(sy-150)*.28,y1:sy,x2:540-(sy-150)*.28,y2:sy}));
-var bsteps=$$('.bstep'),xP=0,build=$('#build');
-function drawX(p){ // p: 0..5
-  var dig=clamp(p,0,1),st=clamp(p-1,0,1),shell=clamp(p-2,0,1),cop=clamp(p-3,0,1),wat=clamp(p-4,0,1);
-  $('#xDig').setAttribute('stroke-dashoffset',(900*(1-dig)).toFixed(1));steel.setAttribute('opacity',(st*(1-shell)).toFixed(3));$('#xShell').setAttribute('opacity',shell.toFixed(3));$('#xCoping').setAttribute('opacity',cop.toFixed(3));
-  var wy=300-wat*170;$('#xWaterR').setAttribute('y',wy.toFixed(1));var wd='M90 '+wy.toFixed(1);for(var x=90;x<=550;x+=10)wd+='L'+x+' '+(wy+Math.sin(x*.05+performance.now()*.002)*2.2*wat).toFixed(1);$('#xWave').setAttribute('d',wat>0?wd:'');
-  var wk=['1','2','3','4–6','7–8'][Math.min(4,Math.floor(p))];$('#xLab').textContent='FIG. 04 · SECTION · WEEK '+wk;
-  }
-// progress comes from the step at reading height, so uneven step heights stay in sync
-function readX(vh){var line=vh*(DESK.matches?.62:.78),p=0,on=0;bsteps.forEach(function(b,i){var r=b.getBoundingClientRect();if(line>=r.top){on=i;p=i+clamp((line-r.top)/(r.height*.7),0,1)}});bsteps.forEach(function(b,i){b.classList.toggle('on',i===on)});return p}
-
-/* ---------- projects ---------- */
-var pjBtns=$$('#pjList button'),pjPh=$$('#pjView .ph'),pjI=0;
-function showPj(i){if(i===pjI)return;pjPh.forEach(function(p,j){p.classList.remove('was');if(j===pjI)p.classList.add('was');p.classList.toggle('on',j===i)});pjBtns.forEach(function(b,j){b.setAttribute('aria-selected',j===i)});pjI=i}
-pjBtns.forEach(function(b,i){b.addEventListener('click',function(){showPj(i)});b.addEventListener('pointerenter',function(){if(DESK.matches)showPj(i)});b.addEventListener('focus',function(){showPj(i)})});
-
 /* ---------- reviews marquee: speed follows scroll ---------- */
 var mq=$('#mq'),set=$('.mq__set',mq);mq.appendChild(set.cloneNode(true));$$('.mq__set',mq)[1].setAttribute('aria-hidden','true');
 var mqW=0,mqX=0,mqV=0,mqHover=false,mqOn=false;mq.addEventListener('pointerenter',function(){mqHover=true});mq.addEventListener('pointerleave',function(){mqHover=false});
@@ -1350,7 +1324,7 @@ tintPoly();window.addEventListener('resize',tintPoly);imgReady.then(tintPoly);
 var qcEl=$('#qc'),qf=$('#qf'),qSt=$$('.qc__st',qf),qStep=0,qDone=false,qBack=$('#qcBack'),qMsg=$('#qcMsg');
 var Q_HINT=['Pick the one that fits best. You can change it on the call.','Pick a yard size and a rough timeline.'];
 function qShow(i,focus){qStep=i;qSt.forEach(function(s,j){s.hidden=j!==i;s.classList.toggle('on',j===i)});
-  $('#qcN').textContent='0'+(i+1);qcEl.style.setProperty('--p',((i+1)/3).toFixed(3));
+  $('#qcN').textContent=i+1;qcEl.style.setProperty('--p',((i+1)/3).toFixed(3));
   qBack.setAttribute('aria-hidden',i===0);qBack.tabIndex=i===0?-1:0;
   $('#qcGoT').textContent=i<2?'Continue':'Send my request';qMsg.textContent='';qAt=performance.now();qUsed=false;
   if(focus)qFocus()}
@@ -1471,14 +1445,11 @@ function frame(now){var dt=Math.min((now-last)/1000,1/30);last=now;if(lenis)leni
   stepLight(dt);
   if(gl&&heroOn)renderGL(dt);
   handoff(vh);sbarTick();
-  // build section progress
-  var br=build.getBoundingClientRect();if(br.top<vh&&br.bottom>0){var bp=readX(vh);xP=RM?bp:lerp(xP,bp,1-Math.exp(-dt*5));drawX(xP)}
   // marquee
   if(mqOn&&!RM){var target=(mqHover?.0:38)+Math.min(Math.abs(sv)*.35,420);mqV=lerp(mqV,target,1-Math.exp(-dt*3.7));mqX-=mqV*dt;if(!mqW)mqW=set.getBoundingClientRect().width;if(-mqX>=mqW)mqX+=mqW;mq.style.transform='translate3d('+mqX.toFixed(2)+'px,0,0)'}
   requestAnimationFrame(frame)}
 window.addEventListener('resize',function(){clearTimeout(frame.t);frame.t=setTimeout(function(){sizeGL();mqW=0},150)});
 imgReady.then(function(){if(heroImg.naturalWidth){initGL();if(started&&gl)reveal.x=reveal.t=1}});
-if(RM)drawX(0);
 requestAnimationFrame(frame);
 })();
 </script>

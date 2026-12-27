@@ -18,14 +18,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/hero.jpg" imagesrcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" imagesizes="(max-width:600px) 144vw, (max-width:1000px) 105vw, 94vw">
-<link rel="stylesheet" id="fontCss" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap"><style>.pre{display:none!important}.h-photo{clip-path:none!important}.ln>span,.qc{transform:none!important}.qc,.hero-fade{opacity:1!important}</style></noscript>
+<link rel="stylesheet" id="fontCss" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300..600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300..600&display=swap"><style>.pre{display:none!important}.h-photo{clip-path:none!important}.ln>span,.qc{transform:none!important}.qc,.hero-fade{opacity:1!important}</style></noscript>
 <style>
 :root{
   --page:#F1EDE3; --ink:#1E241B; --muted:#6F7468; --moss:#2F3B2A; --fern:#7E9B5A;
   --hair:rgba(30,36,27,.14); --deep:#141A12;
   --ease:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.76,0,.24,1);
-  --disp:"Instrument Serif",Georgia,serif; --text:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --disp:"Instrument Serif",Georgia,serif; --text:"Inter",system-ui,sans-serif; --mono:"Inter",system-ui,sans-serif;
   --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:112px; --s7:168px;
   --pad:clamp(20px,3.2vw,56px);
 }
@@ -39,20 +39,20 @@ a{color:inherit}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--fern);outline-offset:3px;border-radius:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mono{font:500 11px/1.45 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.mono{font:500 14.5px/1.45 var(--mono);letter-spacing:0;text-transform:none}
 .wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
 
 /* concept bar */
 .cbar{height:34px;background:#0D0C0B;color:#EDE6DA;font:400 12px/1 "Inter",sans-serif;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);position:relative;z-index:60}
 .cbar p{margin:0;display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cdot{width:6px;height:6px;border-radius:50%;background:#C9A25B;flex:none}
-.ctag{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#C9A25B}
+.ctag{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:0;text-transform:none;color:#C9A25B}
 .cbar a{text-decoration:none;white-space:nowrap;opacity:.9}
 .cbar a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .cshort{display:none}
 @media (max-width:1000px){.cfull{display:none}.cshort{display:inline}}
 @media (max-width:720px){.cbar{padding:0 14px;gap:10px}.cbar p{gap:8px}.ctag{letter-spacing:.1em}}
-@media (max-width:380px){.cbar{font-size:11px;padding:0 10px;gap:8px}.cbar p{gap:6px}.ctag{font-size:10px;letter-spacing:.06em}}
+@media (max-width:380px){.cbar{font-size:11px;padding:0 10px;gap:8px}.cbar p{gap:6px}.ctag{font-size:12px;letter-spacing:.06em}}
 
 /* preloader */
 .pre{position:fixed;inset:0;z-index:100;background:var(--moss);display:grid;place-items:center;color:#E7E9D8;pointer-events:none;transition:transform .6s var(--ease-io)}
@@ -85,7 +85,7 @@ button,input{font:inherit;color:inherit}
 .btn .ar{transition:transform .5s var(--ease)}
 .btn:hover .ar{transform:translateX(4px)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.menu-btn{display:none;background:none;border:0;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:12px 0}
+.menu-btn{display:none;background:none;border:0;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;cursor:pointer;padding:12px 0}
 .curtain{position:fixed;inset:0;z-index:80;color:#EEF0E2;visibility:hidden;padding:90px var(--pad) var(--pad);display:flex;flex-direction:column;justify-content:space-between}
 .curtain.open{visibility:visible}
 /* only the colour is clipped while it opens: a clipped menu can't be pressed until the animation ends */
@@ -113,7 +113,7 @@ h1 em{color:var(--fern)}
 .h-foot{display:grid;gap:26px}
 .h-foot p{margin:0;max-width:38ch;color:#454B40}
 .h-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.tel{font:500 12px/1 var(--mono);letter-spacing:.12em;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
+.tel{font:500 14.5px/1 var(--mono);letter-spacing:0;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
 .h-right{display:grid;grid-template-rows:1fr auto;gap:12px;min-height:0}
 .h-photo{position:relative;overflow:hidden;background:radial-gradient(70% 60% at 70% 40%,#3E4A2E 0,#1C2416 55%,#0E120B 100%);clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease-io);min-height:420px}
 .loaded .h-photo{clip-path:inset(0)}
@@ -147,7 +147,7 @@ h3{margin:0;font:400 clamp(26px,2.4vw,38px)/1.05 var(--disp);letter-spacing:-.01
 .s-top{display:flex;justify-content:space-between;align-items:end;gap:24px}
 .s-top h2{font-size:clamp(34px,3.6vw,60px)}
 .s-tabs{display:flex;gap:6px}
-.s-tabs button{background:none;border:1px solid var(--hair);border-radius:999px;padding:8px 14px;cursor:pointer;font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:all .4s var(--ease)}
+.s-tabs button{background:none;border:1px solid var(--hair);border-radius:999px;padding:8px 14px;cursor:pointer;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted);transition:all .4s var(--ease)}
 .s-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--page);border-color:var(--ink)}
 .s-frame{position:relative;overflow:hidden;min-height:0;background:radial-gradient(70% 60% at 70% 40%,#3E4A2E 0,#1C2416 55%,#0E120B 100%);border-radius:2px}
 .s-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(var(--sz,1.04));will-change:filter,transform}
@@ -225,12 +225,12 @@ h3{margin:0;font:400 clamp(26px,2.4vw,38px)/1.05 var(--disp);letter-spacing:-.01
 .rv p{margin:20px 0 26px;font:400 clamp(32px,4vw,64px)/1.08 var(--disp);letter-spacing:-.02em;max-width:24ch}
 .rv p .w{display:inline-block;transform:translateY(40%);opacity:0;transition:transform 1s var(--ease),opacity .8s var(--ease)}
 .rv.on p .w{transform:none;opacity:1}
-.tag{display:inline-flex;border:1px solid currentColor;border-radius:999px;padding:6px 10px;font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-cite{font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#AEB8A0}
+.tag{display:inline-flex;border:1px solid currentColor;border-radius:999px;padding:6px 10px;font:500 12px/1 var(--mono);letter-spacing:0;text-transform:none;opacity:.7}
+cite{font:500 14.5px/1 var(--mono);font-style:normal;letter-spacing:0;text-transform:none;color:#AEB8A0}
 .rv-ctrl{display:flex;align-items:center;gap:16px;margin-top:var(--s4)}
 .rv-ctrl button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(238,240,226,.4);background:none;color:inherit;cursor:pointer;font-size:18px;transition:background .4s,color .4s}
 .rv-ctrl button:hover{background:#EEF0E2;color:var(--moss)}
-.rv-ctrl .count{font:500 11px/1 var(--mono);letter-spacing:.14em;color:#AEB8A0;min-width:5ch}
+.rv-ctrl .count{font:500 14.5px/1 var(--mono);letter-spacing:0;color:#AEB8A0;min-width:5ch}
 .rv-rate{display:flex;gap:12px;align-items:center;color:#AEB8A0}
 
 /* planner */
@@ -244,7 +244,7 @@ cite{font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.14em;text-tra
 .sw[aria-checked="true"]{background:var(--fern)}
 .sw[aria-checked="true"]::after{transform:translateX(20px)}
 .zone label{font:400 26px/1 var(--disp)}
-.zone output{text-align:right;font:500 12px/1 var(--mono);letter-spacing:.08em}
+.zone output{text-align:right;font:500 14.5px/1 var(--mono);letter-spacing:0}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--moss) var(--p,40%),var(--hair) var(--p,40%))}
 input[type=range]::-moz-range-track{height:2px;background:var(--hair)}
@@ -268,11 +268,11 @@ input[type=range]:disabled{cursor:not-allowed}
 .step2.open{max-height:620px;opacity:1;visibility:visible;margin-top:22px;transition:max-height .9s var(--ease),opacity .5s}
 .step2 .btn{justify-self:start}
 .field{display:grid;gap:6px}
-.field label{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#AEB8A0}
+.field label{font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:#AEB8A0}
 .field input{border:0;border-bottom:1px solid rgba(238,240,226,.5);background:transparent;padding:10px 0;font-size:16px;color:#EEF0E2;border-radius:0}
 .field input:focus{outline:none;border-bottom-color:#C9DBA8}
-.field .msg{min-height:17px;font-size:12px;line-height:1.4;color:#E3BE8C}
-.res-min{margin:6px 0 0;min-height:1.5em;font-size:12.5px;line-height:1.5;color:#AEB8A0}
+.field .msg{min-height:17px;font-size:14.5px;line-height:1.4;color:#E3BE8C}
+.res-min{margin:6px 0 0;min-height:1.5em;font-size:14.5px;line-height:1.5;color:#AEB8A0}
 .sent{display:none;margin-top:18px;padding-top:14px;border-top:1px solid #C9DBA8}
 .sent.show{display:block}
 .sent b{display:block;font:400 28px/1.1 var(--disp);margin:8px 0}
@@ -328,10 +328,10 @@ footer a:hover{color:#EEF0E2;border-color:#EEF0E2}
 body{transition:none}
 
 /* rating line */
-.rate{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 9px;font:500 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rate{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 9px;font:500 14.5px/1.3 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .rate b{font:400 21px/1 var(--disp);letter-spacing:0;color:var(--ink);text-transform:none}
-.rate .st{color:#A9802C;letter-spacing:.12em;font-size:11px}
-.ex{display:inline-flex;align-items:center;border:1px solid currentColor;border-radius:999px;padding:3px 7px 2px;font:500 8.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.rate .st{color:#A9802C;letter-spacing:.12em;font-size:14px}
+.ex{display:inline-flex;align-items:center;border:1px solid currentColor;border-radius:999px;padding:3px 7px 2px;font:500 12px/1 var(--mono);letter-spacing:0;text-transform:none;opacity:.8}
 .rate.dk{color:#AEB8A0}.rate.dk b{color:#EEF0E2}.rate.dk .st{color:#D8B868}
 
 /* hero quick quote */
@@ -359,20 +359,20 @@ body{transition:none}
 .chip:active{transform:scale(.96)}
 .chip[aria-pressed="true"]{background:var(--moss);border-color:var(--moss);color:#EEF0E2}
 .qc-gap{height:14px}
-.qc-hint{margin:12px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted);max-width:36ch}
-.qc-msg{margin:10px 0 0;min-height:1.3em;font-size:12.5px;color:#8B5A2B}
+.qc-hint{margin:12px 0 0;font-size:14.5px;line-height:1.45;color:var(--muted);max-width:36ch}
+.qc-msg{margin:10px 0 0;min-height:1.3em;font-size:14.5px;color:#8B5A2B}
 .qf{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
 .qf .f{display:grid;gap:3px;min-width:0;align-content:start}
 @media (max-width:350px){html,body{overflow-x:clip}}
 .qf .fw{grid-column:1/-1}
-.qf label{font:500 9.5px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.qf label{font:500 14.5px/1.2 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .qf label i{font-style:normal;opacity:.7;text-transform:none;letter-spacing:.02em}
 .qf input{width:100%;min-width:0;border:0;border-bottom:1px solid rgba(30,36,27,.32);background:transparent;padding:7px 0 6px;font-size:16px;border-radius:0;transition:border-color .3s,box-shadow .3s}
 .qf input::placeholder{color:#A2A496}
 .qf input:focus{outline:none;border-bottom-color:var(--moss);box-shadow:0 1px 0 var(--moss)}
-.qf .msg{font-size:11.5px;line-height:1.3;color:#8B5A2B;min-height:15px}
+.qf .msg{font-size:14.5px;line-height:1.3;color:#8B5A2B;min-height:15px}
 .qf .bad input{border-bottom-color:#B47A44}
-.qc-note{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:#566B3B}
+.qc-note{margin:4px 0 0;font-size:14.5px;line-height:1.45;color:#566B3B}
 .qc-note:empty{display:none}
 .qc-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
 .qc-back{background:none;border:0;padding:10px 0;cursor:pointer;color:var(--muted);transition:color .3s,opacity .3s}
@@ -389,20 +389,20 @@ body{transition:none}
 .qc-done h3 em{color:var(--fern)}
 .qc-next{margin:0;padding:0;list-style:none;font-size:14px;color:#3E443A;display:grid;gap:7px}
 .qc-next li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px}
-.qc-next .n{font:500 10px/1.9 var(--mono);color:var(--fern)}
+.qc-next .n{font:500 14.5px/1.9 var(--mono);color:var(--fern)}
 .qc-next p,.qc-note,.field .msg,.chk-out{overflow-wrap:anywhere}
 .field,.field input{min-width:0}
 .qc-next p{margin:0}
 .qc-next .ph-no{white-space:nowrap;text-decoration:none;border-bottom:1px solid rgba(30,36,27,.3)}
 .qc-recap{margin:14px 0 0;border-top:1px solid var(--hair)}
-.qc-recap div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--hair);font-size:13px}
-.qc-recap dt{font:500 9.5px/1.9 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.qc-recap div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--hair);font-size:14.5px}
+.qc-recap dt{font:500 14.5px/1.9 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .qc-recap dt{flex:none}
 .qc-recap dd{margin:0;text-align:right;min-width:0;overflow-wrap:anywhere}
-.qc-demo{margin:12px 0 0;font-size:12px;line-height:1.45;color:var(--muted)}
+.qc-demo{margin:12px 0 0;font-size:14.5px;line-height:1.45;color:var(--muted)}
 .qc-demo a{text-decoration:none;border-bottom:1px solid rgba(30,36,27,.3)}
 .qc-demo a:hover{color:var(--ink);border-color:var(--ink)}
-.qc-again{background:none;border:0;padding:0;margin-top:10px;cursor:pointer;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:12px}
+.qc-again{background:none;border:0;padding:0;margin-top:10px;cursor:pointer;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:14.5px}
 
 /* credentials strip */
 .creds{padding:0 0 var(--s5)}
@@ -410,7 +410,7 @@ body{transition:none}
 .cr-row>div{padding:18px 20px 16px;border-left:1px solid var(--hair);display:grid;gap:6px;align-content:start}
 .cr-row>div:first-child{border-left:0;padding-left:0;color:var(--muted)}
 .cr-row b{font:400 clamp(26px,2.2vw,34px)/1 var(--disp);letter-spacing:-.015em;font-weight:400}
-.cr-row b+span{font-size:13px;line-height:1.35;color:#4A5045}
+.cr-row b+span{font-size:14.5px;line-height:1.35;color:#4A5045}
 .cr-row .mono{color:var(--muted)}
 
 /* bloom calendar */
@@ -430,8 +430,8 @@ body{transition:none}
 .bl-tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--deep);color:#EEF0E2;padding:10px 12px 11px;border-radius:2px;width:max-content;min-width:170px;opacity:0;transform:translate(-50%,calc(-100% - 10px)) translateY(6px);transition:opacity .35s var(--ease),transform .5s var(--ease);z-index:3}
 .bl-tip.on{opacity:1;transform:translate(-50%,calc(-100% - 10px))}
 .bl-tip b{display:block;font:400 20px/1.1 var(--disp)}
-.bl-tip i{display:block;font-size:12px;color:#AEB8A0;margin:2px 0 6px}
-.bl-tip span{display:block;white-space:nowrap;font:500 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#C9DBA8}
+.bl-tip i{display:block;font-size:14.5px;color:#AEB8A0;margin:2px 0 6px}
+.bl-tip span{display:block;white-space:nowrap;font:500 14.5px/1.2 var(--mono);letter-spacing:0;text-transform:none;color:#C9DBA8}
 .bl-read{display:grid;gap:4px}
 .bl-month{margin:0;font:italic 400 clamp(64px,6.4vw,112px)/.9 var(--disp);letter-spacing:-.03em;color:var(--moss);min-height:1em}
 .bl-month span{display:inline-block;transition:opacity .4s var(--ease),transform .6s var(--ease)}
@@ -443,8 +443,8 @@ body{transition:none}
 .bl-list li.hot{padding-left:8px;background:rgba(47,59,42,.07);opacity:1}
 .bl-list .sw2{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .bl-list b{font:400 19px/1.1 var(--disp);display:block}
-.bl-list i{font-size:12px;color:var(--muted)}
-.bl-list .mo{font:500 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right}
+.bl-list i{font-size:14.5px;color:var(--muted)}
+.bl-list .mo{font:500 14.5px/1.3 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted);text-align:right}
 .bl-scale{margin-top:22px}
 .bl-track{position:relative;height:36px;cursor:grab;touch-action:none;outline:none}
 .bl-track:active{cursor:grabbing}
@@ -457,7 +457,7 @@ body{transition:none}
 .bl-ticks button{background:none;border:0;padding:6px 0;cursor:pointer;color:var(--muted);font:inherit;letter-spacing:inherit;text-transform:inherit;width:34px;text-align:center;transition:color .3s}
 .bl-ticks li:first-child button{text-align:left}.bl-ticks li:last-child button{text-align:right}
 .bl-ticks button:hover,.bl-ticks button.on{color:var(--ink)}
-.bl-note{margin:18px 0 0;color:var(--muted);font-size:13px}
+.bl-note{margin:18px 0 0;color:var(--muted);font-size:14.5px}
 
 /* before / after */
 .ba-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,96px);align-items:center;margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--hair)}
@@ -513,7 +513,7 @@ body{transition:none}
 .mtip{position:absolute;left:0;top:0;pointer-events:none;background:var(--deep);color:#EEF0E2;padding:9px 12px 10px;border-radius:2px;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 12px)) translateY(6px);transition:opacity .3s var(--ease),transform .45s var(--ease);z-index:3}
 .mtip.on{opacity:1;transform:translate(-50%,calc(-100% - 12px))}
 .mtip b{display:block;font:400 19px/1.1 var(--disp)}
-.mtip span{font:500 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#AEB8A0}
+.mtip span{font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:#AEB8A0}
 
 /* owner + crew */
 .owner{padding:var(--s6) 0;background:#E8E3D6}
@@ -593,7 +593,7 @@ body{transition:none}
   .s-read h3{font-size:28px}
   .s-read p{font-size:14px;min-height:6.2em}
   .s-tabs{flex-wrap:wrap;gap:4px}
-  .s-tabs button{padding:8px 9px;font-size:9.5px;letter-spacing:.1em}
+  .s-tabs button{padding:8px 9px;font-size:14px;letter-spacing:.1em}
   .s-meter span{display:none}
   .s-word{font-size:26vw}
   .rv-stage{min-height:420px}
@@ -610,7 +610,7 @@ body{transition:none}
   .mbar a{transition:background .3s,transform .2s}
   .mbar a:active{transform:scale(.97)}
   .mbar .m1{box-shadow:inset 0 0 0 1px rgba(30,36,27,.3);gap:8px}
-  .mbar .m1 .mono{font-size:10.5px;color:var(--muted)}
+  .mbar .m1 .mono{font-size:14px;color:var(--muted)}
   footer{padding-bottom:calc(var(--s4) + 78px + env(safe-area-inset-bottom))}
 }
 @media (max-width:560px){
@@ -623,7 +623,7 @@ body{transition:none}
   .cr-row>div:first-child{border-top:0}
   .chk-out{font-size:19px}
   .bl-list b{font-size:17px}
-  .bl-tip{padding:7px 10px 8px;min-width:0}.bl-tip b{font-size:17px}.bl-tip i{font-size:11px;line-height:1.35;margin:1px 0 4px}.bl-tip span{font-size:9px;letter-spacing:.08em}
+  .bl-tip{padding:7px 10px 8px;min-width:0}.bl-tip b{font-size:17px}.bl-tip i{font-size:14px;line-height:1.35;margin:1px 0 4px}.bl-tip span{font-size:14px;letter-spacing:.08em}
   .map-wrap{padding:10px 8px 6px}
   /* the map is wider than the phone and pans sideways inside its own box */
   .map-sc{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -8px}
@@ -647,6 +647,18 @@ body{transition:none}
 }
 /* the "want this" link is easy to tap */
 .cbar>a{position:relative}.cbar>a::after{content:"";position:absolute;inset:-15px -14px}
+
+/* ===== real photos, plainer and lighter (Dec 2026) ===== */
+:root{--s5:44px;--s6:clamp(56px,6vw,92px);--s7:clamp(70px,8vw,120px);--muted:#5C6156}
+h2 em,h3 em,.kicker b,.pr-num{color:#5F7C3E}.reviews .kicker,.cta .kicker{color:#AEB8A0}
+.seasons{height:auto;padding:var(--s6) 0}.seasons h2{margin-top:14px}
+.s4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}.s4 figure,.yards figure{margin:0}.s4 img{width:100%;height:clamp(200px,32vw,470px);object-fit:cover;border-radius:8px}.s4 h3{margin:16px 0 6px}.s4 p{margin:0;font-size:16px;line-height:1.5;color:#42483D}
+.sv-list li{grid-template-columns:118px minmax(0,4fr) minmax(0,4fr) minmax(0,2fr);align-items:center;padding:14px 0}.sv-n img{width:118px;height:88px;object-fit:cover;border-radius:6px}.sv-d{font-size:16px}.sv-p{font-size:15px}
+.yards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px;margin-top:var(--s5)}.yards img{width:100%;height:clamp(170px,23vw,340px);object-fit:cover;border-radius:8px}.yards figcaption{display:grid;margin-top:12px}.yards b{font-weight:500;font-size:19px}.yards span,.yx{font-size:15px;color:var(--muted)}.yx{margin:20px 0 0}
+.ba-wrap{margin-top:72px}
+.rv3{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;gap:24px;margin-top:36px}.rv3 img{width:100%;height:320px;object-fit:cover;border-radius:8px}.rv3 blockquote{margin:0;border-top:1px solid rgba(238,240,226,.45);padding-top:18px}.rv3 p{margin:0 0 18px;font-size:19px;line-height:1.5}.rv3 cite{font:500 15px/1.4 var(--text);letter-spacing:0;text-transform:none}
+@media (max-width:1000px){.rv3{grid-template-columns:1fr}.rv3 img{height:240px}}
+@media (max-width:760px){.s4{grid-template-columns:1fr 1fr;gap:26px 14px}.yards{grid-template-columns:1fr 1fr;gap:22px 14px}.sv-list li{grid-template-columns:88px minmax(0,1fr);grid-template-areas:"n t" "n d" "n p";gap:8px 16px;align-items:start}.sv-n img{width:88px;height:88px}.sv-list li .sv-p{text-align:left}}
 </style>
 </head>
 <body>
@@ -693,11 +705,11 @@ body{transition:none}
     </div>
     <div class="h-right">
       <div class="h-photo"><img src="assets/hero.jpg" srcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" sizes="(max-width:600px) 144vw, (max-width:1000px) 105vw, 94vw" alt="A garden at night: a mature tree lit from below, a flagstone path with low bollard lights and stone steps up to a modern house" fetchpriority="high" onerror="this.remove()"></div>
-      <div class="h-cap mono hero-fade"><span>Fig. 01 — A Rockcliffe Park garden, July, 9:40 pm</span><span>Scroll ↓</span></div>
+      <div class="h-cap mono hero-fade"><span>A Rockcliffe Park garden in July</span></div>
     </div>
     <div class="h-quote">
       <form class="qc" id="quote" novalidate tabindex="-1" aria-labelledby="qcTitle">
-        <div class="qc-top mono"><span id="qcTitle"><svg viewBox="0 0 18 28" aria-hidden="true"><path d="M9 27V2M9 7C6 5 3 5 1 6M9 7c3-2 6-2 8-1M9 13c-3-2-6-2-8-1M9 13c3-2 6-2 8-1M9 19c-2-1-5-1-7 0M9 19c2-1 5-1 7 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Free quote · 60 seconds</span><span id="qcCount" aria-live="polite">01 / 03</span></div>
+        <div class="qc-top mono"><span id="qcTitle"><svg viewBox="0 0 18 28" aria-hidden="true"><path d="M9 27V2M9 7C6 5 3 5 1 6M9 7c3-2 6-2 8-1M9 13c-3-2-6-2-8-1M9 13c3-2 6-2 8-1M9 19c-2-1-5-1-7 0M9 19c2-1 5-1 7 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Free quote · 60 seconds</span><span id="qcCount" aria-live="polite">1 of 3</span></div>
         <div class="qc-prog" aria-hidden="true"><i id="qcProg"></i></div>
         <div class="qc-stage">
           <fieldset class="qc-step" data-step="0">
@@ -734,9 +746,9 @@ body{transition:none}
             <span class="mono" style="color:var(--fern)">Request received</span>
             <h3 id="qcThanks">Got it.</h3>
             <ol class="qc-next">
-              <li><span class="n">01</span><p><span id="qN1">Maren will call you within one business day from</span> <a class="ph-no" href="tel:+16135550168">(613) 555-0168</a><span id="qN1b">.</span></p></li>
-              <li><span class="n">02</span><p id="qN2">Snap a few photos of the yard from the back door. That's all we need to start.</p></li>
-              <li><span class="n">03</span><p id="qN3">Site visits run Tuesday to Saturday. 90 minutes, free.</p></li>
+              <li><span class="n">1</span><p><span id="qN1">Maren will call you within one business day from</span> <a class="ph-no" href="tel:+16135550168">(613) 555-0168</a><span id="qN1b">.</span></p></li>
+              <li><span class="n">2</span><p id="qN2">Snap a few photos of the yard from the back door. That's all we need to start.</p></li>
+              <li><span class="n">3</span><p id="qN3">Site visits run Tuesday to Saturday. 90 minutes, free.</p></li>
             </ol>
             <dl class="qc-recap" id="qcRecap"></dl>
             <button type="button" class="qc-again" id="qcAgain">Change my answers</button>
@@ -765,29 +777,11 @@ body{transition:none}
 </section>
 
 <!-- 2 FOUR SEASONS -->
-<section class="seasons" id="seasons" aria-labelledby="sTitle">
-  <div class="s-sticky">
-    <div class="s-top">
-      <div>
-        <p class="kicker mono"><b>i.</b> One yard, four seasons</p>
-        <h2 id="sTitle">Designed for the whole year.</h2>
-      </div>
-      <div class="s-tabs" role="group" aria-label="Jump to a season">
-        <button type="button" data-s="0" aria-pressed="true">Spring</button><button type="button" data-s="1" aria-pressed="false">Summer</button><button type="button" data-s="2" aria-pressed="false">Fall</button><button type="button" data-s="3" aria-pressed="false">Winter</button>
-      </div>
-    </div>
-    <div class="s-frame" id="sFrame">
-      <img class="s-img" id="sImg" src="assets/hero.jpg" srcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" sizes="(max-width:600px) 144vw, (max-width:1000px) 105vw, 94vw" alt="The same garden shown through spring, summer, fall and winter" loading="eager" onerror="this.remove()">
-      <div class="s-ov ov-0"></div><div class="s-ov ov-0b"></div><div class="s-ov ov-1"></div><div class="s-ov ov-2"></div><div class="s-ov ov-3"></div><div class="s-ov ov-3b"></div>
-      <canvas id="sCanvas" aria-hidden="true"></canvas>
-      <p class="s-word" aria-hidden="true">Spring</p><p class="s-word" aria-hidden="true">Summer</p><p class="s-word" aria-hidden="true">Fall</p><p class="s-word" aria-hidden="true">Winter</p>
-      <div class="s-meter" aria-hidden="true"><i id="sMeter"></i><span class="mono" style="top:0">Apr</span><span class="mono" style="top:33%">Jul</span><span class="mono" style="top:66%">Oct</span><span class="mono" style="top:100%">Jan</span></div>
-      <div class="s-read" id="sRead" aria-live="polite">
-        <div class="row mono swap"><span id="sMonths">April — May</span><span id="sTemp">−2° to 19°C</span></div>
-        <h3 class="swap" id="sName">Spring</h3>
-        <p class="swap" id="sText">The snow's gone and the ground is soft. We repair winter damage, edge the beds and plant while it's cool.</p>
-      </div>
-    </div>
+<section class="seasons" id="seasons" data-tone="#EAEEDE" aria-labelledby="sTitle">
+  <div class="wrap">
+    <p class="kicker mono">Four seasons</p>
+    <h2 id="sTitle">Designed for the whole year.</h2>
+    <div class="s4"><figure><img src="assets/season-spring.webp" srcset="assets/season-spring-s.webp 800w, assets/season-spring.webp 1200w" sizes="(max-width:760px) 45vw, 23vw" alt="White blossom on a big tree in front of a house in spring" style="object-position:50% 40%" loading="lazy"><figcaption><h3>Spring</h3><p>Repair winter damage, edge the beds and plant while it’s cool.</p></figcaption></figure><figure><img src="assets/season-summer.webp" srcset="assets/season-summer-s.webp 800w, assets/season-summer.webp 1200w" sizes="(max-width:760px) 45vw, 23vw" alt="Green lawn and flower beds in front of a stone house in summer" style="object-position:50% 60%" loading="lazy"><figcaption><h3>Summer</h3><p>New sod, long evenings on the patio, lights on at dusk.</p></figcaption></figure><figure><img src="assets/season-fall.webp" srcset="assets/season-fall-s.webp 800w, assets/season-fall.webp 1200w" sizes="(max-width:760px) 45vw, 23vw" alt="Orange and yellow maples over a path covered in leaves" style="object-position:60% 50%" loading="lazy"><figcaption><h3>Fall</h3><p>The best planting window in Ottawa. Roots settle before the frost.</p></figcaption></figure><figure><img src="assets/season-winter.webp" srcset="assets/season-winter-s.webp 800w, assets/season-winter.webp 1200w" sizes="(max-width:760px) 45vw, 23vw" alt="Front yard, path and evergreens under fresh snow" style="object-position:50% 50%" loading="lazy"><figcaption><h3>Winter</h3><p>Evergreens carry the garden. We draw next year’s plans.</p></figcaption></figure></div>
   </div>
 </section>
 
@@ -795,26 +789,25 @@ body{transition:none}
 <section class="services" id="services" data-tone="#F1EDE3" aria-labelledby="svTitle">
   <div class="wrap">
     <div class="sv-head">
-      <div><p class="kicker mono" data-r><b>ii.</b> What we do</p><h2 id="svTitle" style="margin-top:20px"><span class="ln" data-l><span>The <em>index</em>.</span></span></h2></div>
-      <p class="lead" data-r>Six things, done properly. Most yards need three of them. <span class="on-hover">Hover a line to see one we've built.</span></p>
+      <div><p class="kicker mono" data-r>What we do</p><h2 id="svTitle" style="margin-top:20px"><span class="ln" data-l><span>The <em>index</em>.</span></span></h2></div>
+      <p class="lead" data-r>Six things, done properly. Most yards need three of them.</p>
     </div>
     <ul class="sv-list" id="svList">
-      <li data-r data-img="assets/planting-01.jpg"><span class="sv-n mono">01</span><span class="sv-t">Planting design</span><p class="sv-d">Native perennials, shrubs and trees chosen for zone 5a, clay soil and road salt. Raised beds and low-upkeep gardens too.</p><span class="sv-p mono">From $3,500</span></li>
-      <li data-r data-img="assets/patio-detail.jpg" data-cls="stone"><span class="sv-n mono">02</span><span class="sv-t">Patios &amp; walkways</span><p class="sv-d">Flagstone and interlock on 10 to 12 inches of compacted base, so frost doesn't lift them.</p><span class="sv-p mono">Paths from $3,000, patios $9,000</span></li>
-      <li data-r data-img="assets/project-02.jpg" data-cls="stone"><span class="sv-n mono">03</span><span class="sv-t">Retaining walls</span><p class="sv-d">Armour stone and block walls with drainage behind them. Engineered above 1 metre.</p><span class="sv-p mono">From $6,500</span></li>
-      <li data-r data-img="assets/project-03.jpg" data-cls="dusk"><span class="sv-n mono">04</span><span class="sv-t">Garden lighting</span><p class="sv-d">Low-voltage LED on a timer. Paths, steps and one tree worth lighting.</p><span class="sv-p mono">From $2,800</span></li>
-      <li data-r data-img="assets/project-01.jpg"><span class="sv-n mono">05</span><span class="sv-t">Sod &amp; grading</span><p class="sv-d">Regrade away from the foundation, four inches of topsoil, then sod that's watered in.</p><span class="sv-p mono">From $2,400</span></li>
-      <li data-r data-img="assets/crew-01.jpg"><span class="sv-n mono">06</span><span class="sv-t">Garden care</span><p class="sv-d">Six visits in the first year are included with every garden we build. For other yards: spring and fall cleanups and bed care. No mowing or snow.</p><span class="sv-p mono">Cleanups from $380</span></li>
+      <li data-r><span class="sv-n"><img src="assets/sv-planting.webp" srcset="assets/sv-planting-s.webp 800w, assets/sv-planting.webp 480w" sizes="120px" alt="Gardener trimming a hedge" style="object-position:60% 50%" loading="lazy"></span><span class="sv-t">Planting design</span><p class="sv-d">Native perennials, shrubs and trees chosen for zone 5a, clay soil and road salt. Raised beds and low-upkeep gardens too.</p><span class="sv-p mono">From $3,500</span></li>
+      <li data-r><span class="sv-n"><img src="assets/sv-patio.webp" srcset="assets/sv-patio-s.webp 800w, assets/sv-patio.webp 480w" sizes="120px" alt="Flagstone patio between garden beds" style="object-position:50% 70%" loading="lazy"></span><span class="sv-t">Patios &amp; walkways</span><p class="sv-d">Flagstone and interlock on 10 to 12 inches of compacted base, so frost doesn't lift them.</p><span class="sv-p mono">Paths from $3,000, patios $9,000</span></li>
+      <li data-r><span class="sv-n"><img src="assets/sv-walls.webp" srcset="assets/sv-walls-s.webp 800w, assets/sv-walls.webp 480w" sizes="120px" alt="Low stone wall built around a fire pit" style="object-position:50% 70%" loading="lazy"></span><span class="sv-t">Retaining walls</span><p class="sv-d">Armour stone and block walls with drainage behind them. Engineered above 1 metre.</p><span class="sv-p mono">From $6,500</span></li>
+      <li data-r><span class="sv-n"><img src="assets/sv-lighting.webp" srcset="assets/sv-lighting-s.webp 800w, assets/sv-lighting.webp 480w" sizes="120px" alt="Garden wall and table lit in the evening" style="object-position:50% 60%" loading="lazy"></span><span class="sv-t">Garden lighting</span><p class="sv-d">Low-voltage LED on a timer. Paths, steps and one tree worth lighting.</p><span class="sv-p mono">From $2,800</span></li>
+      <li data-r><span class="sv-n"><img src="assets/sv-sod.webp" srcset="assets/sv-sod-s.webp 800w, assets/sv-sod.webp 480w" sizes="120px" alt="Fresh green lawn in front of a house" style="object-position:50% 80%" loading="lazy"></span><span class="sv-t">Sod &amp; grading</span><p class="sv-d">Regrade away from the foundation, four inches of topsoil, then sod that's watered in.</p><span class="sv-p mono">From $2,400</span></li>
+      <li data-r><span class="sv-n"><img src="assets/sv-care.webp" srcset="assets/sv-care-s.webp 800w, assets/sv-care.webp 480w" sizes="120px" alt="Two people shovelling mulch into a red tub" style="object-position:60% 60%" loading="lazy"></span><span class="sv-t">Garden care</span><p class="sv-d">Six visits in the first year are included with every garden we build. For other yards: spring and fall cleanups and bed care. No mowing or snow.</p><span class="sv-p mono">Cleanups from $380</span></li>
     </ul>
   </div>
-  <div class="peek" id="peek" aria-hidden="true"><div class="ph" id="peekPh"></div></div>
 </section>
 
 <!-- 3b BLOOM CALENDAR -->
 <section class="bloom" id="bloom" data-tone="#E9EADF" aria-labelledby="blTitle">
   <div class="wrap">
     <div class="bl-head">
-      <div><p class="kicker mono" data-r><b>iii.</b> Bloom calendar</p><h2 id="blTitle" style="margin-top:20px"><span class="ln" data-l><span>Something in flower</span></span><span class="ln" data-l><span>until <em>October</em>.</span></span></h2></div>
+      <div><p class="kicker mono" data-r>Bloom calendar</p><h2 id="blTitle" style="margin-top:20px"><span class="ln" data-l><span>Something in flower</span></span><span class="ln" data-l><span>until <em>October</em>.</span></span></h2></div>
       <p class="lead" data-r>A sample planting plan for a Westboro backyard, drawn from above. Scroll or drag through the months and watch the beds take turns. Hover or tap a bed to see what's in it.</p>
     </div>
     <div class="bl-grid">
@@ -861,18 +854,13 @@ body{transition:none}
 <!-- 4 PROJECTS -->
 <section class="projects" id="work" data-tone="#E8E3D6" aria-labelledby="pjTitle">
   <div class="wrap">
-    <p class="kicker mono" data-r><b>iv.</b> Selected gardens</p>
-    <h2 id="pjTitle" style="margin-top:20px"><span class="ln" data-l><span>Three yards,</span></span><span class="ln" data-l><span>three <em>budgets</em>.</span></span></h2>
-    <div class="spread">
-      <figure class="pj pj1"><div class="ph" data-r="mask"><img src="assets/project-01.jpg" srcset="assets/m/project-01-640.jpg 640w, assets/m/project-01-960.jpg 960w, assets/project-01.jpg 1440w" sizes="(max-width:600px) 65vw, (max-width:1000px) 85vw, 53vw" alt="A layered perennial garden with a curved flagstone path in summer" loading="lazy" onerror="this.remove()"></div><figcaption class="mono"><span>Fig. 02 — Westboro, 2026</span><span>Planting, path, sod · 9 days · $18,500</span></figcaption></figure>
-      <figure class="pj pj2"><div class="ph stone" data-r="mask" style="--d:.1s"><img src="assets/project-02.jpg" srcset="assets/m/project-02-640.jpg 640w, assets/m/project-02-960.jpg 960w, assets/project-02.jpg 1353w" sizes="(max-width:600px) 32vw, (max-width:1000px) 42vw, 30vw" alt="Armour stone retaining wall with steps and grasses" loading="lazy" onerror="this.remove()"></div><figcaption class="mono"><span>Fig. 03 — The Glebe, 2025</span><span>Wall, steps · 8 days · $21,000</span></figcaption></figure>
-      <p class="pull" data-r>“We wanted a garden that still looks like something in February.”<span class="mono" style="display:block;margin-top:14px;color:var(--muted);font-style:normal">Example client brief</span></p>
-      <figure class="pj pj3"><div class="ph dusk" data-r="mask"><img src="assets/project-03.jpg" srcset="assets/m/project-03-640.jpg 640w, assets/m/project-03-960.jpg 960w, assets/m/project-03-1400.jpg 1400w, assets/project-03.jpg 1800w" sizes="(max-width:600px) 65vw, (max-width:1000px) 85vw, 60vw" alt="A lit patio and garden at dusk with a dining table and low path lights" loading="lazy" onerror="this.remove()"></div><figcaption class="mono"><span>Fig. 04 — Manotick, 2026</span><span>Patio, lighting, beds · 3 weeks · $44,000</span></figcaption></figure>
-    </div>
-
+    <p class="kicker mono" data-r>Selected gardens</p>
+    <h2 id="pjTitle" style="margin-top:20px"><span class="ln" data-l><span>Six yards around Ottawa.</span></span></h2>
+    <div class="yards"><figure><img src="assets/yard-rockcliffe.webp" srcset="assets/yard-rockcliffe-s.webp 800w, assets/yard-rockcliffe.webp 1300w" sizes="(max-width:760px) 45vw, 31vw" alt="House with a deep green lawn, planted beds and a red maple" style="object-position:50% 60%" loading="lazy"><figcaption><b>Rockcliffe Park</b><span>Planting</span></figcaption></figure><figure><img src="assets/yard-westboro.webp" srcset="assets/yard-westboro-s.webp 800w, assets/yard-westboro.webp 1300w" sizes="(max-width:760px) 45vw, 31vw" alt="Flagstone patio with planted edges and two stone benches" style="object-position:50% 60%" loading="lazy"><figcaption><b>Westboro</b><span>Patio</span></figcaption></figure><figure><img src="assets/yard-manotick.webp" srcset="assets/yard-manotick-s.webp 800w, assets/yard-manotick.webp 1300w" sizes="(max-width:760px) 45vw, 31vw" alt="Rectangular stone fire pit under a wooden pergola" style="object-position:50% 60%" loading="lazy"><figcaption><b>Manotick</b><span>Stone fire pit</span></figcaption></figure><figure><img src="assets/yard-glebe.webp" srcset="assets/yard-glebe-s.webp 800w, assets/yard-glebe.webp 1300w" sizes="(max-width:760px) 45vw, 31vw" alt="Red and yellow tulips under a window with red shutters" style="object-position:50% 90%" loading="lazy"><figcaption><b>The Glebe</b><span>Front garden</span></figcaption></figure><figure><img src="assets/yard-altavista.webp" srcset="assets/yard-altavista-s.webp 800w, assets/yard-altavista.webp 1300w" sizes="(max-width:760px) 45vw, 31vw" alt="Mature trees in fall colour beside a small pond" style="object-position:50% 60%" loading="lazy"><figcaption><b>Alta Vista</b><span>Trees and beds</span></figcaption></figure><figure><img src="assets/yard-orleans.webp" srcset="assets/yard-orleans-s.webp 800w, assets/yard-orleans.webp 1300w" sizes="(max-width:760px) 45vw, 31vw" alt="Stone garden wall and outdoor table lit at dusk" style="object-position:50% 60%" loading="lazy"><figcaption><b>Orléans</b><span>Garden lighting</span></figcaption></figure></div>
+    <p class="yx">Example projects</p>
     <div class="ba-wrap">
       <div class="ba-text">
-        <p class="kicker mono" data-r><b>—</b> Before &amp; after</p>
+        <p class="kicker mono" data-r>Before &amp; after</p>
         <h3 data-r>Westboro, one <em>season</em> apart.</h3>
         <p data-r>Patchy lawn on clay that sloped toward the house and pooled every April. We regraded it away from the foundation, laid a flagstone path on a frost-proof base, and planted coneflowers, catmint, grasses and a serviceberry.</p>
         <dl class="ba-spec mono" data-r><div><dt>On site</dt><dd>9 days</dd></div><div><dt>Built</dt><dd>May 2026</dd></div><div><dt>Scope</dt><dd>Grading · path · planting</dd></div></dl>
@@ -892,7 +880,7 @@ body{transition:none}
 <section class="process" id="process" data-tone="#F1EDE3" aria-labelledby="prTitle">
   <div class="wrap pr-grid">
     <div class="pr-sticky">
-      <p class="kicker mono" data-r><b>v.</b> How it works</p>
+      <p class="kicker mono" data-r>How it works</p>
       <h2 id="prTitle" style="margin-top:20px"><span class="ln" data-l><span>From a walk</span></span><span class="ln" data-l><span>to a <em>garden</em>.</span></span></h2>
       <p class="lead" data-r style="margin-top:24px">You'll see the whole yard in 3D before a shovel goes in the ground, with one price attached.</p>
     </div>
@@ -909,22 +897,21 @@ body{transition:none}
 <section class="reviews" data-tone="#2F3B2A" data-dark aria-labelledby="rvTitle">
   <div class="wrap">
     <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
-      <div><p class="kicker mono" data-r><b>vi.</b> Kind words</p><h2 id="rvTitle" class="sr">Example reviews</h2></div>
-      <p class="rv-rate mono" data-r><span>4.9 / 5 average</span><span class="tag">Example rating</span></p>
+      <div><p class="kicker mono" data-r>Kind words</p><h2 id="rvTitle" class="sr">Example reviews</h2></div>
+      <p class="rv-rate mono" data-r><span>4.9 / 5 average</span><span class="tag">Example rating and reviews</span></p>
     </div>
-    <div class="rv-stage" id="rvStage" aria-live="polite">
-      <blockquote class="rv on"><span class="tag">Example review</span><p>The plan showed what the garden would look like in October, not just June. That's the one we picked.</p><cite>Hélène M. · Rockcliffe Park</cite></blockquote>
-      <blockquote class="rv"><span class="tag">Example review</span><p>Our backyard used to flood every April. They regraded it and the basement has been dry two springs running.</p><cite>Kevin O. · Barrhaven</cite></blockquote>
-      <blockquote class="rv"><span class="tag">Example review</span><p>Everything they planted came back after a −32 night. The first-year visits are why.</p><cite>Sarah L. · Old Ottawa South</cite></blockquote>
+    <div class="rv3"><img src="assets/review-garden.webp" srcset="assets/review-garden-s.webp 800w, assets/review-garden.webp 1000w" sizes="(max-width:760px) 92vw, 26vw" alt="Garden with a green lawn and flowering shrubs" style="object-position:50% 50%" loading="lazy">
+      <blockquote><p>The plan showed what the garden would look like in October, not just June. That's the one we picked.</p><cite>Hélène M. · Rockcliffe Park</cite></blockquote>
+      <blockquote><p>Our backyard used to flood every April. They regraded it and the basement has been dry two springs running.</p><cite>Kevin O. · Barrhaven</cite></blockquote>
+      <blockquote><p>Everything they planted came back after a −32 night. The first-year visits are why.</p><cite>Sarah L. · Old Ottawa South</cite></blockquote>
     </div>
-    <div class="rv-ctrl"><button type="button" id="rvPrev" aria-label="Previous review">←</button><button type="button" id="rvNext" aria-label="Next review">→</button><span class="count" id="rvCount">01 / 03</span></div>
   </div>
 </section>
 
 <!-- 7 PLANNER -->
 <section class="planner" id="planner" data-tone="#F1EDE3" aria-labelledby="plTitle">
   <div class="wrap">
-    <p class="kicker mono" data-r><b>vii.</b> Yard planner</p>
+    <p class="kicker mono" data-r>Yard planner</p>
     <h2 id="plTitle" style="margin-top:20px"><span class="ln" data-l><span>Sketch it</span></span><span class="ln" data-l><span>before we <em>visit</em>.</span></span></h2>
     <div class="pl-grid">
       <div class="zones" id="zones" data-r></div>
@@ -958,7 +945,7 @@ body{transition:none}
 <!-- 8 FAQ -->
 <section class="faq" id="faq" data-tone="#E8E3D6" aria-labelledby="faqTitle">
   <div class="wrap">
-    <p class="kicker mono" data-r><b>viii.</b> Questions</p>
+    <p class="kicker mono" data-r>Questions</p>
     <h2 id="faqTitle" style="margin-top:20px"><span class="ln" data-l><span>Good to <em>know</em>.</span></span></h2>
     <div class="faq-cols" data-r>
       <div>
@@ -987,7 +974,7 @@ body{transition:none}
 <section class="area" id="area" data-tone="#F1EDE3" aria-labelledby="arTitle">
   <div class="wrap ar-grid">
     <div>
-      <p class="kicker mono" data-r><b>ix.</b> Where we work</p>
+      <p class="kicker mono" data-r>Where we work</p>
       <h2 id="arTitle" style="margin-top:20px"><span class="ln" data-l><span>Across <em>Ottawa</em>.</span></span></h2>
       <p class="lead" data-r style="margin-top:24px">From Stittsville to Orléans, and down the Rideau to Manotick. Each dot is a garden we built in the last two seasons.</p>
       <form class="chk" id="chk" data-r novalidate>
@@ -1024,14 +1011,14 @@ body{transition:none}
       <figcaption class="mono"><span>Maren T. · owner &amp; lead designer</span><span class="ex">Example</span></figcaption>
     </figure>
     <div>
-      <p class="kicker mono" data-r><b>x.</b> Who you'll meet</p>
+      <p class="kicker mono" data-r>Who you'll meet</p>
       <h2 id="owTitle" style="margin-top:20px"><span class="ln" data-l><span>The person</span></span><span class="ln" data-l><span>at your <em>gate</em>.</span></span></h2>
       <blockquote class="ow-note" data-r>
         <p>“I spent nine years planting for other people's crews and kept seeing gardens designed for June that looked tired by August. Fernway plans for the whole Ottawa year. I walk every yard myself, I draw every plan, and I'm the one who calls you back.”</p>
         <cite class="mono"><span class="ow-sign">Maren</span><span>Maren T., owner</span><span class="ex">Example</span></cite>
       </blockquote>
       <div class="ow-crew" data-r>
-        <div class="ph" data-r="mask"><img src="assets/crew-01.jpg" srcset="assets/m/crew-01-640.jpg 640w, assets/m/crew-01-960.jpg 960w, assets/crew-01.jpg 1440w" sizes="(max-width:600px) 23vw, (max-width:1000px) 14vw, 14vw" alt="A Fernway crew member's gloved hands setting a perennial into fresh soil" loading="lazy" onerror="this.remove()"></div>
+        <div class="ph" data-r="mask"><img src="assets/crew-photo.webp" srcset="assets/crew-photo-s.webp 800w, assets/crew-photo.webp 1300w" sizes="(max-width:760px) 92vw, 40vw" alt="A Fernway crew member taking a break from digging" style="object-position:60% 30%" loading="lazy"></div>
         <p><b>And the crew.</b>Six of us, year-round. The lead at your site visit is the lead on your build and at your spring walk-through. No subcontracted planting. <span class="ex" style="vertical-align:2px">Example</span></p>
       </div>
     </div>
@@ -1042,7 +1029,7 @@ body{transition:none}
 <section class="cta" data-tone="#141A12" data-dark aria-labelledby="ctaTitle">
   <svg class="cta-leaf" viewBox="0 0 18 28" aria-hidden="true"><path d="M9 27V2M9 7C6 5 3 5 1 6M9 7c3-2 6-2 8-1M9 13c-3-2-6-2-8-1M9 13c3-2 6-2 8-1M9 19c-2-1-5-1-7 0M9 19c2-1 5-1 7 0" fill="none" stroke="currentColor" stroke-width=".5" stroke-linecap="round"/></svg>
   <div class="wrap">
-    <p class="kicker mono" style="color:#AEB8A0" data-r><b style="color:#A9C27F">xi.</b> Spring books up by March</p>
+    <p class="kicker mono" style="color:#AEB8A0" data-r>Spring books up by March</p>
     <h2 id="ctaTitle" style="margin-top:20px"><span class="ln" data-l><span>Start in <em>winter</em>.</span></span><span class="ln" data-l><span>Enjoy it by June.</span></span></h2>
     <div class="row" data-r>
       <p>Book a site visit now and we'll have your 3D plan ready before the snow melts.</p>
@@ -1084,7 +1071,7 @@ Promise.race([cssIn.then(function(){ return document.fonts&&document.fonts.load 
 
 /* lenis */
 var lenis=null;
-window.addEventListener('load', function(){ if(!RM && window.Lenis){ lenis = new window.Lenis({lerp:.085, smoothWheel:true}); } sizeCanvas(); });
+window.addEventListener('load', function(){ if(!RM && window.Lenis){ lenis = new window.Lenis({lerp:.085, smoothWheel:true}); } });
 /* always measured from where the page really is, even if the last smooth scroll was cut short */
 function goTo(t, off, dur){
   var to=Math.max(0,(typeof t==='number'?t:t.getBoundingClientRect().top+window.scrollY)+(off||0));
@@ -1115,134 +1102,6 @@ var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.i
 var masks=$$('[data-r="mask"]');
 $$('[data-r]:not([data-r="mask"]),[data-l]').forEach(function(el){ io.observe(el); });
 function maskTick(vh){ if(masks.length) masks=masks.filter(function(el){ var r=el.getBoundingClientRect(); if(r.top<vh*.9&&r.bottom>0){ el.classList.add('in'); return false; } return true; }); }
-
-/* ---------- FOUR SEASONS ---------- */
-var seasons = [
-  {name:'Spring', months:'April — May', temp:'−2° to 19°C', text:"The snow's gone and the ground is soft. We repair winter damage, edge the beds and plant while it's cool.", bg:[234,238,222], f:[1.55,1.12,0,-10,.92]},
-  {name:'Summer', months:'June — August', temp:'14° to 27°C', text:'Long evenings on the patio. Lights come on at dusk and new sod gets watered every morning before nine.', bg:[243,235,214], f:[1.32,1.4,.12,4,1.05]},
-  {name:'Fall', months:'September — November', temp:'−3° to 20°C', text:'The best planting window in Ottawa. Roots settle in cool, wet soil before the frost. We put the beds to sleep.', bg:[241,226,208], f:[1.25,1.5,.45,-14,1.06]},
-  {name:'Winter', months:'December — March', temp:'−30° to 0°C', text:"Frost down to four feet and −30 nights. Lights and evergreens carry the garden. We draw next year's plans.", bg:[232,236,239], f:[1.5,.28,0,0,.9]}
-];
-var seasonsEl=$('#seasons'), sImg=$('#sImg'), sFrame=$('#sFrame'), words=$$('.s-word'), ovs=$$('.s-ov'), sRead=$('#sRead'), sMeter=$('#sMeter');
-var sNow=0, sTarget=0, sIdx=-1, manualS=null;
-var tabs=$$('.s-tabs button');
-tabs.forEach(function(b){ b.addEventListener('click', function(){
-  var i=+b.getAttribute('data-s');
-  if(RM){ manualS=i; return; }
-  var top = seasonsEl.getBoundingClientRect().top + window.scrollY, span = seasonsEl.offsetHeight - window.innerHeight;
-  goTo(top + span*(i/3), 0);
-}); });
-function weights(s){ return [0,1,2,3].map(function(i){ return Math.max(0,1-Math.abs(s-i)); }); }
-function applySeason(s, raw){
-  var w=weights(s), f=[0,0,0,0,0], bg=[0,0,0];
-  for(var i=0;i<4;i++){ for(var k=0;k<5;k++) f[k]+=seasons[i].f[k]*w[i]; for(k=0;k<3;k++) bg[k]+=seasons[i].bg[k]*w[i]; }
-  if(sImg) sImg.style.filter='brightness('+f[0].toFixed(3)+') saturate('+f[1].toFixed(3)+') sepia('+f[2].toFixed(3)+') hue-rotate('+f[3].toFixed(1)+'deg) contrast('+f[4].toFixed(3)+')';
-  if(sImg) sImg.style.setProperty('--sz',(1.04+s*.025).toFixed(4));
-  // overlays: 0,0b spring / 1 summer / 2 fall / 3,3b winter
-  ovs[0].style.opacity=w[0]; ovs[1].style.opacity=w[0]; ovs[2].style.opacity=w[1]; ovs[3].style.opacity=w[2]; ovs[4].style.opacity=w[3]; ovs[5].style.opacity=w[3];
-  seasonsEl.style.backgroundColor='rgb('+bg.map(Math.round).join(',')+')';
-  // words cross the frame
-  var fw = sFrame.clientWidth;
-  words.forEach(function(el,i){
-    var t = raw - i + .5;
-    if(t<-.1||t>1.1){ if(el.style.opacity!=='0') el.style.opacity='0'; return; }
-    var ww = el.offsetWidth;
-    var x = (.5 - t)*(fw + ww);
-    el.style.opacity = (1 - Math.abs(t-.5)*1.1).toFixed(3);
-    el.style.transform = 'translate3d(calc(-50% + '+x.toFixed(1)+'px),-50%,0)';
-  });
-  var idx = clamp(Math.round(s),0,3);
-  if(idx!==sIdx){
-    sIdx=idx;
-    tabs.forEach(function(b,i){ b.setAttribute('aria-pressed', i===idx?'true':'false'); });
-    sRead.classList.add('out');
-    setTimeout(function(){
-      var d=seasons[sIdx]; $('#sName').textContent=d.name; $('#sMonths').textContent=d.months; $('#sTemp').textContent=d.temp; $('#sText').textContent=d.text;
-      sRead.classList.remove('out');
-    }, RM?0:260);
-  }
-  sMeter.style.setProperty('--sp', (s/3).toFixed(4));
-  partW = w;
-}
-/* particles */
-var cv=$('#sCanvas'), ctx=cv.getContext('2d'), CW=0, CH=0, DPR=1, parts=[], partW=[1,0,0,0];
-var MAXP = window.innerWidth<700 ? 130 : 260;
-function sizeCanvas(){ var r=cv.getBoundingClientRect(); DPR=Math.min(2,window.devicePixelRatio||1); CW=r.width; CH=r.height; cv.width=Math.round(CW*DPR); cv.height=Math.round(CH*DPR); ctx.setTransform(DPR,0,0,DPR,0,0); }
-window.addEventListener('resize', sizeCanvas);
-var PETAL=['#F7D6DE','#FBEAEC','#F0C3CE','#FFFFFF'], LEAF=['#C8642A','#D9A03B','#A8432A','#B7782F','#8E3F22'];
-function spawn(kind){
-  var p={k:kind, a:0, life:0};
-  if(kind===0){ p.x=rand(-.2,1)*CW; p.y=-10; p.vx=rand(.3,1.1); p.vy=rand(.45,1.05); p.r=rand(2.6,5); p.rot=rand(0,6.28); p.vr=rand(-.05,.05); p.ph=rand(0,6.28); p.c=PETAL[(Math.random()*4)|0]; }
-  else if(kind===1){ p.x=rand(0,1)*CW; p.y=rand(.3,.95)*CH; p.ang=rand(0,6.28); p.sp=rand(.15,.5); p.r=rand(1.2,2.4); p.ph=rand(0,6.28); p.max=rand(300,800); }
-  else if(kind===2){ p.x=rand(-.1,1.05)*CW; p.y=-14; p.vx=rand(-.4,1.2); p.vy=rand(.9,1.9); p.r=rand(5,10); p.rot=rand(0,6.28); p.vr=rand(-.06,.06); p.fl=rand(0,6.28); p.vf=rand(.04,.1); p.ph=rand(0,6.28); p.c=LEAF[(Math.random()*5)|0]; }
-  else { p.r=rand(.7,3.1); p.x=rand(-.05,1.05)*CW; p.y=-6; p.vy=.35+p.r*.42; p.vx=rand(-.2,.35); p.ph=rand(0,6.28); p.al=rand(.5,.95); }
-  parts.push(p);
-}
-var rates=[.75,.22,.5,2.4], acc=[0,0,0,0], fireflies=0;
-function stepParticles(dt, wind){
-  if(!CW) return;
-  for(var k=0;k<4;k++){
-    acc[k]+=rates[k]*partW[k]*dt*(CW/1200+.35);
-    while(acc[k]>=1){ acc[k]-=1; if(parts.length<MAXP && !(k===1 && fireflies>70)) { spawn(k); if(k===1) fireflies++; } }
-  }
-  ctx.clearRect(0,0,CW,CH);
-  for(var i=parts.length-1;i>=0;i--){
-    var p=parts[i], w=partW[p.k], dead=false;
-    p.life+=dt;
-    var targetA = w;
-    p.a = lerp(p.a, targetA, .05*dt);
-    if(p.k===0){
-      p.ph+=.03*dt; p.x+=(p.vx+Math.sin(p.ph)*.6+wind)*dt; p.y+=p.vy*dt; p.rot+=p.vr*dt;
-      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.globalAlpha=.85*p.a; ctx.fillStyle=p.c; ctx.beginPath(); ctx.ellipse(0,0,p.r,p.r*.55,0,0,6.283); ctx.fill(); ctx.restore();
-      dead = p.y>CH+12 || p.x>CW+20;
-    } else if(p.k===1){
-      p.ang+=rand(-.12,.12)*dt; p.x+=Math.cos(p.ang)*p.sp*dt; p.y+=Math.sin(p.ang)*p.sp*dt*.7; p.ph+=.045*dt;
-      var bl = (Math.sin(p.ph)*.5+.5); bl=bl*bl;
-      var fade = Math.min(1, p.life/60, (p.max-p.life)/60);
-      var al = bl*p.a*Math.max(0,fade);
-      ctx.globalAlpha = al*.22; ctx.fillStyle='#E6F59A'; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*5.5,0,6.283); ctx.fill();
-      ctx.globalAlpha = al; ctx.fillStyle='#F6FFC8'; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
-      dead = p.life>p.max || p.x<-20 || p.x>CW+20 || p.y<-20 || p.y>CH+20;
-    } else if(p.k===2){
-      p.ph+=.025*dt; p.fl+=p.vf*dt; p.x+=(p.vx+Math.sin(p.ph)*1.1+wind*1.4)*dt; p.y+=p.vy*dt; p.rot+=p.vr*dt;
-      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.scale(1,Math.cos(p.fl)); ctx.globalAlpha=.92*p.a; ctx.fillStyle=p.c;
-      ctx.beginPath(); ctx.moveTo(0,-p.r); ctx.quadraticCurveTo(p.r*.85,0,0,p.r); ctx.quadraticCurveTo(-p.r*.85,0,0,-p.r); ctx.fill();
-      ctx.globalAlpha=.4*p.a; ctx.strokeStyle='#5A2A12'; ctx.lineWidth=.6; ctx.beginPath(); ctx.moveTo(0,-p.r); ctx.lineTo(0,p.r*1.25); ctx.stroke(); ctx.restore();
-      dead = p.y>CH+16 || p.x>CW+30 || p.x<-30;
-    } else {
-      p.ph+=.02*dt; p.x+=(p.vx+Math.sin(p.ph)*.35+wind*.8)*dt; p.y+=p.vy*dt;
-      ctx.globalAlpha=p.al*p.a; ctx.fillStyle='#FFFFFF'; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
-      dead = p.y>CH+6;
-    }
-    if(!dead && p.a<.01 && p.life>40) dead=true;
-    if(dead){ if(p.k===1) fireflies--; parts.splice(i,1); }
-  }
-  ctx.globalAlpha=1;
-}
-
-/* ---------- services peek ---------- */
-var peek=$('#peek'), peekPh=$('#peekPh'), pk={x:0,y:0,tx:0,ty:0,vx:0,on:false};
-var fine = window.matchMedia('(pointer:fine)').matches;
-if(fine && !RM){
-  $$('#svList li').forEach(function(li){
-    li.addEventListener('pointerenter', function(e){
-      var old=peekPh.querySelector('img'); if(old) old.remove();
-      peekPh.className='ph '+(li.getAttribute('data-cls')||'');
-      var im=new Image(); im.alt=''; im.src=li.getAttribute('data-img').replace('assets/','assets/m/').replace('.jpg','-960.jpg'); im.onerror=function(){ im.remove(); }; peekPh.appendChild(im);
-      peek.classList.add('on'); pk.on=true; pkMove(e);
-    });
-    li.addEventListener('pointerleave', function(){ peek.classList.remove('on'); pk.on=false; });
-  });
-  var pkMove=function(e){ var right=e.clientX+340<=window.innerWidth; pk.tx=e.clientX+(right?180:-180); pk.ty=clamp(e.clientY,195,Math.max(195,window.innerHeight-195)); if(!pk.on){ pk.x=pk.tx; pk.y=pk.ty; } };
-  window.addEventListener('pointermove', pkMove);
-}
-
-/* ---------- reviews ---------- */
-var rvs=$$('.rv'), rvI=0;
-rvs.forEach(function(r){ var p=r.querySelector('p'); p.innerHTML=p.textContent.split(' ').map(function(w,i){ return '<span class="w" style="transition-delay:'+(i*.025).toFixed(3)+'s">'+w+'</span>'; }).join(' '); });
-function showRv(n){ rvI=(n+rvs.length)%rvs.length; rvs.forEach(function(r,i){ r.classList.toggle('on', i===rvI); }); $('#rvCount').textContent='0'+(rvI+1)+' / 0'+rvs.length; }
-$('#rvPrev').addEventListener('click', function(){ showRv(rvI-1); });
-$('#rvNext').addEventListener('click', function(){ showRv(rvI+1); });
 
 /* ---------- planner ---------- */
 var Z = [
@@ -1336,7 +1195,7 @@ $$('.chips',qc).forEach(function(g){
 });
 function qShow(n){
   qSteps.forEach(function(s,i){ s.classList.toggle('off', i>n); s.classList.toggle('past', i<n); });
-  qStep=n; qAt=Date.now(); qCount.textContent='0'+(n+1)+' / 03'; qProg.style.setProperty('--q',((n+1)/3).toFixed(4));
+  qStep=n; qAt=Date.now(); qCount.textContent=(n+1)+' of 3'; qProg.style.setProperty('--q',((n+1)/3).toFixed(4));
   qBack.disabled = n===0; qNextT.textContent = n===2 ? 'Send my request' : 'Continue';
 }
 var qAt=0;
@@ -1661,33 +1520,12 @@ function tick(t){
   baX = RM ? baT : lerp(baX, baT, k(.16));
   var bxs=baX.toFixed(2);
   if(bxs!==ba._x){ ba._x=bxs; ba.style.setProperty('--x', bxs+'%'); baL.classList.toggle('gone',baX<14); baR.classList.toggle('gone',baX>86); var bn=Math.round(baT); if(bn!==baShown){ baShown=bn; baH.setAttribute('aria-valuenow',bn); baH.setAttribute('aria-valuetext',bn+'% before'); } }
-  // seasons
-  var r=seasonsEl.getBoundingClientRect();
-  var inView = r.bottom>0 && r.top<vh;
-  if(RM){
-    var s = manualS===null ? 0 : manualS;
-    if(s!==sNow || sIdx<0){ sNow=s; applySeason(s,s); }
-    words.forEach(function(w,i){ w.style.opacity = i===s ? '1':'0'; w.style.transform='translate3d(-50%,-50%,0)'; });
-  } else if(inView || sIdx<0){
-    var span = Math.max(1, seasonsEl.offsetHeight - vh);
-    var p = clamp(-r.top/span, 0, 1);
-    sTarget = p*3;
-    sNow = lerp(sNow, sTarget, k(.085));
-    rawS = sNow;
-    // ease seasons so each one holds for a beat
-    var fl=Math.floor(sNow), fr=sNow-fl, e=fr*fr*(3-2*fr);
-    applySeason(Math.min(3, fl+e), rawS);
-    stepParticles(dt, clamp(vel*.04,-2,2));
-  }
-  // peek
-  if(pk.on){ var nx=lerp(pk.x,pk.tx,k(.12)), ny=lerp(pk.y,pk.ty,k(.12)); pk.vx=(nx-pk.x)/gone; pk.x=nx; pk.y=ny; peek.style.transform='translate3d('+(pk.x-150).toFixed(1)+'px,'+(pk.y-187).toFixed(1)+'px,0) rotate('+clamp(pk.vx*.6,-8,8).toFixed(2)+'deg)'; }
   // price
   pShown=lerp(pShown,pLo,k(.12)); pShownHi=lerp(pShownHi,pHi,k(.12));
   var str = pHi ? money(Math.round(pShown/100)*100)+' – '+money(Math.round(pShownHi/100)*100) : '$0';
   if(resPrice.textContent!==str) resPrice.textContent=str;
   requestAnimationFrame(tick);
 }
-sizeCanvas();
 requestAnimationFrame(tick);
 })();
 </script>
