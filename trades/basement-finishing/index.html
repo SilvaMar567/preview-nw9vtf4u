@@ -19,12 +19,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link id="fontCss" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="preload" as="image" href="assets/hero.jpg" imagesrcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" imagesizes="(max-width:600px) 144vw, (max-width:1000px) 105vw, 107vw">
+<link rel="preload" as="image" href="assets/hero.webp" imagesrcset="assets/hero-s.webp 800w, assets/hero.webp 2000w" imagesizes="100vw">
 <style>
 :root{
-  --bg:#0E1620; --bg2:#111B27; --ink:#E6EDF2; --mut:#7E8C99; --grid:rgba(230,237,242,.08); --hair:rgba(230,237,242,.14);
+  --bg:#0E1620; --bg2:#111B27; --ink:#E6EDF2; --mut:#7E8C99; --grid:rgb(var(--i3)/.08); --hair:rgb(var(--i3)/.14);
   --amb:#F2A65A; --amb-d:#C9813F;
-  --disp:"Bricolage Grotesque", "Inter", sans-serif; --text:"Inter", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  --disp:"Bricolage Grotesque", "Inter", sans-serif; --text:"Inter", system-ui, sans-serif; --mono:"Inter", system-ui, sans-serif; --i3:230 237 242;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
   --pad:clamp(20px, 4.4vw, 72px);
   --d1:clamp(50px, 8.2vw, 150px); --d2:clamp(38px, 5.4vw, 92px); --d3:clamp(26px, 2.6vw, 40px);
@@ -38,16 +38,16 @@ a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--amb);outline-offset:3px;border-radius:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.lbl{font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.lbl{font:500 14.5px/1.3 var(--mono);letter-spacing:0;text-transform:none;color:var(--mut)}
 .lbl b{color:var(--amb);font-weight:500}
 em{font-style:normal;color:var(--amb)}
-.dotgrid{background-image:radial-gradient(rgba(230,237,242,.13) 1px, transparent 1.2px);background-size:24px 24px}
+.dotgrid{background-image:radial-gradient(rgb(var(--i3)/.13) 1px, transparent 1.2px);background-size:24px 24px}
 
 /* concept bar */
-.concept{height:34px;background:#0D0C0B;color:#EDE6DA;font:400 12px/1 "Inter",sans-serif;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);position:relative;z-index:60;border-bottom:1px solid rgba(237,230,218,.08)}
+.concept{height:34px;background:#0D0C0B;color:#EDE6DA;font:400 14.5px/1 "Inter",sans-serif;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);position:relative;z-index:60;border-bottom:1px solid rgba(237,230,218,.08)}
 .concept p{display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .concept__dot{width:6px;height:6px;border-radius:50%;background:#C9A25B;flex:none}
-.concept__tag{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#C9A25B}
+.concept__tag{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:0;text-transform:none;color:#C9A25B}
 .concept a{white-space:nowrap;border-bottom:1px solid rgba(237,230,218,.3);padding-bottom:1px;transition:border-color .3s}
 .concept a:hover{border-color:#C9A25B}
 .concept__short{display:none}
@@ -56,7 +56,7 @@ em{font-style:normal;color:var(--amb)}
 @media (max-width:1100px){.cb1{display:none}}
 
 @media (max-width:760px){.concept__long{display:none}.concept__short{display:inline}}
-@media (max-width:420px){.concept__tag{display:none}.concept{font-size:11.5px}}
+@media (max-width:420px){.concept__tag{display:none}.concept{font-size:14.5px}}
 
 /* preloader */
 .pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .35s var(--ease), visibility .35s;animation:preOut .35s 1.2s forwards}
@@ -71,7 +71,7 @@ em{font-style:normal;color:var(--amb)}
 
 /* sheet rail */
 .rail{position:fixed;left:0;top:0;bottom:0;width:44px;z-index:40;border-right:1px solid var(--hair);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:120px 0 28px;pointer-events:none;background:linear-gradient(90deg,rgba(14,22,32,.9),rgba(14,22,32,.4))}
-.rail span{writing-mode:vertical-rl;transform:rotate(180deg);font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.rail span{writing-mode:vertical-rl;transform:rotate(180deg);font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--mut)}
 .rail #railNo{color:var(--amb)}
 .rail i{display:block;width:1px;flex:1;margin:16px 0;background:linear-gradient(var(--hair),transparent)}
 @media (max-width:980px){.rail{display:none}}
@@ -84,14 +84,14 @@ main,.nav,footer{padding-left:44px}
 .brand{display:flex;align-items:center;gap:12px;font:700 17px/1 var(--disp);letter-spacing:-.01em}
 .brand svg{width:30px;height:30px}
 .nav ul{display:flex;gap:28px;list-style:none}
-.nav ul a{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(230,237,242,.8);position:relative;padding:6px 0}
+.nav ul a{font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:rgb(var(--i3)/.8);position:relative;padding:6px 0}
 .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--amb);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .nav ul a:hover::after,.nav ul a:focus-visible::after{transform:scaleX(1);transform-origin:left}
-.menuBtn{display:none;background:none;border:1px solid var(--hair);border-radius:99px;padding:10px 16px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;position:relative;z-index:80}
+.menuBtn{display:none;background:none;border:1px solid var(--hair);border-radius:99px;padding:10px 16px;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;cursor:pointer;position:relative;z-index:80}
 @media (max-width:980px){.nav ul,.nav .btn{display:none}.menuBtn{display:block}}
 
 /* buttons */
-.btn{--c:var(--amb);position:relative;display:inline-flex;align-items:center;gap:12px;padding:16px 24px;border:1px solid var(--c);border-radius:99px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);overflow:hidden;isolation:isolate;cursor:pointer;background:transparent;transition:color .45s var(--ease)}
+.btn{--c:var(--amb);position:relative;display:inline-flex;align-items:center;gap:12px;padding:16px 24px;border:1px solid var(--c);border-radius:99px;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--ink);overflow:hidden;isolation:isolate;cursor:pointer;background:transparent;transition:color .45s var(--ease)}
 .btn::before{content:"";position:absolute;inset:0;background:var(--c);transform:scaleX(0);transform-origin:right;transition:transform .55s var(--ease);z-index:-1}
 .btn:hover,.btn:focus-visible{color:var(--bg)}
 .btn:hover::before,.btn:focus-visible::before{transform:scaleX(1);transform-origin:left}
@@ -109,7 +109,7 @@ main,.nav,footer{padding-left:44px}
 .menu-open .nav{z-index:75}
 .menu-open .menu{clip-path:circle(150% at calc(100% - 50px) 70px);visibility:visible}
 .menu a{font:700 clamp(40px,11vw,64px)/1.05 var(--disp);letter-spacing:-.03em;display:block;padding:6px 0}
-.menu a span{font:500 11px var(--mono);color:var(--amb);vertical-align:top;margin-right:10px;letter-spacing:.1em}
+.menu a span{font:500 14.5px var(--mono);color:var(--amb);vertical-align:top;margin-right:10px;letter-spacing:0}
 .menu p{margin-top:32px;max-width:28ch;color:var(--mut)}
 
 /* hero */
@@ -119,10 +119,10 @@ main,.nav,footer{padding-left:44px}
 .go .hero__media img{transform:scale(1.03);filter:brightness(.92) saturate(1)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,22,32,.92) 0%,rgba(14,22,32,.55) 38%,rgba(14,22,32,0) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(14,22,32,0) 42%),linear-gradient(180deg,rgba(14,22,32,.7),rgba(14,22,32,0) 22%)}
 .hero__bp{position:absolute;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
-.hero__bp .dl{fill:none;stroke:rgba(230,237,242,.55);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s var(--ease)}
+.hero__bp .dl{fill:none;stroke:rgb(var(--i3)/.55);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s var(--ease)}
 .hero__bp .dl.a{stroke:var(--amb)}
 .go .hero__bp .dl{stroke-dashoffset:0}
-.hero__bp text{font:500 11px var(--mono);letter-spacing:.12em;fill:rgba(230,237,242,.75);opacity:0;transition:opacity 1s 1.4s}
+.hero__bp text{font:500 11px var(--mono);letter-spacing:.12em;fill:rgb(var(--i3)/.75);opacity:0;transition:opacity 1s 1.4s}
 .go .hero__bp text{opacity:1}
 .hero__grid{position:absolute;inset:0;z-index:-1;opacity:.5;mask-image:linear-gradient(90deg,#000 0,transparent 55%);-webkit-mask-image:linear-gradient(90deg,#000 0,transparent 55%)}
 .hero__body{padding:0 var(--pad) clamp(40px,7vh,88px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s7);align-items:end}
@@ -130,12 +130,12 @@ main,.nav,footer{padding-left:44px}
 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .ln>span{display:block;transform:translateY(105%);transition:transform 1.25s var(--ease);transition-delay:calc(var(--i,0)*.09s + .05s)}
 .go .ln>span{transform:none}
-.hero__sub{max-width:42ch;color:rgba(230,237,242,.82);font-size:clamp(16px,1.25vw,19px);margin-bottom:32px}
+.hero__sub{max-width:42ch;color:rgb(var(--i3)/.82);font-size:clamp(16px,1.25vw,19px);margin-bottom:32px}
 .hero__ctas{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
 .fade-in{opacity:0;transform:translateY(14px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0)*.06s + .05s)}
 .qc.fade-in{transform:none;transition:opacity .45s var(--ease),border-color .8s var(--ease),box-shadow .8s var(--ease);transition-delay:0s}
 .go .fade-in{opacity:1;transform:none}
-.tblock{border:1px solid var(--hair);font:400 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;min-width:290px;background:rgba(14,22,32,.55);backdrop-filter:blur(4px)}
+.tblock{border:1px solid var(--hair);font:400 14.5px/1.2 var(--mono);letter-spacing:0;text-transform:none;min-width:290px;background:rgba(14,22,32,.55);backdrop-filter:blur(4px)}
 .tblock div{display:grid;grid-template-columns:96px 1fr;border-top:1px solid var(--hair)}
 .tblock div:first-child{border-top:0}
 .tblock dt,.tblock dd{padding:10px 12px}
@@ -143,7 +143,7 @@ main,.nav,footer{padding-left:44px}
 .tblock dd b{color:var(--amb);font-weight:500}
 @media (min-width:761px) and (max-width:1180px){.hero h1{font-size:min(var(--d1),7.1vw);max-width:none}.hero h1 .ln{white-space:nowrap}}
 @media (max-width:760px){.hero h1{font-size:11.4vw}}
-@media (max-width:900px){.hero__bp{display:none}.hero__body>div>.lbl{color:rgba(230,237,242,.85)}}
+@media (max-width:900px){.hero__bp{display:none}.hero__body>div>.lbl{color:rgb(var(--i3)/.85)}}
 @media (max-width:900px){
   .hero__body{grid-template-columns:1fr}
   .tblock{min-width:0;width:100%}
@@ -156,7 +156,7 @@ section{position:relative}
 .sec{padding:clamp(88px,12vw,180px) var(--pad)}
 .sh{display:grid;grid-template-columns:minmax(150px,1fr) 3fr;gap:var(--s6);align-items:start;margin-bottom:clamp(48px,6vw,96px)}
 .sh h2{font:700 var(--d2)/.95 var(--disp);letter-spacing:-.035em;max-width:14ch}
-.sh p.intro{grid-column:2;max-width:52ch;color:rgba(230,237,242,.78);font-size:clamp(16px,1.2vw,18px)}
+.sh p.intro{grid-column:2;max-width:52ch;color:rgb(var(--i3)/.78);font-size:clamp(16px,1.2vw,18px)}
 .sh .lbl{padding-top:14px;border-top:1px solid var(--amb);display:inline-block;justify-self:start}
 @media (max-width:760px){.sh{grid-template-columns:1fr;gap:var(--s4)}.sh p.intro{grid-column:1}}
 
@@ -169,11 +169,11 @@ section{position:relative}
 /* placeholder figures */
 .ph{position:relative;overflow:hidden;background:
   linear-gradient(135deg,rgba(242,166,90,.10),rgba(14,22,32,0) 55%),
-  repeating-linear-gradient(45deg,rgba(230,237,242,.035) 0 1px,transparent 1px 11px),
-  linear-gradient(rgba(230,237,242,.06) 1px,transparent 1px) 0 0/32px 32px,
-  linear-gradient(90deg,rgba(230,237,242,.06) 1px,transparent 1px) 0 0/32px 32px,
+  repeating-linear-gradient(45deg,rgb(var(--i3)/.035) 0 1px,transparent 1px 11px),
+  linear-gradient(rgb(var(--i3)/.06) 1px,transparent 1px) 0 0/32px 32px,
+  linear-gradient(90deg,rgb(var(--i3)/.06) 1px,transparent 1px) 0 0/32px 32px,
   linear-gradient(160deg,#17222F,#0F1823);border:1px solid var(--hair)}
-.ph::after{content:attr(data-cap);position:absolute;left:14px;bottom:12px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);z-index:0}
+.ph::after{content:attr(data-cap);position:absolute;left:14px;bottom:12px;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--mut);z-index:0}
 .ph::before{content:"";position:absolute;right:14px;top:14px;width:18px;height:18px;border-top:1px solid var(--amb);border-right:1px solid var(--amb);z-index:0}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 
@@ -189,9 +189,9 @@ section{position:relative}
 .cut__list{list-style:none;counter-reset:st;flex:1;display:flex;flex-direction:column;gap:2px}
 .cut__list li{border-top:1px solid var(--hair);padding:14px 0 12px;opacity:.38;transition:opacity .5s var(--ease)}
 .cut__list li h3{font:500 15px/1.2 var(--disp);display:flex;gap:14px;align-items:baseline}
-.cut__list li h3 span{font:500 10px var(--mono);letter-spacing:.12em;color:var(--mut)}
-.cut__list li p{font-size:14px;line-height:1.55;color:rgba(230,237,242,.75);max-height:0;overflow:hidden;transition:max-height .6s var(--ease),margin .6s var(--ease)}
-.cut__list li .meta{font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amb);display:block;margin-top:8px}
+.cut__list li h3 span{font:500 14.5px var(--mono);letter-spacing:0;color:var(--mut)}
+.cut__list li p{font-size:14px;line-height:1.55;color:rgb(var(--i3)/.75);max-height:0;overflow:hidden;transition:max-height .6s var(--ease),margin .6s var(--ease)}
+.cut__list li .meta{font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--amb);display:block;margin-top:8px}
 .cut__list li.on{opacity:1}
 .cut__list li.on h3 span{color:var(--amb)}
 .cut__list li.on p{max-height:180px;margin-top:8px}
@@ -202,10 +202,10 @@ section{position:relative}
 /* svg drawing styles */
 .cs{font-family:var(--mono)}
 .cs .soil{fill:url(#hatchSoil)}
-.cs .conc{fill:url(#hatchConc);stroke:rgba(230,237,242,.55);stroke-width:1.2}
+.cs .conc{fill:url(#hatchConc);stroke:rgb(var(--i3)/.55);stroke-width:1.2}
 .cs .gravel{fill:url(#dotGravel)}
-.cs .ln1{fill:none;stroke:rgba(230,237,242,.5);stroke-width:1}
-.cs .ln2{fill:none;stroke:rgba(230,237,242,.28);stroke-width:1;stroke-dasharray:4 5}
+.cs .ln1{fill:none;stroke:rgb(var(--i3)/.5);stroke-width:1}
+.cs .ln2{fill:none;stroke:rgb(var(--i3)/.28);stroke-width:1;stroke-dasharray:4 5}
 .cs .dl{fill:none;stroke-dasharray:1;stroke-dashoffset:1}
 .static .cs .dl{stroke-dashoffset:0}
 .cs .fade{opacity:0}
@@ -267,15 +267,15 @@ section{position:relative}
 .room{width:clamp(270px,26vw,400px);flex:none;border-top:1px solid var(--hair);padding-top:18px;position:relative}
 .room:nth-child(even){margin-top:40px}
 .room__no{display:flex;justify-content:space-between}
-.room__plan{margin:18px 0 22px;aspect-ratio:10/7;border:1px solid var(--hair);position:relative;background:linear-gradient(rgba(230,237,242,.05) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,rgba(230,237,242,.05) 1px,transparent 1px) 0 0/20px 20px;transition:border-color .4s,background-color .4s}
+.room__plan{margin:18px 0 22px;aspect-ratio:10/7;border:1px solid var(--hair);position:relative;background:linear-gradient(rgb(var(--i3)/.05) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,rgb(var(--i3)/.05) 1px,transparent 1px) 0 0/20px 20px;transition:border-color .4s,background-color .4s}
 .room:hover .room__plan{border-color:rgba(242,166,90,.6);background-color:rgba(242,166,90,.04)}
 .room__plan svg{position:absolute;inset:8%;width:84%;height:84%}
-.room__plan svg *{fill:none;stroke:rgba(230,237,242,.7);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.room__plan svg *{fill:none;stroke:rgb(var(--i3)/.7);stroke-width:1.2;vector-effect:non-scaling-stroke}
 .room__plan svg .w{stroke:var(--ink);stroke-width:3.5}
 .room__plan svg .a{stroke:var(--amb)}
 .room h3{font:700 clamp(24px,2.2vw,34px)/1 var(--disp);letter-spacing:-.02em;margin-bottom:12px}
-.room p{color:rgba(230,237,242,.75);font-size:15px;max-width:36ch}
-.room dl{display:flex;gap:24px;margin-top:16px;font:500 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.room p{color:rgb(var(--i3)/.75);font-size:15px;max-width:36ch}
+.room dl{display:flex;gap:24px;margin-top:16px;font:500 14.5px/1.4 var(--mono);letter-spacing:0;text-transform:none}
 .room dt{color:var(--mut)}
 .room dd{color:var(--ink)}
 @media (max-width:899px){
@@ -294,7 +294,7 @@ section{position:relative}
 .dry__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s6) var(--s5)}
 .note{border-top:1px solid var(--hair);padding-top:20px}
 .note h3{font:700 var(--d3)/1.02 var(--disp);letter-spacing:-.02em;margin:12px 0 14px;max-width:16ch}
-.note p{color:rgba(230,237,242,.78);max-width:46ch}
+.note p{color:rgb(var(--i3)/.78);max-width:46ch}
 .note ul{list-style:none;margin-top:14px}
 .note li{padding:9px 0;border-bottom:1px dashed var(--hair);font-size:15px;display:flex;gap:14px}
 .note li::before{content:"+";color:var(--amb);font-family:var(--mono)}
@@ -307,9 +307,9 @@ section{position:relative}
 .process ol::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--hair)}
 .process li{position:relative;padding:34px 20px 0 0}
 .process li::before{content:"";position:absolute;left:0;top:3px;width:13px;height:13px;border:1px solid var(--amb);background:var(--bg);transform:rotate(45deg)}
-.process li b{display:block;font:500 10px var(--mono);letter-spacing:.14em;color:var(--amb);margin-bottom:10px}
+.process li b{display:block;font:500 14.5px var(--mono);letter-spacing:0;color:var(--amb);margin-bottom:10px}
 .process li h4{font:700 20px/1.15 var(--disp);margin-bottom:8px}
-.process li p{font-size:14px;color:rgba(230,237,242,.72)}
+.process li p{font-size:14px;color:rgb(var(--i3)/.72)}
 @media (max-width:860px){
   .process ol{grid-template-columns:1fr;padding-left:28px}
   .process ol::before{left:6px;right:auto;top:0;bottom:0;width:1px;height:auto}
@@ -324,7 +324,7 @@ section{position:relative}
 .pl__form legend{padding-right:12px}
 .sqft{display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 18px}
 .sqft output{font:700 clamp(44px,5vw,76px)/1 var(--disp);letter-spacing:-.03em}
-.sqft output small{font:500 12px var(--mono);letter-spacing:.12em;color:var(--mut);margin-left:6px}
+.sqft output small{font:500 14.5px var(--mono);letter-spacing:0;color:var(--mut);margin-left:6px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:1px;background:linear-gradient(90deg,var(--amb) var(--fill,30%),var(--hair) var(--fill,30%))}
 input[type=range]::-moz-range-track{height:1px;background:var(--hair)}
@@ -341,7 +341,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:rotate(45deg) scale(1.2
 .chk input{position:absolute;opacity:0;pointer-events:none}
 .chk span{display:block;border:1px solid var(--hair);padding:16px 16px 14px;transition:border-color .3s,background .3s;height:100%}
 .chk b{display:block;font:500 16px/1.2 var(--disp);margin-bottom:6px;padding-right:22px}
-.chk small{font:400 11px/1.3 var(--mono);letter-spacing:.06em;color:var(--mut)}
+.chk small{font:400 14.5px/1.3 var(--mono);letter-spacing:0;color:var(--mut)}
 .chk span::after{content:"";position:absolute;right:14px;top:16px;width:12px;height:12px;border:1px solid var(--mut);transition:all .3s var(--ease)}
 .chk input:checked+span{border-color:var(--amb);background:rgba(242,166,90,.07)}
 .chk input:checked+span::after{background:var(--amb);border-color:var(--amb);transform:rotate(45deg)}
@@ -360,7 +360,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:rotate(45deg) scale(1.2
 .pl__meta div{padding:14px 0}
 .pl__meta div+div{border-left:1px solid var(--hair);padding-left:16px}
 .pl__meta strong{display:block;font:500 18px/1.2 var(--disp);margin-top:6px}
-.permit{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(230,237,242,.82);margin:16px 0 22px;padding:12px 14px;border-left:2px solid var(--amb);background:rgba(242,166,90,.06)}
+.permit{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgb(var(--i3)/.82);margin:16px 0 22px;padding:12px 14px;border-left:2px solid var(--amb);background:rgba(242,166,90,.06)}
 .contact{border-top:1px solid var(--hair);padding-top:20px;display:grid;gap:12px}
 .contact .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 .field{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
@@ -383,7 +383,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:rotate(45deg) scale(1.2
 .pj figcaption,.pj .cap{display:flex;justify-content:space-between;gap:16px;padding:14px 0 0;border-top:0}
 .pj .cap .lbl+.lbl{white-space:nowrap;flex:none}
 .pj h3{font:700 clamp(22px,2vw,30px)/1.08 var(--disp);letter-spacing:-.02em;margin:10px 0 6px}
-.pj p{color:rgba(230,237,242,.72);font-size:15px;max-width:44ch}
+.pj p{color:rgb(var(--i3)/.72);font-size:15px;max-width:44ch}
 .pj figure{transition:transform .9s var(--ease)}
 .pj:hover figure img{transform:scale(1.03)}
 .pj figure img{transition:transform 1.2s var(--ease)}
@@ -391,9 +391,9 @@ input[type=range]:active::-webkit-slider-thumb{transform:rotate(45deg) scale(1.2
 
 /* ===== REVIEWS ===== */
 .rev{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:start}
-.pill{display:inline-flex;align-items:center;gap:8px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amb);border:1px solid rgba(242,166,90,.5);border-radius:99px;padding:6px 10px}
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--amb);border:1px solid rgba(242,166,90,.5);border-radius:99px;padding:6px 10px}
 .q blockquote{font:500 clamp(26px,3vw,46px)/1.12 var(--disp);letter-spacing:-.02em;margin:22px 0 22px;text-indent:-.4em}
-.q cite{font:500 11px var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.q cite{font:500 14.5px var(--mono);font-style:normal;letter-spacing:0;text-transform:none;color:var(--mut)}
 .stars{display:inline-flex;gap:3px;margin-left:10px;vertical-align:middle}
 .stars i{width:9px;height:9px;background:var(--amb);transform:rotate(45deg)}
 .qs .q{border-top:1px solid var(--hair);padding:24px 0}
@@ -406,20 +406,20 @@ input[type=range]:active::-webkit-slider-thumb{transform:rotate(45deg) scale(1.2
 .faq details:last-child{border-bottom:1px solid var(--hair)}
 .faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px 1fr 24px;gap:12px;align-items:center;padding:22px 0;font:500 clamp(18px,1.6vw,23px)/1.25 var(--disp)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary span{font:500 10px var(--mono);letter-spacing:.14em;color:var(--mut)}
+.faq summary span{font:500 14.5px var(--mono);letter-spacing:0;color:var(--mut)}
 .faq summary i{width:14px;height:14px;position:relative;justify-self:end}
 .faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--amb);transition:transform .4s var(--ease)}
 .faq summary i::after{transform:rotate(90deg)}
 .faq details[open] summary i::after{transform:rotate(0)}
 .faq summary:hover{color:var(--amb)}
-.faq .a{padding:0 40px 24px 68px;color:rgba(230,237,242,.78);max-width:70ch}
+.faq .a{padding:0 40px 24px 68px;color:rgb(var(--i3)/.78);max-width:70ch}
 @media (max-width:860px){.faq{grid-template-columns:1fr}.faq summary{grid-template-columns:40px 1fr 20px}.faq .a{padding:0 0 22px 52px}}
 
 /* ===== AREA ===== */
 .area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s7);align-items:start}
 .area ol{list-style:none;columns:3;column-gap:var(--s6)}
 .area li{break-inside:avoid;display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--hair);font:500 18px/1.2 var(--disp);transition:color .3s,padding .4s var(--ease)}
-.area li span{font:500 10px var(--mono);color:var(--mut);letter-spacing:.1em}
+.area li span{font:500 14.5px var(--mono);color:var(--mut);letter-spacing:0}
 .area li:hover{color:var(--amb);padding-left:8px}
 @media (max-width:860px){.area{grid-template-columns:1fr}.area ol{columns:2}}
 
@@ -437,16 +437,16 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 .foot a{color:var(--ink)}
 
 /* ===================== ROUND 2 ===================== */
-.tag{display:inline-block;font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border:1px solid var(--hair);border-radius:2px;padding:4px 6px 3px;vertical-align:middle;white-space:nowrap}
+.tag{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--mut);border:1px solid var(--hair);border-radius:2px;padding:4px 6px 3px;vertical-align:middle;white-space:nowrap}
 /* rating line beside every quote button */
-.rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;color:rgba(230,237,242,.72)}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:500 14.5px/1.3 var(--mono);letter-spacing:0;color:rgb(var(--i3)/.72)}
 .rate b{font:700 15px/1 var(--disp);letter-spacing:-.01em;color:var(--ink)}
 .rate .stars{margin-left:0}
 .rate .stars i{width:7px;height:7px}
 
 /* hero quote card */
 .hero__body{grid-template-columns:minmax(0,1fr) clamp(350px,29vw,410px);align-items:end}
-.hero__alt{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:15px;color:rgba(230,237,242,.82)}
+.hero__alt{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:15px;color:rgb(var(--i3)/.82)}
 .hero__alt .lbl{color:var(--mut)}
 .qc{position:relative;border:1px solid var(--hair);background:rgba(10,16,23,.8);-webkit-backdrop-filter:blur(14px) saturate(.9);backdrop-filter:blur(14px) saturate(.9);transition:border-color .8s var(--ease),box-shadow .8s var(--ease);scroll-margin:96px}
 .qc::before,.qc::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--amb);border-style:solid;pointer-events:none}
@@ -477,7 +477,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 .chips--3 .chip:last-child:nth-child(odd){grid-column:auto}
 .chip{position:relative;cursor:pointer;display:block}
 .chip input{position:absolute;opacity:0;pointer-events:none}
-.chip span{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:10px 12px;border:1px solid var(--hair);font:500 14px/1.2 var(--text);color:rgba(230,237,242,.88);transition:border-color .3s,background .3s,color .3s}
+.chip span{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:10px 12px;border:1px solid var(--hair);font:500 14px/1.2 var(--text);color:rgb(var(--i3)/.88);transition:border-color .3s,background .3s,color .3s}
 .chip span::after{content:"";flex:none;width:8px;height:8px;border:1px solid var(--mut);transform:rotate(45deg);transition:background .3s,border-color .3s,transform .4s var(--ease)}
 .chip:hover span{border-color:rgba(242,166,90,.55);color:var(--ink)}
 .chip input:checked+span{border-color:var(--amb);background:rgba(242,166,90,.09);color:var(--ink)}
@@ -489,13 +489,13 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 .qc .field label i{font-style:normal;color:rgba(126,140,153,.8);text-transform:none;letter-spacing:.02em}
 .qc .field input{padding:7px 0 8px;font-size:16px}
 .qc .field input::placeholder{color:rgba(126,140,153,.55)}
-.fe{font:400 12px/1.35 var(--text);color:#F5C796;min-height:0;display:block}
+.fe{font:400 14.5px/1.35 var(--text);color:#F5C796;min-height:0;display:block}
 .fe:empty{display:none}
 .field input[aria-invalid=true]{border-color:#F5C796}
-.qc__err{font:400 13px/1.4 var(--text);color:#F5C796;min-height:19px;margin-top:10px}
-.qc__err:not(:empty)::before{content:"◆ ";font-size:9px;vertical-align:2px}
+.qc__err{font:400 14.5px/1.4 var(--text);color:#F5C796;min-height:19px;margin-top:10px}
+.qc__err:not(:empty)::before{content:"◆ ";font-size:14px;vertical-align:2px}
 .qc__nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
-.qc__back{background:none;border:0;cursor:pointer;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:12px 2px;transition:color .3s,opacity .3s}
+.qc__back{background:none;border:0;cursor:pointer;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--mut);padding:12px 2px;transition:color .3s,opacity .3s}
 .qc__back:hover{color:var(--ink)}
 .qc__back[disabled]{opacity:0;pointer-events:none}
 .qc__nav .btn{padding:15px 20px}
@@ -507,17 +507,17 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 .qc:not(.is-done) .qc__done{height:0;overflow:hidden}
 .qc__done h3,.sent h4{overflow-wrap:anywhere}
 .qc__done h3{font:700 clamp(28px,2.3vw,36px)/1 var(--disp);letter-spacing:-.03em;margin:10px 0 12px}
-.qc__done ol{list-style:none;counter-reset:n;display:grid;gap:7px;font-size:14px;line-height:1.45;color:rgba(230,237,242,.84)}
+.qc__done ol{list-style:none;counter-reset:n;display:grid;gap:7px;font-size:14px;line-height:1.45;color:rgb(var(--i3)/.84)}
 .qc__done ol li{display:grid;grid-template-columns:24px 1fr}
-.qc__done ol li::before{counter-increment:n;content:"0" counter(n);font:500 10px/2 var(--mono);color:var(--amb);letter-spacing:.1em}
-.qc__recap{display:grid;grid-template-columns:auto 1fr;gap:0 14px;margin-top:14px;border-top:1px solid var(--hair);font:500 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.qc__done ol li::before{counter-increment:n;content:"0" counter(n);font:500 14.5px/2 var(--mono);color:var(--amb);letter-spacing:0}
+.qc__recap{display:grid;grid-template-columns:auto 1fr;gap:0 14px;margin-top:14px;border-top:1px solid var(--hair);font:500 14.5px/1.3 var(--mono);letter-spacing:0;text-transform:none}
 .qc__recap dt,.qc__recap dd{padding:7px 0;border-bottom:1px solid var(--hair)}
 .qc__recap dt{color:var(--mut)}
 .qc__recap dd{color:var(--ink);text-align:right;overflow-wrap:anywhere}
-.demo{margin-top:12px;font-size:12.5px;line-height:1.45;color:var(--mut)}
-.demo a{color:rgba(230,237,242,.85);border-bottom:1px solid var(--hair);transition:color .3s,border-color .3s}
+.demo{margin-top:12px;font-size:14.5px;line-height:1.45;color:var(--mut)}
+.demo a{color:rgb(var(--i3)/.85);border-bottom:1px solid var(--hair);transition:color .3s,border-color .3s}
 .demo a:hover{color:var(--amb);border-color:var(--amb)}
-.qc__redo{margin-top:8px;background:none;border:0;cursor:pointer;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:8px 0}
+.qc__redo{margin-top:8px;background:none;border:0;cursor:pointer;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:var(--mut);padding:8px 0}
 .qc__redo:hover{color:var(--ink)}
 @media (max-width:899px){
   .hero__body{grid-template-columns:1fr}
@@ -533,7 +533,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 .creds__in>div{padding:18px 16px 16px;border-left:1px solid var(--hair)}
 .creds__in>div:first-child{border-left:0;padding-left:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:10px}
 .creds strong{display:block;font:500 clamp(16px,1.25vw,19px)/1.2 var(--disp);letter-spacing:-.01em;margin-top:8px}
-.creds small{display:block;font:400 12px/1.35 var(--text);color:var(--mut);margin-top:4px}
+.creds small{display:block;font:400 14.5px/1.35 var(--text);color:var(--mut);margin-top:4px}
 @media (max-width:1100px){.creds__in{grid-template-columns:repeat(3,minmax(0,1fr))}.creds__in>div:nth-child(4){border-left:0;padding-left:0}.creds__in>div:nth-child(n+4){border-top:1px solid var(--hair)}}
 @media (max-width:620px){.creds__in{grid-template-columns:1fr 1fr}.creds__in>div:first-child{grid-column:1/-1;flex-direction:row;align-items:center;padding:14px 0}.creds__in>div{border-top:1px solid var(--hair)}.creds__in>div:nth-child(even){border-left:0;padding-left:0}.creds__in>div:nth-child(odd):not(:first-child){border-left:1px solid var(--hair);padding-left:14px}}
 
@@ -546,15 +546,15 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 .ld__lit img{object-fit:cover;object-position:50% 50%}
 .ld__warm{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle calc(var(--r)*1.1) at var(--x) var(--y),rgba(255,214,160,.14),rgba(242,166,90,.05) 45%,transparent 70%);mix-blend-mode:screen}
 .ld__ring{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*1.24);height:calc(var(--r)*1.24);translate:-50% -50%;border:1px dashed rgba(242,166,90,.42);border-radius:50%;pointer-events:none;transition:opacity .6s var(--ease)}
-.ld__ring span{transition:opacity .2s;position:absolute;left:100%;top:50%;margin-left:10px;white-space:nowrap;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,166,90,.85)}
+.ld__ring span{transition:opacity .2s;position:absolute;left:100%;top:50%;margin-left:10px;white-space:nowrap;font:500 14.5px/1 var(--mono);letter-spacing:0;text-transform:none;color:rgba(242,166,90,.85)}
 .ld.on .ld__ring{opacity:0}
 .ld__hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:12px;padding:14px 16px;pointer-events:none}
-.ld__hud .lbl{color:rgba(230,237,242,.6)}
+.ld__hud .lbl{color:rgb(var(--i3)/.6)}
 .ld__foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:16px;pointer-events:none;background:linear-gradient(0deg,rgba(6,8,11,.7),transparent)}
 .ld__foot .btn{pointer-events:auto;background:rgba(6,8,11,.6)}
 .ld__foot .btn[aria-pressed=true]{background:var(--amb);color:var(--bg)}
 .ld__foot .btn[aria-pressed=true]::before{background:var(--ink)}
-.ld__note{max-width:40ch;font-size:13px;color:rgba(230,237,242,.66)}
+.ld__note{max-width:40ch;font-size:14.5px;color:rgb(var(--i3)/.66)}
 .ld__cap{display:flex;justify-content:space-between;gap:16px;margin-top:14px}
 .lt-a text{font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .lt-a .bk{fill:rgba(8,11,15,.72)}
@@ -575,7 +575,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 .ba__before{clip-path:inset(0 calc(100% - var(--p)*1%) 0 0);border:0;z-index:1}
 .ba__before svg{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
 .ba__before img{object-position:50% 50%}
-.ba__tag{position:absolute;top:14px;z-index:3;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:7px 10px;border:1px solid var(--hair);background:rgba(10,16,23,.72);border-radius:99px}
+.ba__tag{position:absolute;top:14px;z-index:3;font:500 12px/1 var(--mono);letter-spacing:0;text-transform:none;padding:7px 10px;border:1px solid var(--hair);background:rgba(10,16,23,.72);border-radius:99px}
 .ba__tag--b{left:14px;opacity:clamp(0,calc((var(--p) - 4)/8),1)}
 .ba__tag--a{right:14px;opacity:clamp(0,calc((96 - var(--p))/8),1);color:var(--amb);border-color:rgba(242,166,90,.5)}
 .ba__handle{position:absolute;top:0;bottom:0;left:calc(var(--p)*1%);width:44px;margin-left:-22px;z-index:4;cursor:ew-resize;outline:none}
@@ -586,7 +586,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 .ba__handle:focus-visible::before{width:3px;margin-left:-1px}
 .ba__cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;padding-top:16px}
 .ba__cap h3{font:700 clamp(22px,2vw,30px)/1.08 var(--disp);letter-spacing:-.02em;margin:10px 0 6px}
-.ba__cap p{color:rgba(230,237,242,.72);font-size:15px;max-width:58ch}
+.ba__cap p{color:rgb(var(--i3)/.72);font-size:15px;max-width:58ch}
 @media (max-width:760px){.ba__frame{aspect-ratio:4/5}.ba__cap{grid-template-columns:1fr}}
 
 /* ===== MAP ===== */
@@ -595,7 +595,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 .chk-area .row{display:flex;gap:10px;align-items:flex-end;margin-top:10px}
 .chk-area .field{flex:1}
 .chk-area .btn{padding:13px 18px}
-.chk-area output{display:block;min-height:3em;margin-top:14px;font-size:15px;line-height:1.45;color:rgba(230,237,242,.86)}
+.chk-area output{display:block;min-height:3em;margin-top:14px;font-size:15px;line-height:1.45;color:rgb(var(--i3)/.86)}
 .chk-area output b{color:var(--amb);font-weight:500}
 .map{position:relative;border:1px solid var(--hair);background:rgba(12,23,34,.5)}
 .map svg{display:block;width:100%;height:auto}
@@ -611,8 +611,8 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 @media (max-width:760px){.map__lbl{position:sticky;left:0;top:0;padding:12px 14px 0;width:max-content}}
 .mp-river{fill:none;stroke:#183449;stroke-linecap:round;stroke-linejoin:round}
 .mp-edge{fill:none;stroke:rgba(127,180,214,.35);stroke-width:1}
-.mp-hood text{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;fill:rgba(230,237,242,.62);transition:fill .4s}
-.mp-hood path{stroke:rgba(230,237,242,.45);stroke-width:1;fill:none}
+.mp-hood text{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;fill:rgb(var(--i3)/.62);transition:fill .4s}
+.mp-hood path{stroke:rgb(var(--i3)/.45);stroke-width:1;fill:none}
 .mp-hood.hit text{fill:var(--amb)}
 .mp-hood.hit path{stroke:var(--amb)}
 .mp-hit{fill:none;stroke:var(--amb);stroke-width:1;opacity:0}
@@ -631,7 +631,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 .tip.below{transform:translate(-50%,14px) translateY(-6px)}
 .tip.below.on{transform:translate(-50%,14px)}
 .tip b{display:block;font:500 16px/1.2 var(--disp);margin:4px 0 2px}
-.tip span{font:500 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.tip span{font:500 14.5px/1.3 var(--mono);letter-spacing:0;text-transform:none;color:var(--mut)}
 @media (max-width:860px){.area{grid-template-columns:minmax(0,1fr)}}
 .map{min-width:0}
 
@@ -639,12 +639,12 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 .ow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,6vw,110px);align-items:start}
 .ow__pic{aspect-ratio:4/5}
 .ow h2{font:700 var(--d2)/.95 var(--disp);letter-spacing:-.035em;max-width:13ch;margin:22px 0 28px}
-.ow blockquote{font:500 clamp(19px,1.6vw,24px)/1.38 var(--disp);letter-spacing:-.01em;max-width:34ch;color:rgba(230,237,242,.92)}
+.ow blockquote{font:500 clamp(19px,1.6vw,24px)/1.38 var(--disp);letter-spacing:-.01em;max-width:34ch;color:rgb(var(--i3)/.92)}
 .ow__sig{display:flex;align-items:center;gap:14px;margin-top:22px}
 .ow__sig::before{content:"";width:36px;height:1px;background:var(--amb)}
 .ow__crew{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;margin-top:40px;padding-top:22px;border-top:1px solid var(--hair)}
 .ow__crew figure{aspect-ratio:4/5}
-.ow__crew p:not(.lbl){font-size:15px;color:rgba(230,237,242,.76);max-width:44ch;margin-top:8px}
+.ow__crew p:not(.lbl){font-size:15px;color:rgb(var(--i3)/.76);max-width:44ch;margin-top:8px}
 .ow__cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:36px}
 @media (max-width:860px){.ow{grid-template-columns:1fr}.ow__pic{max-width:440px}.ow__crew{grid-template-columns:96px 1fr}}
 
@@ -656,7 +656,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 
 /* sticky Call + Quote bar (phones) */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;grid-template-columns:auto 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(9,14,20,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--hair);transform:translateY(105%);transition:transform .6s var(--ease)}
-.sticky a{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 18px;border-radius:99px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--hair);transition:background .3s,transform .2s}
+.sticky a{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 18px;border-radius:99px;font:500 14.5px var(--mono);letter-spacing:0;text-transform:none;border:1px solid var(--hair);transition:background .3s,transform .2s}
 .sticky a:active{transform:scale(.97)}
 .sticky a+a{background:var(--amb);color:var(--bg);border-color:var(--amb)}
 .sticky.show{transform:none}
@@ -668,18 +668,55 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 .xh i{position:absolute;background:rgba(242,166,90,.18)}
 .xh .h{left:0;right:0;height:1px;top:0}
 .xh .v{top:0;bottom:0;width:1px;left:0}
-.xh span{opacity:0;transition:opacity .15s;position:absolute;left:0;top:0;font:500 10px var(--mono);letter-spacing:.1em;color:rgba(242,166,90,.8);white-space:nowrap}
+.xh span{opacity:0;transition:opacity .15s;position:absolute;left:0;top:0;font:500 14.5px var(--mono);letter-spacing:0;color:rgba(242,166,90,.8);white-space:nowrap}
 @media (hover:none),(pointer:coarse){.xh{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-delay:0s!important;animation-duration:.01ms!important}.qc *{transition:none!important}}
 /* the "want this" link is easy to tap */
 .concept>a{position:relative}.concept>a::after{content:"";position:absolute;inset:-15px -14px}
+
+/* ===== real photos, plainer and lighter (Dec 2026) ===== */
+.lite{--bg:#F5F3EF;--bg2:#fff;--ink:#14202C;--i3:20 32 44;--mut:#4D5A67;--grid:rgb(20 32 44/.06);--hair:rgb(20 32 44/.18);--amb:#A3591A;--amb-d:#8A4C10;background:var(--bg);color:var(--ink)}
+#rooms,#faq{--bg:#fff}
+main,.nav{padding-left:0}footer{padding-left:var(--pad)!important}.q blockquote{text-indent:0}
+.xh{display:none!important}
+.lbl{font-size:14.5px}
+.hero::before{background:linear-gradient(90deg,rgb(14 22 32/.88),rgb(14 22 32/.5) 48%,rgb(14 22 32/.05) 78%),linear-gradient(0deg,rgb(14 22 32/.7),rgb(14 22 32/0) 40%)}
+.hero__media img{object-position:50% 50%}
+.creds,.lights,.planner,#area,#owner,.cta,.cut,footer{background:#0E1620}
+.sec,.rooms,.lights{padding-block:clamp(56px,6vw,96px)}
+#area{padding-top:clamp(56px,6vw,96px)!important}
+.cta{padding-block:clamp(72px,8vw,130px)}
+.sh{margin-bottom:clamp(28px,3.4vw,56px)}
+.rooms .sh{padding:0 var(--pad)}
+.proj{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(40px,4vw,64px)}
+.proj .pj{grid-column:auto;margin:0;width:auto}.proj .pj figure{aspect-ratio:7/5}
+.proj .pj .cap{flex-direction:column;gap:2px}.pj h3{margin:8px 0 0}
+.proj .ph,.proj .ph::before,.dry .ph::before{border:0}
+.ba__tag{background:rgb(0 0 0/.72)!important;color:#fff!important}
+.cut{height:auto;min-height:0;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:start;padding-block:clamp(56px,6vw,96px)}
+.cut::before{display:none}
+.cut__stage{padding:0 clamp(24px,3vw,48px) 0 var(--pad);position:sticky;top:32px}
+.cut__panel{padding:0 var(--pad) 0 clamp(24px,3vw,48px);background:none}
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px}
+.stages figure{margin:0}.stages img{width:100%;aspect-ratio:7/5;object-fit:cover}.stages figcaption{margin-top:8px;font-size:16px}
+.cut .cut__list li{opacity:1;position:static;transform:none;padding:14px 0;border-top:1px solid var(--hair)}
+.cut .cut__list li h3{font-size:18px}.cut .cut__list li p{max-height:none;margin-top:6px;font-size:15px}
+.cut__list li .meta{font-size:14.5px;line-height:1.4;margin-top:6px}
+.room__plan{background:none;border:0;overflow:hidden}.room__plan img{width:100%;height:100%;object-fit:cover}
+.room__no{justify-content:flex-start}
+.ld>.ld__raw{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42)}
+.process li b{display:none}
+.faq summary{grid-template-columns:1fr 24px}.faq .a{padding-left:0}
+@media (max-width:980px){.cut{grid-template-columns:1fr}.cut__stage{position:static;padding:0 var(--pad) 32px}.cut .cut__panel{padding:0 var(--pad);border:0}.cut .cut__panel h2,.cut .cut__panel>.lbl{display:block}.cut .cut__list{display:block;min-height:0}}
+@media (max-width:860px){.proj{grid-template-columns:1fr}}
+@media (max-width:760px){.hero::before{background:linear-gradient(0deg,#0E1620 42%,rgb(14 22 32/.45) 78%,rgb(14 22 32/.35))}.hero__media img{object-position:60% 50%}.hero__media{bottom:45%}.stages{gap:16px 10px}}
 </style>
 </head>
 <body>
 <div class="pre" aria-hidden="true">
   <div>
     <svg viewBox="0 0 300 120"><path pathLength="1" d="M10 30 H290 M10 30 V110 H290 V30 M40 110 V60 H260 V110"/><path pathLength="1" d="M0 22 H300 M150 0 V20 M10 118 H290"/></svg>
-    <p class="lbl">Sheet A-00 · drawing the section</p>
+    <p class="lbl">Below Grade Co.</p>
   </div>
 </div>
 
@@ -687,8 +724,6 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
   <p><span class="concept__dot" aria-hidden="true"></span><span class="concept__tag">Concept</span><span class="concept__long"><span class="cb1">A one-page website designed by Ottawa Web SEO for Ottawa basement finishers. </span>Below Grade Co. is not a real company.</span><span class="concept__short">Concept site by Ottawa Web SEO</span></p>
   <a href="/preview-nw9vtf4u/#start"><span class="concept__long">Want this for your business? →</span><span class="concept__short">Want this? →</span></a>
 </div>
-
-<aside class="rail" aria-hidden="true"><span>Below Grade Co. · Ottawa</span><i></i><span><span id="railNo">A-00</span> · <span id="railName">Cover</span></span></aside>
 
 <header class="nav">
   <div class="nav__in">
@@ -709,12 +744,12 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 </header>
 
 <nav class="menu" id="menu" aria-label="Mobile">
-  <a href="#cut"><span>01</span>The build</a>
-  <a href="#rooms"><span>02</span>Rooms</a>
-  <a href="#planner"><span>03</span>Prices</a>
-  <a href="#projects"><span>04</span>Projects</a>
-  <a href="#faq"><span>05</span>FAQ</a>
-  <a href="#quote"><span>06</span>Free quote</a>
+  <a href="#cut">The build</a>
+  <a href="#rooms">Rooms</a>
+  <a href="#planner">Prices</a>
+  <a href="#projects">Projects</a>
+  <a href="#faq">FAQ</a>
+  <a href="#quote">Free quote</a>
   <p>Dry first, permit always, one fixed price before we frame. Call <a href="tel:+16135550142" style="display:inline;font:inherit;color:var(--amb)">(613) 555-0142</a>.</p>
 </nav>
 
@@ -722,18 +757,8 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 <!-- HERO -->
 <section class="hero" data-sheet="A-00" data-name="Cover" data-tone="#0E1620" aria-labelledby="h1">
   <div class="hero__media">
-    <img src="assets/hero.jpg" srcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" sizes="(max-width:600px) 144vw, (max-width:1000px) 105vw, 107vw" alt="A finished basement family room at night: pot lights over a slatted oak feature wall, a low charcoal sofa and a snowy window well." fetchpriority="high">
+    <img src="assets/hero.webp" srcset="assets/hero-s.webp 800w, assets/hero.webp 2000w" sizes="100vw" alt="A finished basement with pot lights, leather sofas and a games area" fetchpriority="high">
   </div>
-  <div class="hero__grid dotgrid" aria-hidden="true"></div>
-  <svg class="hero__bp" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path class="dl" pathLength="1" d="M520 150 H960"/>
-    <path class="dl" pathLength="1" d="M520 140 V160 M960 140 V160"/>
-    <text x="640" y="138">17'-6"  FAMILY ROOM</text>
-    <path class="dl" pathLength="1" d="M500 205 H940 M500 205 V330"/>
-    <circle class="dl a" pathLength="1" cx="742" cy="330" r="30"/>
-    <path class="dl a" pathLength="1" d="M742 300 V262 H840"/>
-    <text x="848" y="266">R-22 WALL</text>
-  </svg>
   <div class="hero__body">
     <div>
       <p class="lbl fade-in" style="--i:0"><b>●</b> Basement finishing · Ottawa, ON</p>
@@ -746,7 +771,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
     </div>
     <aside class="qc fade-in" id="quote" style="--i:3" aria-labelledby="qcH">
       <div class="qc__head">
-        <p class="lbl"><b>Q-01</b> · Free quote<span class="qc__60"> · 60 seconds</span></p>
+        <p class="lbl">Free quote<span class="qc__60"> · 60 seconds</span></p>
         <p class="lbl" aria-hidden="true"><span id="qcNo">01</span> / 03</p>
       </div>
       <div class="qc__prog" aria-hidden="true"><i id="qcProg"></i></div>
@@ -800,7 +825,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
           <p class="rate"><b>4.9</b><span class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>212 Google reviews</span><span class="tag">Example</span><span class="sr">Example rating: 4.9 out of 5 from 212 Google reviews.</span></p>
         </form>
         <div class="qc__done" tabindex="-1" role="status" aria-live="polite">
-          <p class="lbl"><b>●</b> Q-01 · Received</p>
+          <p class="lbl"><b>●</b> Received</p>
           <h3>Got it, <span id="qdName">there</span>.</h3>
           <ol>
             <li><span>Greg calls you within one business day from (613) 555-0142 to book a free site visit.</span></li>
@@ -819,7 +844,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 <!-- CREDENTIALS -->
 <section class="creds" data-tone="#0E1620" aria-label="Credentials and warranty (example)">
   <div class="creds__in">
-    <div><p class="lbl">Sheet notes</p><span class="tag">Example</span></div>
+    <div><p class="lbl">On paper</p><span class="tag">Example</span></div>
     <div><p class="lbl">Safety</p><strong>WSIB cleared</strong><small>Certificate on request</small></div>
     <div><p class="lbl">Insurance</p><strong>$5M liability</strong><small>Your house, covered</small></div>
     <div><p class="lbl">Permits</p><strong>City of Ottawa, pulled by us</strong><small>Every inspection booked</small></div>
@@ -828,357 +853,203 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
   </div>
 </section>
 
-<!-- SECTION CUT -->
+<section class="sec lite" id="projects" data-sheet="A-06" data-name="Projects" data-tone="#F5F3EF" aria-labelledby="pjH">
+  <header class="sh">
+    <p class="lbl">Recent work</p>
+    <h2 id="pjH" data-rv>Four rooms that used to be basements.</h2>
+  </header>
+  <div class="ba" data-rv>
+    <div class="ba__frame" id="ba">
+      <img src="assets/hero.jpg" srcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" sizes="(max-width:600px) 144vw, (max-width:1000px) 105vw, 107vw" alt="After: the finished family room, with a slatted oak feature wall, pot lights, a charcoal sofa and a large egress window with snow outside." loading="lazy">
+      <div class="ba__before ph">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#rawScene"/></svg>
+        <img src="assets/before.jpg" srcset="assets/m/before-640.jpg 640w, assets/m/before-960.jpg 960w, assets/m/before-1400.jpg 1400w, assets/before.jpg 1800w" sizes="(max-width:600px) 144vw, (max-width:1000px) 82vw, 88vw" alt="Before: the same basement unfinished, with bare concrete walls with old water lines, open joists, a dehumidifier and a single bulb." loading="lazy" onerror="this.remove()">
+      </div>
+      <span class="ba__tag ba__tag--b" aria-hidden="true">Before</span><span class="ba__tag ba__tag--a" aria-hidden="true">After</span>
+      <div class="ba__handle" role="slider" tabindex="0" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% before"><i></i></div>
+    </div>
+    <div class="ba__cap">
+      <div>
+        <span class="lbl">Alta Vista · Example project</span>
+        <h3>Same room, eleven weeks apart.</h3>
+        <p>A 1974 pour with old water lines under the window and one bare bulb. We stopped the damp, resealed the same window, framed and insulated to R-22, and lit it like a living room.</p>
+      </div>
+      <span class="lbl">Drag to compare · 860 sq ft · 11 wks · $52,000 before HST</span>
+    </div>
+  </div>
+  <div class="proj">
+    <article class="pj pj1">
+      <figure class="ph" data-rv="clip"><img src="assets/work-family.webp" srcset="assets/work-family-s.webp 800w, assets/work-family.webp 1400w" sizes="(max-width:860px) 92vw, 31vw" alt="Large finished basement family room with a bar and stove" style="object-position:50% 60%" loading="lazy"></figure>
+      <div class="cap"><span class="lbl">Kanata · Example project</span><span class="lbl">1,150 sq ft · 10 wks · $78,000</span></div>
+      <h3>A media room with space for everyone.</h3>
+      
+    </article>
+    <article class="pj pj2">
+      <figure class="ph" data-rv="clip" style="--d:1"><img src="assets/work-bar.webp" srcset="assets/work-bar-s.webp 800w, assets/work-bar.webp 1400w" sizes="(max-width:860px) 92vw, 31vw" alt="Dark home bar with four white stools" style="object-position:50% 50%" loading="lazy"></figure>
+      <div class="cap"><span class="lbl">The Glebe · Example</span><span class="lbl">640 sq ft · $71,000</span></div>
+      <h3>A 1920s basement, now a bar.</h3>
+      
+    </article>
+    <article class="pj pj3">
+      <figure class="ph" data-rv="clip"><img src="assets/work-suite.webp" srcset="assets/work-suite-s.webp 800w, assets/work-suite.webp 1400w" sizes="(max-width:860px) 92vw, 31vw" alt="Finished basement bedroom with an egress window" style="object-position:60% 50%" loading="lazy"></figure>
+      <div class="cap"><span class="lbl">Barrhaven · Example project</span><span class="lbl">980 sq ft · 9 wks · $72,000</span></div>
+      <h3>Guest suite with its own way out.</h3>
+      
+    </article>
+  </div>
+</section>
+
+<!-- HOW IT IS BUILT -->
 <section class="cut" id="cut" data-sheet="A-01" data-name="Section cut" data-tone="#0E1620" aria-labelledby="cutH">
   <div class="cut__stage">
-    <div class="cut__top">
-      <p class="lbl">Section A–A · Scale 1:24</p>
-      <p class="lbl">Stage <b id="stNo">00</b> / 05</p>
-    </div>
-    <div class="cut__svg">
-      <svg class="cs" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="csT">
-        <title id="csT">Cross-section of an Ottawa basement being finished layer by layer: foundation, drainage membrane, framing, insulation, drywall and the finished room.</title>
-        <defs>
-          <pattern id="hatchSoil" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="rgba(126,140,153,.32)" stroke-width="1"/></pattern>
-          <pattern id="hatchConc" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#18232F"/><circle cx="5" cy="6" r="1.2" fill="rgba(230,237,242,.4)"/><circle cx="15" cy="15" r="1" fill="rgba(230,237,242,.3)"/><path d="M14 4 l3 4 h-5z" fill="none" stroke="rgba(230,237,242,.3)" stroke-width=".8"/></pattern>
-          <pattern id="dotGravel" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="none" stroke="rgba(126,140,153,.5)" stroke-width=".8"/><circle cx="8" cy="8" r="1.1" fill="none" stroke="rgba(126,140,153,.4)" stroke-width=".8"/></pattern>
-          <pattern id="hatchFoam" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="rgba(242,166,90,.18)"/><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(242,166,90,.8)" stroke-width="1"/></pattern>
-          <radialGradient id="glowG" cx="45%" cy="70%" r="70%"><stop offset="0" stop-color="#F2A65A" stop-opacity=".42"/><stop offset=".6" stop-color="#F2A65A" stop-opacity=".1"/><stop offset="1" stop-color="#F2A65A" stop-opacity="0"/></radialGradient>
-          <linearGradient id="coneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD3A1" stop-opacity=".5"/><stop offset="1" stop-color="#F2A65A" stop-opacity="0"/></linearGradient>
-          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#7FB4D6" stroke-width="1.6"/></marker>
-          <marker id="ahA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#F2A65A" stroke-width="1.6"/></marker>
-        </defs>
-        <!-- above grade (existing) -->
-        <g>
-          <path class="ln2" d="M160 212 V40 M1040 212 V40 M160 40 H1040"/>
-          <path class="ln1" d="M150 212 H1050 M150 240 H1050"/>
-          <path class="ln2" d="M420 212 V110 H560 V212"/>
-          <rect x="700" y="90" width="150" height="80" class="ln2"/>
-          <text class="txt" x="600" y="30" text-anchor="middle">Main floor · existing</text>
-        </g>
-        <!-- soil + grade -->
-        <rect class="soil" x="0" y="252" width="160" height="508"/>
-        <rect class="soil" x="1040" y="252" width="160" height="508"/>
-        <rect class="soil" x="160" y="700" width="880" height="60"/>
-        <path class="ln1" d="M0 266 L160 252 M1040 252 L1200 266"/>
-        <path d="M10 265 l4 -8 M40 262 l4 -8 M70 259 l4 -8 M100 257 l4 -8 M130 254 l4 -8 M1060 255 l4 -8 M1090 258 l4 -8 M1120 261 l4 -8 M1150 263 l4 -8 M1180 265 l4 -8" stroke="rgba(126,140,153,.6)" stroke-width="1"/>
-        <text class="txt" x="12" y="290">Grade</text>
-        <rect class="gravel" x="235" y="660" width="730" height="40"/>
-        <!-- foundation -->
-        <rect class="conc" x="160" y="240" width="40" height="420"/>
-        <rect class="conc" x="1000" y="240" width="40" height="420"/>
-        <rect class="conc" x="125" y="660" width="110" height="36"/>
-        <rect class="conc" x="965" y="660" width="110" height="36"/>
-        <rect class="conc" x="200" y="640" width="800" height="20"/>
-        <circle cx="105" cy="682" r="12" class="ln1" stroke-dasharray="3 3"/>
-        <circle cx="1095" cy="682" r="12" class="ln1" stroke-dasharray="3 3"/>
-        <text class="txt" x="12" y="728">Weeping tile</text>
-        <!-- moisture -->
-        <g id="moist">
-          <path class="arrow" style="--dx:30px" marker-end="url(#ah)" d="M70 330 H130"/>
-          <path class="arrow" style="--dx:30px" marker-end="url(#ah)" d="M50 410 H130"/>
-          <path class="arrow" style="--dx:30px" marker-end="url(#ah)" d="M70 490 H130"/>
-          <path class="arrow" style="--dx:30px" marker-end="url(#ah)" d="M50 570 H130"/>
-          <path class="arrow" style="--dx:-30px" marker-end="url(#ah)" d="M1130 360 H1070"/>
-          <path class="arrow" style="--dx:-30px" marker-end="url(#ah)" d="M1150 450 H1070"/>
-          <path class="arrow" style="--dx:-30px" marker-end="url(#ah)" d="M1130 540 H1070"/>
-          <path class="arrow" style="--dx:0;--dy:-22px" marker-end="url(#ah)" d="M420 740 V712"/>
-          <path class="arrow" style="--dx:0;--dy:-22px" marker-end="url(#ah)" d="M600 744 V712"/>
-          <path class="arrow" style="--dx:0;--dy:-22px" marker-end="url(#ah)" d="M780 740 V712"/>
-          <text class="txt" x="1188" y="300" text-anchor="end" style="fill:#7FB4D6">Spring melt</text>
-        </g>
-        <!-- stage 1: membrane + sump -->
-        <g id="mem">
-          <path id="memL" class="dl" pathLength="1" stroke="#F2A65A" stroke-width="1.4"/>
-          <path id="memR" class="dl" pathLength="1" stroke="#F2A65A" stroke-width="1.4"/>
-          <g id="sump" class="fade">
-            <rect x="880" y="636" width="56" height="74" fill="#0E1620" stroke="#E6EDF2" stroke-width="1.2"/>
-            <rect x="894" y="680" width="28" height="24" fill="none" stroke="#F2A65A" stroke-width="1.2"/>
-            <path d="M908 680 V560 H994" fill="none" stroke="#F2A65A" stroke-width="1.4"/>
-            <text class="txt a" x="872" y="728" text-anchor="end">Sump</text>
-          </g>
-          <g id="drain" class="fade">
-            <path class="arrow" marker-end="url(#ahA)" d="M190 300 V330"/>
-            <path class="arrow" marker-end="url(#ahA)" d="M190 450 V480"/>
-            <path class="arrow" marker-end="url(#ahA)" d="M1010 380 V410" style="animation-delay:.7s"/>
-          </g>
-        </g>
-        <!-- stage 2: framing (back wall studs) -->
-        <g id="backStuds" stroke="rgba(230,237,242,.42)" stroke-width="1"></g>
-        <!-- stage 4 back fill (drywall face) -->
-        <rect id="backfill" class="fade" x="242" y="254" width="716" height="372" fill="#142030"/>
-        <rect id="glow" class="fade" x="200" y="240" width="800" height="400" fill="url(#glowG)"/>
-        <g id="frame" stroke="#E6EDF2" stroke-width="1.2">
-          <rect class="dl st-frame" pathLength="1" x="214" y="252" width="24" height="374"/>
-          <rect class="dl st-frame" pathLength="1" x="962" y="252" width="24" height="374"/>
-          <path class="dl st-frame" pathLength="1" d="M214 626 H238 M214 252 H238 M962 626 H986 M962 252 H986"/>
-        </g>
-        <!-- stage 3: insulation -->
-        <g id="ins">
-          <rect class="fade" x="208" y="250" width="6" height="378" fill="url(#hatchFoam)"/>
-          <rect class="fade" x="986" y="250" width="6" height="378" fill="url(#hatchFoam)"/>
-          <rect class="fade" x="214" y="628" width="772" height="12" fill="url(#hatchFoam)"/>
-          <path id="battL" class="dl" pathLength="1" stroke="#F2A65A" stroke-width="1.2"/>
-          <path id="battR" class="dl" pathLength="1" stroke="#F2A65A" stroke-width="1.2"/>
-          <g id="rlab" class="fade"><text class="txt a" x="252" y="300">R-22 wall</text><text class="txt a" x="948" y="300" text-anchor="end">R-22 wall</text><text class="txt a" x="600" y="618" text-anchor="middle">Insulated subfloor</text></g>
-        </g>
-        <!-- stage 4: drywall -->
-        <g id="dwall" stroke="#E6EDF2" stroke-width="3">
-          <path class="dl" pathLength="1" d="M240 254 V626"/>
-          <path class="dl" pathLength="1" d="M960 254 V626"/>
-          <path class="dl" pathLength="1" d="M240 253 H960"/>
-        </g>
-        <g id="dimH" class="fade">
-          <path class="ln1" d="M1120 253 V626 M1110 253 H1130 M1110 626 H1130" stroke="#F2A65A"/>
-          <text class="txt a" x="1140" y="445" transform="rotate(90 1140 445)" text-anchor="middle">7'-10" clear</text>
-        </g>
-        <!-- stage 5: finished -->
-        <g id="pots"><circle cx="330" cy="257" r="5" fill="#2A3644"/><circle cx="470" cy="257" r="5" fill="#2A3644"/><circle cx="610" cy="257" r="5" fill="#2A3644"/><circle cx="750" cy="257" r="5" fill="#2A3644"/><circle cx="890" cy="257" r="5" fill="#2A3644"/></g>
-        <g id="cones"><path class="fade" fill="url(#coneG)" d="M322 260 L262 626 H398 L338 260Z"/><path class="fade" fill="url(#coneG)" d="M462 260 L402 626 H538 L478 260Z"/><path class="fade" fill="url(#coneG)" d="M602 260 L542 626 H678 L618 260Z"/><path class="fade" fill="url(#coneG)" d="M742 260 L682 626 H818 L758 260Z"/><path class="fade" fill="url(#coneG)" d="M882 260 L822 626 H958 L898 260Z"/></g>
-        <g id="furn" stroke="#E6EDF2" stroke-width="1.4" stroke-linejoin="round">
-          <g id="slats" stroke="rgba(242,166,90,.75)" stroke-width="1"></g>
-          <path class="dl" pathLength="1" d="M690 380 H880 M690 440 H880"/>
-          <g id="bottles" class="fade" fill="rgba(242,166,90,.55)" stroke="none"></g>
-          <path class="dl" pathLength="1" d="M662 540 H908 M670 540 V626 M900 540 V626 M670 584 H900"/>
-          <path class="dl" pathLength="1" d="M700 566 H730 M715 566 V626 M752 566 H782 M767 566 V626"/>
-          <rect class="dl" pathLength="1" x="340" y="360" width="150" height="110"/>
-          <path class="dl" pathLength="1" d="M355 375 H420 V455 H355Z"/>
-          <path class="dl" pathLength="1" d="M300 586 V548 Q300 540 308 540 H532 Q540 540 540 548 V586"/>
-          <path class="dl" pathLength="1" d="M282 612 V566 Q282 560 290 560 H302 Q308 560 308 566 V612 Z M532 612 V566 Q532 560 540 560 H550 Q558 560 558 566 V612 Z"/>
-          <path class="dl" pathLength="1" d="M308 586 H532 V612 H308 Z M420 586 V612 M300 612 V626 M540 612 V626"/>
-          <path class="dl" pathLength="1" d="M563 440 H587 L595 470 H555 Z M575 470 V620 M562 624 H588"/>
-          <circle class="fade" cx="575" cy="476" r="26" fill="url(#coneG)" stroke="none"/>
-          <rect class="fade" x="262" y="620" width="330" height="6" fill="rgba(242,166,90,.45)" stroke="none"/>
-          <path class="dl" pathLength="1" stroke-width="2.5" d="M242 626 H958"/>
-        </g>
-        <g id="lit" class="fade"><text class="txt a" x="600" y="226" text-anchor="middle">22°C in January</text></g>
-        <!-- stage markers -->
-        <g class="mk" data-mk="0"><circle cx="180" cy="420" r="5"/><circle cx="180" cy="420" r="8"/></g>
-        <g class="mk" data-mk="1"><circle cx="205" cy="380" r="5"/><circle cx="205" cy="380" r="8"/></g>
-        <g class="mk" data-mk="2"><circle cx="226" cy="330" r="5"/><circle cx="226" cy="330" r="8"/></g>
-        <g class="mk" data-mk="3"><circle cx="226" cy="520" r="5"/><circle cx="226" cy="520" r="8"/></g>
-        <g class="mk" data-mk="4"><circle cx="600" cy="253" r="5"/><circle cx="600" cy="253" r="8"/></g>
-        <g class="mk" data-mk="5"><circle cx="785" cy="500" r="5"/><circle cx="785" cy="500" r="8"/></g>
-      </svg>
+<div class="stages">
+      <figure><img src="assets/stage-bare.webp" srcset="assets/stage-bare-s.webp 800w, assets/stage-bare.webp 1200w" sizes="(max-width:900px) 46vw, 31vw" alt="Unfinished basement with bare concrete and open joists" style="object-position:50% 50%" loading="lazy"><figcaption>Bare concrete</figcaption></figure>
+      <figure><img src="assets/stage-framed.webp" srcset="assets/stage-framed-s.webp 800w, assets/stage-framed.webp 1200w" sizes="(max-width:900px) 46vw, 31vw" alt="Room framed with new wood studs" style="object-position:50% 50%" loading="lazy"><figcaption>Framed</figcaption></figure>
+      <figure><img src="assets/stage-drywall.webp" srcset="assets/stage-drywall-s.webp 800w, assets/stage-drywall.webp 1200w" sizes="(max-width:900px) 46vw, 31vw" alt="Worker in a room with new drywall" style="object-position:50% 50%" loading="lazy"><figcaption>Drywall up</figcaption></figure>
+      <figure><img src="assets/stage-finished.webp" srcset="assets/stage-finished-s.webp 800w, assets/stage-finished.webp 1200w" sizes="(max-width:900px) 46vw, 31vw" alt="Finished basement room with carpet and pot lights" style="object-position:50% 50%" loading="lazy"><figcaption>Finished</figcaption></figure>
     </div>
   </div>
   <div class="cut__panel">
-    <p class="lbl">A-01 · The build</p>
+    <p class="lbl">The build</p>
     <h2 id="cutH">Six layers between your family and the concrete.</h2>
     <ol class="cut__list" id="cutList">
-      <li data-i="0" class="on"><h3><span>00</span>Foundation, as found</h3><p>Poured concrete, a 4" slab and Ottawa groundwater. Every spring melt pushes moisture through the wall and up through the floor. We measure it before we quote.<span class="meta">Moisture readings · wall + slab</span></p></li>
-      <li data-i="1"><h3><span>01</span>Drainage membrane</h3><p>Dimpled membrane on the wall gives any water an air gap and a path down to the sump, instead of into your drywall.<span class="meta">8 mm air gap · sump checked</span></p></li>
-      <li data-i="2"><h3><span>02</span>Framing</h3><p>2×4 walls at 16" on centre, pressure-treated bottom plates on a sill gasket, held off the concrete. Square corners, straight lines.<span class="meta">Framing inspection booked</span></p></li>
-      <li data-i="3"><h3><span>03</span>Insulation</h3><p>R-10 rigid foam on the wall, R-12 batts in the cavity: R-22 total. Insulated subfloor panels so February stays under the floor.<span class="meta">R-12 + R-10 = R-22</span></p></li>
-      <li data-i="4"><h3><span>04</span>Drywall</h3><p>1/2" board, taped and mudded in three coats. We only drop the ceiling where ducts force it: 7'-10" clear in this example.<span class="meta">Level 4 finish</span></p></li>
-      <li data-i="5"><h3><span>05</span>The finished room</h3><p>Pot lights on dimmers, warm floors, a wet bar against a slat wall. The best room in the house is downstairs.<span class="meta">Final inspection · keys back</span></p></li>
+      <li data-i="0" class="on"><h3>Foundation, as found</h3><p>Poured concrete, a 4" slab and Ottawa groundwater. Every spring melt pushes moisture through the wall and up through the floor. We measure it before we quote.<span class="meta">Moisture readings · wall + slab</span></p></li>
+      <li data-i="1"><h3>Drainage membrane</h3><p>Dimpled membrane on the wall gives any water an air gap and a path down to the sump, instead of into your drywall.<span class="meta">8 mm air gap · sump checked</span></p></li>
+      <li data-i="2"><h3>Framing</h3><p>2×4 walls at 16" on centre, pressure-treated bottom plates on a sill gasket, held off the concrete. Square corners, straight lines.<span class="meta">Framing inspection booked</span></p></li>
+      <li data-i="3"><h3>Insulation</h3><p>R-10 rigid foam on the wall, R-12 batts in the cavity: R-22 total. Insulated subfloor panels so February stays under the floor.<span class="meta">R-12 + R-10 = R-22</span></p></li>
+      <li data-i="4"><h3>Drywall</h3><p>1/2" board, taped and mudded in three coats. We only drop the ceiling where ducts force it: 7'-10" clear in this example.<span class="meta">Level 4 finish</span></p></li>
+      <li data-i="5"><h3>The finished room</h3><p>Pot lights on dimmers, warm floors, a wet bar against a slat wall. The best room in the house is downstairs.<span class="meta">Final inspection · keys back</span></p></li>
     </ol>
-    <div class="cut__bar" aria-hidden="true"><i id="cutBar"></i></div>
   </div>
 </section>
 
 <!-- ROOMS REEL -->
-<section class="rooms" id="rooms" data-sheet="A-02" data-name="Rooms" data-tone="#111B27" aria-labelledby="roomsH">
+<section class="rooms lite" id="rooms" data-sheet="A-02" data-name="Rooms" data-tone="#FFFFFF" aria-labelledby="roomsH">
   <header class="sh">
-    <p class="lbl">A-02 · Rooms you can add</p>
+    <p class="lbl">Rooms you can add</p>
     <h2 id="roomsH" data-rv>Seven rooms that fit under one house.</h2>
     <p class="intro" data-rv style="--d:1">Most Ottawa basements have room for two or three of these. We draw the plan with you on the first visit, to scale.</p>
   </header>
   <div class="reelWrap">
     <div class="reel" id="reel">
       <article class="room">
-        <div class="room__no"><span class="lbl"><b>R-01</b></span><span class="lbl">300–500 sq ft</span></div>
-        <div class="room__plan"><svg viewBox="0 0 200 140" aria-hidden="true"><rect class="w" x="2" y="2" width="196" height="136"/><path d="M30 100 H120 V120 H30Z M30 100 V80 H45 V100 M105 100 V80 H120 V100"/><rect x="150" y="40" width="10" height="60" class="a"/><path d="M60 50 h40 v24 h-40z" /></svg></div>
+        <div class="room__no"><span class="lbl">300–500 sq ft</span></div>
+        <div class="room__plan"><img src="assets/room-family.webp" srcset="assets/room-family-s.webp 800w, assets/room-family.webp 1000w" sizes="(max-width:899px) 78vw, 26vw" alt="Basement family room with a sofa" style="object-position:50% 50%" loading="lazy"></div>
         <h3>Family room</h3>
         <p>A big sectional, a TV wall, and nobody upstairs hears the hockey game.</p>
         <dl><div><dt>Adds</dt><dd>Included</dd></div><div><dt>Typical</dt><dd>Open plan</dd></div></dl>
       </article>
       <article class="room">
-        <div class="room__no"><span class="lbl"><b>R-02</b></span><span class="lbl">180–300 sq ft</span></div>
-        <div class="room__plan"><svg viewBox="0 0 200 140" aria-hidden="true"><rect class="w" x="2" y="2" width="196" height="136"/><rect class="a" x="20" y="10" width="160" height="6"/><path d="M40 60 h120 M40 70 h120 M40 95 h120 M40 105 h120"/><path d="M60 60 v10 M90 60 v10 M120 60 v10 M60 95 v10 M90 95 v10 M120 95 v10"/></svg></div>
+        <div class="room__no"><span class="lbl">180–300 sq ft</span></div>
+        <div class="room__plan"><img src="assets/room-theatre.webp" srcset="assets/room-theatre-s.webp 800w, assets/room-theatre.webp 1000w" sizes="(max-width:899px) 78vw, 26vw" alt="Home theatre with leather recliners and a screen" style="object-position:50% 50%" loading="lazy"></div>
         <h3>Home theatre</h3>
         <p>Acoustic batts in the ceiling, a dedicated circuit, speaker wire in the walls before the drywall closes.</p>
         <dl><div><dt>Adds</dt><dd>$7k–$14k</dd></div><div><dt>Lead</dt><dd>+1 week</dd></div></dl>
       </article>
       <article class="room">
-        <div class="room__no"><span class="lbl"><b>R-03</b></span><span class="lbl">60–120 sq ft</span></div>
-        <div class="room__plan"><svg viewBox="0 0 200 140" aria-hidden="true"><rect class="w" x="2" y="2" width="196" height="136"/><path d="M20 20 H180 V44 H20Z"/><rect class="a" x="80" y="26" width="26" height="12" rx="6"/><path d="M40 80 H160 V96 H40Z"/><circle cx="60" cy="112" r="6"/><circle cx="100" cy="112" r="6"/><circle cx="140" cy="112" r="6"/></svg></div>
+        <div class="room__no"><span class="lbl">60–120 sq ft</span></div>
+        <div class="room__plan"><img src="assets/room-bar.webp" srcset="assets/room-bar-s.webp 800w, assets/room-bar.webp 1000w" sizes="(max-width:899px) 78vw, 26vw" alt="Built-in bar with shelves" style="object-position:50% 50%" loading="lazy"></div>
         <h3>Wet bar</h3>
         <p>Sink, bar fridge, open shelves with lights under them. Tied into the existing stack where it makes sense.</p>
         <dl><div><dt>Adds</dt><dd>$8k–$15k</dd></div><div><dt>Needs</dt><dd>Drain nearby</dd></div></dl>
       </article>
       <article class="room">
-        <div class="room__no"><span class="lbl"><b>R-04</b></span><span class="lbl">100–160 sq ft</span></div>
-        <div class="room__plan"><svg viewBox="0 0 200 140" aria-hidden="true"><rect class="w" x="2" y="2" width="196" height="136"/><rect x="40" y="30" width="70" height="90"/><path d="M40 50 h70"/><rect class="a" x="70" y="0" width="60" height="6"/><path d="M150 138 A34 34 0 0 1 184 104 V138" /><path d="M140 20 h40 v40 h-40z"/></svg></div>
+        <div class="room__no"><span class="lbl">100–160 sq ft</span></div>
+        <div class="room__plan"><img src="assets/room-guest.webp" srcset="assets/room-guest-s.webp 800w, assets/room-guest.webp 1000w" sizes="(max-width:899px) 78vw, 26vw" alt="Bright basement bedroom" style="object-position:50% 50%" loading="lazy"></div>
         <h3>Guest bedroom</h3>
         <p>A code-sized egress window, a closet, and a door that closes. Your in-laws will stay longer.</p>
         <dl><div><dt>One whole room</dt><dd>$21k–$31k</dd></div><div><dt>Window alone</dt><dd>$9k–$15k</dd></div></dl>
       </article>
       <article class="room">
-        <div class="room__no"><span class="lbl"><b>R-05</b></span><span class="lbl">40–70 sq ft</span></div>
-        <div class="room__plan"><svg viewBox="0 0 200 140" aria-hidden="true"><rect class="w" x="2" y="2" width="196" height="136"/><rect class="a" x="120" y="10" width="70" height="70"/><path d="M120 10 L190 80"/><rect x="20" y="20" width="30" height="40" rx="10"/><rect x="70" y="14" width="34" height="22"/><path d="M10 138 A40 40 0 0 1 50 98 V138"/></svg></div>
+        <div class="room__no"><span class="lbl">40–70 sq ft</span></div>
+        <div class="room__plan"><img src="assets/room-bath.webp" srcset="assets/room-bath-s.webp 800w, assets/room-bath.webp 1000w" sizes="(max-width:899px) 78vw, 26vw" alt="Bathroom with a glass shower" style="object-position:50% 50%" loading="lazy"></div>
         <h3>Bathroom</h3>
         <p>Three pieces and a glass shower. A step-free shower with a seat and grab bars is $19k–$29k.</p>
         <dl><div><dt>On its own or added</dt><dd>$16k–$26k</dd></div><div><dt>Permit</dt><dd>Plumbing</dd></div></dl>
       </article>
       <article class="room">
-        <div class="room__no"><span class="lbl"><b>R-06</b></span><span class="lbl">120–220 sq ft</span></div>
-        <div class="room__plan"><svg viewBox="0 0 200 140" aria-hidden="true"><rect class="w" x="2" y="2" width="196" height="136"/><rect class="a" x="10" y="10" width="4" height="120"/><path d="M60 40 h80 v60 h-80z M60 70 h80"/><circle cx="160" cy="30" r="8"/><circle cx="160" cy="110" r="8"/></svg></div>
+        <div class="room__no"><span class="lbl">120–220 sq ft</span></div>
+        <div class="room__plan"><img src="assets/room-gym.webp" srcset="assets/room-gym-s.webp 800w, assets/room-gym.webp 1000w" sizes="(max-width:899px) 78vw, 26vw" alt="Home gym" style="object-position:50% 50%" loading="lazy"></div>
         <h3>Home gym</h3>
         <p>Rubber floor over the subfloor, a mirror wall, and a pull-up bar where the joists allow it.</p>
         <dl><div><dt>Adds</dt><dd>$3k–$6k</dd></div><div><dt>Floor</dt><dd>3/4" rubber</dd></div></dl>
       </article>
       <article class="room">
-        <div class="room__no"><span class="lbl"><b>R-07</b></span><span class="lbl">80–120 sq ft</span></div>
-        <div class="room__plan"><svg viewBox="0 0 200 140" aria-hidden="true"><rect class="w" x="2" y="2" width="196" height="136"/><path d="M20 20 H120 V46 H20Z"/><circle cx="70" cy="66" r="12"/><rect class="a" x="140" y="0" width="44" height="6"/><path d="M2 100 A36 36 0 0 1 38 136"/></svg></div>
+        <div class="room__no"><span class="lbl">80–120 sq ft</span></div>
+        <div class="room__plan"><img src="assets/room-office.webp" srcset="assets/room-office-s.webp 800w, assets/room-office.webp 1000w" sizes="(max-width:899px) 78vw, 26vw" alt="Home office desk" style="object-position:50% 50%" loading="lazy"></div>
         <h3>Office</h3>
         <p>A quiet desk behind a real door, a data line from the panel, and a window well that lets daylight in.</p>
         <dl><div><dt>One whole room</dt><dd>$12k–$20k</dd></div><div><dt>Wiring</dt><dd>Cat 6</dd></div></dl>
       </article>
     </div>
   </div>
-  <div class="reelHint" aria-hidden="true"><span class="lbl">R-01</span><i id="reelBar"></i><span class="lbl">R-07</span></div>
+  <div class="reelHint" aria-hidden="true"><i id="reelBar"></i></div>
 </section>
 
 <!-- LIGHTS DOWN (signature 2) -->
 <section class="lights" id="lights" data-sheet="A-03" data-name="Lights down" data-tone="#07090C" aria-labelledby="ltH">
   <header class="sh">
-    <p class="lbl">A-03 · Lights down</p>
+    <p class="lbl">Lights down</p>
     <h2 id="ltH" data-rv>Every basement starts <em>like this.</em></h2>
-    <p class="intro" data-rv style="--d:1">Bare concrete, half a wall of studs, one bulb on a pull chain. Move the work light across it to see the room we'd build in the same footprint.</p>
+    <p class="intro" data-rv style="--d:1">Bare concrete, open joists and pipes. Move the work light across it to see what a finished one looks like.</p>
   </header>
-  <div class="ld" id="ld" tabindex="0" role="group" aria-roledescription="interactive drawing" aria-label="An unfinished basement drawn in the dark. Move the work light with your pointer, a tap, or the arrow keys to reveal the finished family room underneath." aria-describedby="ldNote">
-    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <radialGradient id="bulbG" cx="1040" cy="262" r="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2A65A" stop-opacity=".30"/><stop offset=".35" stop-color="#F2A65A" stop-opacity=".08"/><stop offset="1" stop-color="#F2A65A" stop-opacity="0"/></radialGradient>
-        <radialGradient id="dampG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3E5A70" stop-opacity=".45"/><stop offset="1" stop-color="#3E5A70" stop-opacity="0"/></radialGradient>
-        <pattern id="tieDots" width="64" height="48" patternUnits="userSpaceOnUse"><circle cx="32" cy="24" r="2" fill="rgba(230,237,242,.16)"/></pattern>
-      </defs>
-      <g id="rawScene">
-        <rect width="1600" height="900" fill="#07090C"/>
-        <!-- planes -->
-        <path d="M0 0 H1600 V250 L1418 195 H790 L752 150 H0Z" fill="#0A0E13"/>
-        <path d="M0 150 H752 V760 H0Z" fill="#11161D"/>
-        <path d="M0 150 H752 V760 H0Z" fill="url(#tieDots)"/>
-        <path d="M752 150 L790 195 V575 L752 760Z" fill="#0D1218"/>
-        <path d="M790 195 H1418 V575 H790Z" fill="#0F141A"/>
-        <path d="M790 195 H1418 V575 H790Z" fill="url(#tieDots)" opacity=".7"/>
-        <path d="M0 760 H752 L790 575 H1418 L1600 640 V900 H0Z" fill="#0C1015"/>
-        <path d="M1418 195 L1600 150 V640 L1418 575Z" fill="#090C10"/>
-        <g id="rawJoists" stroke="rgba(230,237,242,.13)" stroke-width="2" fill="none"></g>
-        <path d="M0 92 L752 120 L752 150 H0Z" fill="#0E1319" stroke="rgba(230,237,242,.2)" stroke-width="1.2"/>
-        <g fill="none" stroke="rgba(230,237,242,.26)" stroke-width="1.4">
-          <path d="M0 150 H752 L790 195 H1418 L1600 150"/>
-          <path d="M0 760 H752 L790 575 H1418 L1600 640"/>
-          <path d="M752 150 V760 M790 195 V575 M1418 195 V575"/>
-          <path d="M0 455 H752" stroke-dasharray="2 10" stroke="rgba(230,237,242,.18)"/>
-        </g>
-        <!-- old hopper window + crack -->
-        <rect x="80" y="178" width="250" height="96" fill="#0B1824" stroke="rgba(230,237,242,.38)" stroke-width="1.4"/>
-        <path d="M80 250 Q205 232 330 246 V274 H80Z" fill="rgba(200,220,235,.10)"/>
-        <path d="M205 178 V274" stroke="rgba(230,237,242,.3)" stroke-width="1.2"/>
-        <path d="M330 274 l14 30 l-8 26 l16 34 l-6 30 l12 40" fill="none" stroke="rgba(242,166,90,.55)" stroke-width="1.4"/>
-        <!-- efflorescence + damp -->
-        <path d="M30 728 Q200 716 380 730 T720 724" fill="none" stroke="rgba(230,237,242,.3)" stroke-width="1.2" stroke-dasharray="1 6" stroke-linecap="round"/>
-        <ellipse cx="1290" cy="520" rx="120" ry="70" fill="url(#dampG)"/>
-        <!-- studs, half framed -->
-        <g id="rawStuds" stroke="rgba(230,237,242,.34)" stroke-width="2.2" fill="none"></g>
-        <!-- furnace + flue -->
-        <rect x="1310" y="372" width="92" height="203" fill="#0B0F14" stroke="rgba(230,237,242,.3)" stroke-width="1.4"/>
-        <path d="M1356 372 V200 M1322 410 H1390 M1322 430 H1390" fill="none" stroke="rgba(230,237,242,.26)" stroke-width="1.4"/>
-        <!-- floor: control joints, drain -->
-        <g fill="none" stroke="rgba(230,237,242,.12)" stroke-width="1.2">
-          <path d="M1050 575 L760 900 M1050 575 L1500 900 M300 830 H1560 M900 690 H1480"/>
-        </g>
-        <circle cx="1010" cy="760" r="18" fill="none" stroke="rgba(230,237,242,.32)" stroke-width="1.4"/>
-        <path d="M998 760 H1022 M1010 748 V772" stroke="rgba(230,237,242,.22)" stroke-width="1"/>
-        <!-- open stair -->
-        <g id="rawStair" fill="none" stroke="rgba(230,237,242,.3)" stroke-width="1.6"></g>
-        <!-- bulb -->
-        <rect width="1600" height="900" fill="url(#bulbG)" id="bulbGlow"/>
-        <path d="M1040 70 V250 M1046 266 V338" stroke="rgba(230,237,242,.35)" stroke-width="1.2"/>
-        <circle cx="1046" cy="340" r="3" fill="rgba(230,237,242,.45)"/>
-        <circle cx="1040" cy="262" r="11" fill="#FFD7A6" id="bulb"/>
-        <!-- notes -->
-        <g font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="1.6" fill="rgba(230,237,242,.5)">
-          <text x="80" y="164">HOPPER WINDOW · 0.2 M²</text>
-          <text x="362" y="330">CRACK AT THE WELL CORNER</text>
-          <text x="40" y="700">BARE POUR · 1974</text>
-          <text x="812" y="226">STUDS · HALF FRAMED</text>
-          <text x="1066" y="268" fill="rgba(242,166,90,.75)">ONE BULB · PULL CHAIN</text>
-          <text x="1290" y="606" text-anchor="middle">FURNACE</text>
-          <text x="1040" y="808">FLOOR DRAIN</text>
-          <text x="1588" y="138" text-anchor="end">OPEN STAIR</text>
-        </g>
-      </g>
-    </svg>
-    <div class="ld__lit">
-      <img src="assets/hero.jpg" srcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" sizes="(max-width:600px) 144vw, (max-width:1000px) 105vw, 107vw" alt="" loading="lazy">
-      <svg class="lt-a" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g fill="#F2A65A">
-          <rect x="250" y="355" width="9" height="9" transform="rotate(45 254 359)"/><text x="270" y="364">WINDOW · RESEALED</text>
-          <rect x="752" y="130" width="9" height="9" transform="rotate(45 756 134)"/><text x="772" y="139">POT LIGHTS · DIMMERS</text>
-          <rect x="1004" y="236" width="9" height="9" transform="rotate(45 1008 240)"/><text x="1024" y="245">SLAT WALL · WHITE OAK</text>
-          <rect x="1160" y="694" width="9" height="9" transform="rotate(45 1164 698)"/><text x="1180" y="703">LVP · WARM SUBFLOOR</text>
-          <rect x="1520" y="420" width="9" height="9" transform="rotate(45 1524 424)"/><text x="1508" y="429" text-anchor="end">NEW STAIR + RAIL</text>
-          <rect x="420" y="600" width="9" height="9" transform="rotate(45 424 604)"/><text x="440" y="609">R-22 WALLS</text>
-        </g>
-      </svg>
-    </div>
+  <div class="ld" id="ld" tabindex="0" role="group" aria-roledescription="interactive drawing" aria-label="An unfinished basement in the dark. Move the work light with your pointer, a tap, or the arrow keys to see a finished room." aria-describedby="ldNote">
+    <img class="ld__raw" src="assets/stage-bare.webp" srcset="assets/stage-bare-s.webp 800w, assets/stage-bare.webp 1200w" sizes="100vw" alt="" style="object-position:50% 50%" loading="lazy">
+    <div class="ld__lit"><img src="assets/lights-on.webp" srcset="assets/lights-on-s.webp 800w, assets/lights-on.webp 1600w" sizes="100vw" alt="" style="object-position:50% 50%" loading="lazy"></div>
     <div class="ld__warm" aria-hidden="true"></div>
-    <div class="ld__ring" aria-hidden="true"><span>Work light · 500 W</span></div>
-    <div class="ld__hud" aria-hidden="true"><span class="lbl">Fig. 03 · Same footprint, two states</span><span class="lbl" id="ldXY">X 0.42 · Y 0.48</span></div>
+    <div class="ld__ring" aria-hidden="true"></div>
+    
     <div class="ld__foot">
       <p class="ld__note" id="ldNote">Drag, tap or use the arrow keys to move the light.</p>
       <button type="button" class="btn" id="ldBtn" aria-pressed="false"><span>Turn the lights on</span> <span class="arr" aria-hidden="true">→</span></button>
     </div>
   </div>
-  <div class="ld__cap"><span class="lbl">Drawing · an unfinished Ottawa basement</span><span class="lbl">Photo · the finished family room · <b>Example</b></span></div>
+  
 </section>
 
 <!-- DRY FIRST / PERMITS -->
-<section class="sec dry" id="dry" data-sheet="A-04" data-name="Dry first" data-tone="#0E1620" aria-labelledby="dryH">
+<section class="sec dry lite" id="dry" data-sheet="A-04" data-name="Dry first" data-tone="#F5F3EF" aria-labelledby="dryH">
   <header class="sh">
-    <p class="lbl">A-04 · Before we frame</p>
+    <p class="lbl">Before we frame</p>
     <h2 id="dryH" data-rv>Dry first. Permit always.</h2>
     <p class="intro" data-rv style="--d:1">Most basement problems in Ottawa start with water and end with a wall torn back open. Here's what we check, and what the City needs, before anything gets built.</p>
   </header>
   <div class="dry__grid">
     <article class="note n1" data-rv>
-      <p class="lbl"><b>N-01</b> · Water</p>
+      <p class="lbl">Water</p>
       <h3>Why basements here get damp.</h3>
       <p>Spring melt raises the water table, and the clay under much of Ottawa holds water against the wall for weeks. Finish over that and you're building a sponge.</p>
     </article>
     <article class="note n2" data-rv style="--d:1">
-      <p class="lbl"><b>N-02</b> · Tests</p>
+      <p class="lbl">Tests</p>
       <h3>What we check on the first visit.</h3>
       <ul><li>Moisture readings on the wall and the slab</li><li>A 48-hour sheet test on the floor</li><li>Efflorescence and old water lines</li><li>Sump pump, grading and downspouts</li></ul>
     </article>
     <article class="note n3" data-rv>
-      <p class="lbl"><b>N-03</b> · Permit</p>
+      <p class="lbl">Permit</p>
       <h3>The City wants a permit. We file it.</h3>
       <p>New walls, a bathroom or a bedroom means a City of Ottawa building permit. We draw the plans, file the application and book every inspection: framing, insulation, plumbing, final.</p>
     </article>
     <article class="note n4" data-rv style="--d:1">
-      <p class="lbl"><b>N-04</b> · Bedrooms</p>
+      <p class="lbl">Bedrooms</p>
       <h3>A bedroom needs a way out.</h3>
       <p>The Ontario Building Code requires an egress window in a basement bedroom: at least 0.35 m² of opening, no side under 380 mm. We cut and install it.</p>
     </article>
-    <figure class="ph dry__fig" data-cap="PHOTO · crew-framing.jpg" data-rv="clip">
-      <img src="assets/crew-framing.jpg" srcset="assets/m/crew-framing-640.jpg 640w, assets/m/crew-framing-960.jpg 960w, assets/crew-framing.jpg 1440w" sizes="(max-width:600px) 65vw, (max-width:1000px) 82vw, 51vw" alt="Hands fastening a pressure-treated bottom plate to a basement slab, drainage membrane on the wall behind." loading="lazy" onerror="this.remove()">
+    <figure class="ph dry__fig" data-rv="clip">
+      <img src="assets/crew-tools.webp" srcset="assets/crew-tools-s.webp 800w, assets/crew-tools.webp 1400w" sizes="(max-width:860px) 92vw, 56vw" alt="Carpenter measuring wood" style="object-position:60% 30%" loading="lazy">
     </figure>
-    <figure class="ph dry__fig2" data-cap="PHOTO · detail-membrane.jpg" data-rv="clip" style="--d:1">
+    <figure class="ph dry__fig2" data-rv="clip" style="--d:1">
       <img src="assets/detail-membrane.jpg" srcset="assets/m/detail-membrane-640.jpg 640w, assets/m/detail-membrane-960.jpg 960w, assets/m/detail-membrane-1400.jpg 1400w, assets/detail-membrane.jpg 1800w" sizes="(max-width:600px) 65vw, (max-width:1000px) 82vw, 38vw" alt="Dimpled drainage membrane meeting the basement slab beside a new sump pit with a clear lid." loading="lazy" onerror="this.remove()">
     </figure>
   </div>
   <div class="process" aria-labelledby="procH">
     <p class="lbl" id="procH">How a job runs · five steps</p>
     <ol>
-      <li data-rv><b>STEP 01</b><h4>Site visit</h4><p>Free. Moisture readings, measurements, and what you want the space to do.</p></li>
-      <li data-rv style="--d:1"><b>STEP 02</b><h4>Drawings + fixed price</h4><p>A scaled plan and one number. It doesn't change unless you change the plan. Then 10% books your dates.</p></li>
-      <li data-rv style="--d:2"><b>STEP 03</b><h4>Permit filed</h4><p>We submit to the City and book inspections. Usually 2–4 weeks.</p></li>
-      <li data-rv style="--d:3"><b>STEP 04</b><h4>Build</h4><p>Dust walls up, the same crew every day, photo updates every Friday.</p></li>
-      <li data-rv style="--d:4"><b>STEP 05</b><h4>Final + walkthrough</h4><p>Inspector signs off, we walk it with you, and fix anything on the list.</p></li>
+      <li data-rv><h4>Site visit</h4><p>Free. Moisture readings, measurements, and what you want the space to do.</p></li>
+      <li data-rv style="--d:1"><h4>Drawings + fixed price</h4><p>A scaled plan and one number. It doesn't change unless you change the plan. Then 10% books your dates.</p></li>
+      <li data-rv style="--d:2"><h4>Permit filed</h4><p>We submit to the City and book inspections. Usually 2–4 weeks.</p></li>
+      <li data-rv style="--d:3"><h4>Build</h4><p>Dust walls up, the same crew every day, photo updates every Friday.</p></li>
+      <li data-rv style="--d:4"><h4>Final + walkthrough</h4><p>Inspector signs off, we walk it with you, and fix anything on the list.</p></li>
     </ol>
   </div>
 </section>
@@ -1186,21 +1057,21 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 <!-- PLANNER -->
 <section class="sec planner" id="planner" data-sheet="A-05" data-name="Planner" data-tone="#111B27" aria-labelledby="plH">
   <header class="sh">
-    <p class="lbl">A-05 · Basement planner</p>
+    <p class="lbl">Basement planner</p>
     <h2 id="plH" data-rv>Price it in thirty seconds.</h2>
     <p class="intro" data-rv style="--d:1">Slide to your square footage, tick what you want down there. You get a ballpark range now and an exact fixed price after the site visit.</p>
   </header>
   <div class="pl">
     <form class="pl__form" id="plForm" onsubmit="return false" aria-label="Basement planner">
       <fieldset>
-        <legend class="lbl">01 · Finished area</legend>
+        <legend class="lbl">Finished area</legend>
         <div class="sqft"><output id="sqOut" for="sq">900<small>sq ft</small></output><span class="lbl" id="sqHint">Typical bungalow</span></div>
         <label for="sq" class="sr">Square feet to finish</label>
         <input type="range" id="sq" min="100" max="2000" step="25" value="900">
         <div class="ticks lbl" aria-hidden="true"><span>100</span><span>1,000</span><span>2,000</span></div>
       </fieldset>
       <fieldset>
-        <legend class="lbl">02 · Add rooms</legend>
+        <legend class="lbl">Add rooms</legend>
         <div class="addons">
           <label class="chk"><input type="checkbox" name="add" value="bath"><span><b>Bathroom</b><small>3-piece · +$16k–$26k</small></span></label>
           <label class="chk"><input type="checkbox" name="add" value="bar"><span><b>Wet bar</b><small>Sink + fridge · +$8k–$15k</small></span></label>
@@ -1236,7 +1107,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
       </div>
       <p class="permit"><span aria-hidden="true" style="color:var(--amb);font-family:var(--mono)">✓</span> Included: drawings, permit, inspections, framing, insulation, drywall, paint, flooring, pot lights and cleanup. Not included: furniture, TVs, digging the floor down for more height, and water repairs, which usually cost $1,500 to $9,000.</p>
       <form class="contact" id="contactForm" novalidate>
-        <p class="lbl">03 · Book the free site visit</p>
+        <p class="lbl">Book the free site visit</p>
         <div class="row">
           <div class="field"><label class="lbl" for="cName">Name</label><input id="cName" name="name" autocomplete="name" required aria-describedby="cNameE"><small class="fe" id="cNameE"></small></div>
           <div class="field"><label class="lbl" for="cPhone">Phone</label><input id="cPhone" name="phone" type="tel" autocomplete="tel" required aria-describedby="cPhoneE"><small class="fe" id="cPhoneE"></small></div>
@@ -1246,7 +1117,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
         <p class="rate"><b>4.9</b><span class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>212 Google reviews</span><span class="tag">Example</span><span class="sr">Example rating: 4.9 out of 5 from 212 Google reviews.</span></p>
       </form>
       <div class="sent" role="status" tabindex="-1">
-        <p class="lbl"><b>●</b> A-05 · Plan received</p>
+        <p class="lbl"><b>●</b> Plan received</p>
         <h4>Got it, <span id="plName">thanks</span>.</h4>
         <p>We'll call you within one business day from (613) 555-0142 with your plan in hand: <span id="plRecap" style="color:var(--ink)"></span>.</p>
         <p class="demo">This is a demo site by Ottawa Web SEO. Want one like it for your business? <a href="/preview-nw9vtf4u/#start">See how →</a></p>
@@ -1256,56 +1127,12 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 </section>
 
 <!-- PROJECTS -->
-<section class="sec" id="projects" data-sheet="A-06" data-name="Projects" data-tone="#0E1620" aria-labelledby="pjH">
-  <header class="sh">
-    <p class="lbl">A-06 · Recent work</p>
-    <h2 id="pjH" data-rv>Four rooms that used to be basements.</h2>
-  </header>
-  <div class="ba" data-rv>
-    <div class="ba__frame" id="ba">
-      <img src="assets/hero.jpg" srcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" sizes="(max-width:600px) 144vw, (max-width:1000px) 105vw, 107vw" alt="After: the finished family room, with a slatted oak feature wall, pot lights, a charcoal sofa and a large egress window with snow outside." loading="lazy">
-      <div class="ba__before ph" data-cap="PHOTO · before.jpg">
-        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#rawScene"/></svg>
-        <img src="assets/before.jpg" srcset="assets/m/before-640.jpg 640w, assets/m/before-960.jpg 960w, assets/m/before-1400.jpg 1400w, assets/before.jpg 1800w" sizes="(max-width:600px) 144vw, (max-width:1000px) 82vw, 88vw" alt="Before: the same basement unfinished, with bare concrete walls with old water lines, open joists, a dehumidifier and a single bulb." loading="lazy" onerror="this.remove()">
-      </div>
-      <span class="ba__tag ba__tag--b" aria-hidden="true">Before</span><span class="ba__tag ba__tag--a" aria-hidden="true">After</span>
-      <div class="ba__handle" role="slider" tabindex="0" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% before"><i></i></div>
-    </div>
-    <div class="ba__cap">
-      <div>
-        <span class="lbl"><b>P-00</b> · Alta Vista · Example project</span>
-        <h3>Same room, eleven weeks apart.</h3>
-        <p>A 1974 pour with old water lines under the window and one bare bulb. We stopped the damp, resealed the same window, framed and insulated to R-22, and lit it like a living room.</p>
-      </div>
-      <span class="lbl">Drag to compare · 860 sq ft · 11 wks · $52,000 before HST</span>
-    </div>
-  </div>
-  <div class="proj">
-    <article class="pj pj1">
-      <figure class="ph" data-cap="PHOTO · project-kanata.jpg" data-rv="clip"><img src="assets/project-kanata.jpg" srcset="assets/m/project-kanata-640.jpg 640w, assets/m/project-kanata-960.jpg 960w, assets/m/project-kanata-1400.jpg 1400w, assets/project-kanata.jpg 1800w" sizes="(max-width:600px) 71vw, (max-width:1000px) 90vw, 56vw" alt="Finished basement media room in Kanata: a navy feature wall with a wall-mounted TV between two sconces, a deep navy sectional, and a snowy window." loading="lazy" onerror="this.remove()"></figure>
-      <div class="cap"><span class="lbl"><b>P-01</b> · Kanata · Example project</span><span class="lbl">1,150 sq ft · 10 wks · $78,000</span></div>
-      <h3>A media room built around one navy wall.</h3>
-      <p>The old panelling hid a crack at the window well. We sealed it from outside before framing, then built the feature wall with the TV wiring and sconce boxes inside it.</p>
-    </article>
-    <article class="pj pj2">
-      <figure class="ph" data-cap="PHOTO · project-glebe.jpg" data-rv="clip" style="--d:1"><img src="assets/project-glebe.jpg" srcset="assets/m/project-glebe-640.jpg 640w, assets/m/project-glebe-960.jpg 960w, assets/project-glebe.jpg 1440w" sizes="(max-width:600px) 54vw, (max-width:1000px) 69vw, 31vw" alt="Wet bar in a Glebe century-home basement: a lit fieldstone wall with open walnut shelves of glassware, a walnut counter and leather stools." loading="lazy" onerror="this.remove()"></figure>
-      <div class="cap"><span class="lbl"><b>P-02</b> · The Glebe · Example</span><span class="lbl">640 sq ft · $71,000</span></div>
-      <h3>A 1920s basement, now a bar.</h3>
-      <p>Low ceilings, so we underpinned one bay for 7'-6" clear. The original stone wall was sealed, repointed and lit from below.</p>
-    </article>
-    <article class="pj pj3">
-      <figure class="ph" data-cap="PHOTO · project-barrhaven.jpg" data-rv="clip"><img src="assets/project-barrhaven.jpg" srcset="assets/m/project-barrhaven-640.jpg 640w, assets/m/project-barrhaven-960.jpg 960w, assets/m/project-barrhaven-1400.jpg 1400w, assets/project-barrhaven.jpg 1800w" sizes="(max-width:600px) 65vw, (max-width:1000px) 82vw, 44vw" alt="Basement guest suite in Barrhaven with an egress window and soft daylight." loading="lazy" onerror="this.remove()"></figure>
-      <div class="cap"><span class="lbl"><b>P-03</b> · Barrhaven · Example project</span><span class="lbl">980 sq ft · 9 wks · $72,000</span></div>
-      <h3>Guest suite with its own way out.</h3>
-      <p>New egress window, bedroom, office and a gym corner on rubber floor.</p>
-    </article>
-  </div>
-</section>
+
 
 <!-- REVIEWS -->
-<section class="sec" id="reviews" data-sheet="A-07" data-name="Reviews" data-tone="#111B27" aria-labelledby="rvH">
+<section class="sec lite" id="reviews" data-sheet="A-07" data-name="Reviews" data-tone="#F5F3EF" aria-labelledby="rvH">
   <header class="sh">
-    <p class="lbl">A-07 · What clients say</p>
+    <p class="lbl">What clients say</p>
     <h2 id="rvH" data-rv>Still dry. Still the best room.</h2>
   </header>
   <div class="rev">
@@ -1330,27 +1157,27 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 </section>
 
 <!-- FAQ -->
-<section class="sec" id="faq" data-sheet="A-08" data-name="FAQ" data-tone="#0E1620" aria-labelledby="faqH">
+<section class="sec lite" id="faq" data-sheet="A-08" data-name="FAQ" data-tone="#FFFFFF" aria-labelledby="faqH">
   <div class="faq">
     <header>
-      <p class="lbl" style="padding-top:14px;border-top:1px solid var(--amb);display:inline-block">A-08 · Questions</p>
+      <p class="lbl" style="padding-top:14px;border-top:1px solid var(--amb);display:inline-block">Questions</p>
       <h2 id="faqH" data-rv style="font:700 var(--d2)/.95 var(--disp);letter-spacing:-.035em;margin-top:24px">Asked on every site visit.</h2>
     </header>
     <div>
-      <details><summary><span>Q-01</span>Do I really need a permit to finish my basement?<i></i></summary><p class="a">In Ottawa, yes, if you're adding walls, a bathroom, a bedroom or changing plumbing. Without one you can run into trouble with insurance and when you sell. We draw the plans and handle the whole application.</p></details>
-      <details><summary><span>Q-02</span>My basement got damp last spring. Can it still be finished?<i></i></summary><p class="a">Usually. Most dampness comes from grading, downspouts or a tired sump. We find the source, fix it or tell you who should, and only then frame. If we can't make it dry, we won't build over it.</p></details>
-      <details><summary><span>Q-03</span>How long does it take?<i></i></summary><p class="a">Most basements take 8 to 12 weeks of building, plus 2 to 4 weeks for the permit. One room takes 3 to 5. New jobs usually start 5 to 6 weeks after you book, and your start date is in the contract. Bathrooms and egress windows add time; the planner above gives you an estimate.</p></details>
-      <details><summary><span>Q-04</span>Can we live at home during the work?<i></i></summary><p class="a">Yes. We put up dust walls with zippered doors, run a HEPA scrubber, cover the stairs and keep the mess downstairs. Most clients barely notice us until drywall sanding day.</p></details>
-      <details><summary><span>Q-05</span>What about the furnace, ducts and the low beam?<i></i></summary><p class="a">We work around them. Ducts get boxed into tidy bulkheads, the mechanical room stays accessible, and a beam can sometimes be swapped for a flush one. We'll show you the options on the plan.</p></details>
-      <details><summary><span>Q-06</span>Is the price really fixed?<i></i></summary><p class="a">Yes, for the drawn scope. If we find something hidden, like a crack behind old panelling, we show you photos and a price before any extra work. Nothing gets added without your OK.</p></details>
-      <details><summary><span>Q-07</span>Can you build a legal rental unit?<i></i></summary><p class="a">Yes. It needs its own way out, fire separation, a kitchen, a bathroom and its own permit, and your lot has to allow it. We check the city's rules before you pay for drawings. Most units cost $85,000 to $130,000 and take 14 to 18 weeks after the permit.</p></details>
-      <details><summary><span>Q-08</span>My ceiling is only 6 foot 6. Can it be finished?<i></i></summary><p class="a">Often, for a rec room or an office. The building code sets lower limits for basements than for upstairs, and we measure under every beam and duct on the free visit. If it's too low, digging the floor down usually adds $30,000 to $60,000, and we'll tell you if it isn't worth it.</p></details>
-      <details><summary><span>Q-09</span>Can you do just one room?<i></i></summary><p class="a">Yes. One finished room starts at about $12,000. An office usually takes 3 to 4 weeks, and a bedroom with an egress window 4 to 5, after the permit. We tell you the start date before you sign.</p></details>
-      <details><summary><span>Q-10</span>What does fixing the water cost first?<i></i></summary><p class="a">Most water repairs cost $1,500 to $9,000. Moving downspouts or changing a sump pump is the low end, and sealing a wall from outside is the high end. We wait for one wet spring or a clean moisture test before we frame.</p></details>
-      <details><summary><span>Q-11</span>Can you make it easy to live downstairs?<i></i></summary><p class="a">Yes. We build curbless showers with a seat and grab bars, stair rails on both sides, wider doors and brighter lights. A curbless bathroom usually costs $19,000 to $29,000. We can also leave space and power for a stair lift.</p></details>
-      <details><summary><span>Q-12</span>How do deposits and payments work?<i></i></summary><p class="a">You pay 10% to book, 30% when framing starts, 30% after insulation passes, 20% when the drywall is done and 10% after the final walk. If a stage isn't finished, you don't pay for it. Monthly payments are available through a lender, if you're approved.</p></details>
-      <details><summary><span>Q-13</span>My last contractor left halfway. Can you finish it?<i></i></summary><p class="a">Yes. We start with a paid check, $450, to see what's safe, what passed inspection and what has to be redone. You get photos, a list and a fixed price to finish. The $450 comes off the job. We can take over the open permit too.</p></details>
-      <details><summary><span>Q-14</span>Do you only paint?<i></i></summary><p class="a">No. We paint the rooms we build. For bare concrete walls, a painter will cost you less.</p></details>
+      <details><summary>Do I really need a permit to finish my basement?<i></i></summary><p class="a">In Ottawa, yes, if you're adding walls, a bathroom, a bedroom or changing plumbing. Without one you can run into trouble with insurance and when you sell. We draw the plans and handle the whole application.</p></details>
+      <details><summary>My basement got damp last spring. Can it still be finished?<i></i></summary><p class="a">Usually. Most dampness comes from grading, downspouts or a tired sump. We find the source, fix it or tell you who should, and only then frame. If we can't make it dry, we won't build over it.</p></details>
+      <details><summary>How long does it take?<i></i></summary><p class="a">Most basements take 8 to 12 weeks of building, plus 2 to 4 weeks for the permit. One room takes 3 to 5. New jobs usually start 5 to 6 weeks after you book, and your start date is in the contract. Bathrooms and egress windows add time; the planner above gives you an estimate.</p></details>
+      <details><summary>Can we live at home during the work?<i></i></summary><p class="a">Yes. We put up dust walls with zippered doors, run a HEPA scrubber, cover the stairs and keep the mess downstairs. Most clients barely notice us until drywall sanding day.</p></details>
+      <details><summary>What about the furnace, ducts and the low beam?<i></i></summary><p class="a">We work around them. Ducts get boxed into tidy bulkheads, the mechanical room stays accessible, and a beam can sometimes be swapped for a flush one. We'll show you the options on the plan.</p></details>
+      <details><summary>Is the price really fixed?<i></i></summary><p class="a">Yes, for the drawn scope. If we find something hidden, like a crack behind old panelling, we show you photos and a price before any extra work. Nothing gets added without your OK.</p></details>
+      <details><summary>Can you build a legal rental unit?<i></i></summary><p class="a">Yes. It needs its own way out, fire separation, a kitchen, a bathroom and its own permit, and your lot has to allow it. We check the city's rules before you pay for drawings. Most units cost $85,000 to $130,000 and take 14 to 18 weeks after the permit.</p></details>
+      <details><summary>My ceiling is only 6 foot 6. Can it be finished?<i></i></summary><p class="a">Often, for a rec room or an office. The building code sets lower limits for basements than for upstairs, and we measure under every beam and duct on the free visit. If it's too low, digging the floor down usually adds $30,000 to $60,000, and we'll tell you if it isn't worth it.</p></details>
+      <details><summary>Can you do just one room?<i></i></summary><p class="a">Yes. One finished room starts at about $12,000. An office usually takes 3 to 4 weeks, and a bedroom with an egress window 4 to 5, after the permit. We tell you the start date before you sign.</p></details>
+      <details><summary>What does fixing the water cost first?<i></i></summary><p class="a">Most water repairs cost $1,500 to $9,000. Moving downspouts or changing a sump pump is the low end, and sealing a wall from outside is the high end. We wait for one wet spring or a clean moisture test before we frame.</p></details>
+      <details><summary>Can you make it easy to live downstairs?<i></i></summary><p class="a">Yes. We build curbless showers with a seat and grab bars, stair rails on both sides, wider doors and brighter lights. A curbless bathroom usually costs $19,000 to $29,000. We can also leave space and power for a stair lift.</p></details>
+      <details><summary>How do deposits and payments work?<i></i></summary><p class="a">You pay 10% to book, 30% when framing starts, 30% after insulation passes, 20% when the drywall is done and 10% after the final walk. If a stage isn't finished, you don't pay for it. Monthly payments are available through a lender, if you're approved.</p></details>
+      <details><summary>My last contractor left halfway. Can you finish it?<i></i></summary><p class="a">Yes. We start with a paid check, $450, to see what's safe, what passed inspection and what has to be redone. You get photos, a list and a fixed price to finish. The $450 comes off the job. We can take over the open permit too.</p></details>
+      <details><summary>Do you only paint?<i></i></summary><p class="a">No. We paint the rooms we build. For bare concrete walls, a painter will cost you less.</p></details>
     </div>
   </div>
 </section>
@@ -1359,7 +1186,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 <section class="sec" id="area" data-sheet="A-09" data-name="Service area" data-tone="#0C1824" aria-labelledby="arH" style="padding-top:0">
   <div class="area">
     <header>
-      <p class="lbl" style="padding-top:14px;border-top:1px solid var(--amb);display:inline-block">A-09 · Service area</p>
+      <p class="lbl" style="padding-top:14px;border-top:1px solid var(--amb);display:inline-block">Service area</p>
       <h2 id="arH" data-rv style="font:700 var(--d3)/1.05 var(--disp);letter-spacing:-.02em;margin-top:22px;max-width:14ch">All of Ottawa, below grade.</h2>
       <p style="color:var(--mut);margin-top:14px;max-width:34ch">Each dot is a basement from this year. Hover or tap one to see what we built.</p>
       <form class="chk-area" id="areaForm" novalidate>
@@ -1373,7 +1200,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
     </header>
     <div class="map" id="map">
       <div class="map__scroll">
-      <p class="map__lbl"><span class="lbl">Sheet A-09 · Ottawa</span><span class="tag">Example jobs</span></p>
+      <p class="map__lbl"><span class="lbl">Ottawa</span><span class="tag">Example jobs</span></p>
       <svg viewBox="0 0 1000 640" role="group" aria-label="Map of Ottawa showing example basement jobs">
         <defs><pattern id="mapDots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(230,237,242,.1)"/></pattern></defs>
         <rect width="1000" height="640" fill="url(#mapDots)"/>
@@ -1394,7 +1221,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
         <g font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5" fill="rgba(230,237,242,.5)">
           <path d="M940 600 V560 M934 572 L940 560 L946 572" stroke="rgba(230,237,242,.5)" fill="none"/><text x="936" y="618">N</text>
           <path d="M760 606 H880 M760 600 V612 M820 603 V609 M880 600 V612" stroke="rgba(230,237,242,.5)" fill="none"/><text x="760" y="594">0</text><text x="866" y="594">10 KM</text>
-          <text x="24" y="626">45.42° N · 75.69° W</text>
+          
         </g>
       </svg>
       </div>
@@ -1407,17 +1234,17 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 <!-- OWNER + CREW -->
 <section class="sec" id="owner" data-sheet="A-10" data-name="Who shows up" data-tone="#15120F" aria-labelledby="owH">
   <div class="ow">
-    <figure class="ph ow__pic" data-cap="PHOTO · owner.jpg" data-rv="rise">
-      <img src="assets/owner.jpg" srcset="assets/m/owner-640.jpg 640w, assets/m/owner-960.jpg 960w, assets/owner.jpg 1120w" sizes="(max-width:600px) 65vw, (max-width:1000px) 49vw, 37vw" alt="Greg T., owner of Below Grade Co., standing in a finished basement." loading="lazy" onerror="this.remove()">
+    <figure class="ph ow__pic" data-rv="rise">
+      <img src="assets/owner-photo.webp" srcset="assets/owner-photo-s.webp 800w, assets/owner-photo.webp 1200w" sizes="(max-width:860px) 92vw, 40vw" alt="Contractor on a job site" style="object-position:50% 15%" loading="lazy">
     </figure>
     <div>
-      <p class="lbl">A-10 · Who shows up <span class="tag" style="margin-left:8px">Example</span></p>
+      <p class="lbl">Who shows up <span class="tag" style="margin-left:8px">Example</span></p>
       <h2 id="owH" data-rv>The person who quotes it <em>is on site.</em></h2>
       <blockquote data-rv style="--d:1">“I spent my first six years in waterproofing, digging out foundations in Alta Vista every April. So I don't draw a single room until the wall's been tested. I've torn out too many basements someone finished over a damp wall.”</blockquote>
       <p class="ow__sig lbl" data-rv style="--d:2"><span style="color:var(--ink)">Greg T.</span> · Owner and site lead</p>
       <div class="ow__crew" data-rv style="--d:2">
-        <figure class="ph" data-cap="crew-framing.jpg">
-          <img src="assets/crew-framing.jpg" srcset="assets/m/crew-framing-640.jpg 640w, assets/m/crew-framing-960.jpg 960w, assets/crew-framing.jpg 1440w" sizes="(max-width:600px) 65vw, (max-width:1000px) 82vw, 51vw" alt="A Below Grade carpenter fastening a bottom plate in an unfinished basement." loading="lazy" onerror="this.remove()">
+        <figure class="ph">
+          <img src="assets/crew-photo.webp" srcset="assets/crew-photo-s.webp 800w, assets/crew-photo.webp 600w" sizes="120px" alt="Worker finishing a wall" style="object-position:50% 50%" loading="lazy">
         </figure>
         <div>
           <p class="lbl"><b>Crew</b> · Four carpenters, one apprentice</p>
@@ -1434,8 +1261,8 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 
 <!-- CTA -->
 <section class="cta" id="contact" data-sheet="A-11" data-name="Start" data-tone="#18130E" aria-labelledby="ctaH">
-  <svg viewBox="0 0 800 400" aria-hidden="true"><path d="M0 120 H800 M40 120 V400 M760 120 V400 M40 380 H760 M120 380 V200 H680 V380"/><path d="M400 0 L0 120 M400 0 L800 120"/></svg>
-  <p class="lbl" data-rv><b>●</b> A-11 · Start here</p>
+  
+  <p class="lbl" data-rv><b>●</b> Start here</p>
   <h2 id="ctaH" data-rv style="margin-top:24px">Come on <em>down.</em></h2>
   <div class="cta__row" data-rv style="--d:1">
     <a class="btn btn--solid" href="#quote">Book a free site visit <span class="arr" aria-hidden="true">→</span></a>
@@ -1473,26 +1300,6 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
 
   // hand-made easing runs on elapsed time, not on frames, so it takes as long on a slow computer as on a fast one
   const clock = () => { let last = 0; return { start() { last = performance.now(); }, tick() { const n = performance.now(), f = Math.min(500, n - last) / 16.7; last = n; return k => 1 - Math.pow(1 - k, f); } }; };
-
-  /* ---------- procedural parts of the section drawing ---------- */
-  const zig = (xa, xb, y0, y1, step) => { let s = `M${xa} ${y0}`, t = 0; for (let y = y0 + step; y <= y1; y += step) { s += ` L${t % 2 ? xa : xb} ${y}`; t++; } return s; };
-  $('#memL').setAttribute('d', zig(202, 207, 246, 636, 6));
-  $('#memR').setAttribute('d', zig(998, 993, 246, 636, 6));
-  const wave = (xm, y0, y1, w) => { let s = `M${xm} ${y0}`, k = 1; for (let y = y0; y < y1 - 11; y += 12) { s += ` q${w * k} 6 0 12`; k = -k; } return s; };
-  $('#battL').setAttribute('d', wave(226, 256, 624, 9));
-  $('#battR').setAttribute('d', wave(974, 256, 624, 9));
-  const studs = $('#backStuds');
-  for (let x = 264; x <= 940; x += 40) mk('line', { x1: x, y1: 256, x2: x, y2: 624, pathLength: 1, class: 'dl' }, studs);
-  mk('path', { d: 'M242 256 H958 M242 624 H958', pathLength: 1, class: 'dl' }, studs);
-  const slats = $('#slats');
-  for (let x = 652; x <= 930; x += 9) mk('line', { x1: x, y1: 292, x2: x, y2: 538, pathLength: 1, class: 'dl' }, slats);
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const bottles = $('#bottles');
-  [380, 440].forEach(sy => { for (let x = 696; x < 872; x += 11 + rnd() * 6) { const h = 14 + rnd() * 22; mk('rect', { x: x.toFixed(1), y: (sy - h).toFixed(1), width: 6, height: h.toFixed(1) }, bottles); } });
-
-  const csSvg = $('.cs');
-  const cropCut = () => csSvg.setAttribute('viewBox', innerWidth < 900 ? '105 196 990 548' : '0 0 1200 760');
-  cropCut(); addEventListener('resize', cropCut, { passive: true });
 
   /* ---------- preloader + intro ---------- */
   const fontCss = $("#fontCss"); // loaded without blocking the page
@@ -1555,66 +1362,6 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
   const rvKick = () => { if (unseen.length && !rvRaf) rvRaf = requestAnimationFrame(reveal); };
   addEventListener('scroll', rvKick, { passive: true }); addEventListener('resize', rvKick); addEventListener('load', rvKick); rvKick();
 
-  /* ---------- sheet rail ---------- */
-  const railNo = $('#railNo'), railName = $('#railName');
-  const sio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { railNo.textContent = en.target.dataset.sheet; railName.textContent = en.target.dataset.name; } }), { rootMargin: '-45% 0px -50% 0px' });
-  $$('[data-sheet]').forEach(s => sio.observe(s));
-
-
-  /* ---------- SECTION CUT (signature) ---------- */
-  const items = $$('#cutList li'), marks = $$('.mk'), stNo = $('#stNo'), bar = $('#cutBar');
-  let cur = -1;
-  function setStage(i) {
-    if (i === cur) return; cur = i;
-    items.forEach((li, k) => li.classList.toggle('on', k === i));
-    marks.forEach((m, k) => m.classList.toggle('on', k === i));
-    stNo.textContent = String(i).padStart(2, '0');
-  }
-  setStage(0);
-  function initCut() {
-    const cutEl = $('#cut');
-    const tl = G.timeline({
-      defaults: { ease: 'power1.inOut' },
-      scrollTrigger: {
-        trigger: cutEl, start: 'top top', pin: true, scrub: 1.2, anticipatePin: 1, invalidateOnRefresh: true,
-        end: () => '+=' + Math.round(innerHeight * (innerWidth < 900 ? 4.2 : 5.2)),
-        onUpdate: s => { bar.parentNode.style.setProperty('--p', s.progress); bar.style.transform = `scaleX(${s.progress})`; setStage(Math.min(5, Math.floor(s.progress * 6.05))); }
-      }
-    });
-    tl.to({}, { duration: 1 }, 0)
-      // 01 membrane
-      .to('#memL, #memR', { strokeDashoffset: 0, duration: 0.7 }, 1)
-      .to('#moist', { opacity: 0.16, duration: 0.5 }, 1.25)
-      .to('#sump', { opacity: 1, duration: 0.4 }, 1.3)
-      .to('#drain', { opacity: 1, duration: 0.4 }, 1.45)
-      // 02 framing
-      .to('#frame .dl', { strokeDashoffset: 0, duration: 0.5, stagger: 0.05 }, 2)
-      .to('#backStuds .dl', { strokeDashoffset: 0, duration: 0.4, stagger: 0.025 }, 2.1)
-      // 03 insulation
-      .to('#ins .fade', { opacity: 1, duration: 0.35, stagger: 0.12 }, 3)
-      .to('#battL, #battR', { strokeDashoffset: 0, duration: 0.6 }, 3.1)
-      // 04 drywall
-      .to('#rlab', { opacity: 0, duration: 0.25 }, 4)
-      .to('#backfill', { opacity: 1, duration: 0.6 }, 4)
-      .to('#dwall .dl', { strokeDashoffset: 0, duration: 0.5, stagger: 0.08 }, 4.05)
-      .to('#dimH', { opacity: 1, duration: 0.3 }, 4.5)
-      // 05 finished
-      .to('#pots circle', { fill: '#FFD3A1', duration: 0.12, stagger: 0.05 }, 5)
-      .to('#cones .fade', { opacity: 1, duration: 0.3, stagger: 0.05 }, 5.02)
-      .to('#glow', { opacity: 1, duration: 0.5 }, 5.05)
-      .to(cutEl, { '--warm': 1, duration: 0.6 }, 5)
-      .to('#furn .dl', { strokeDashoffset: 0, duration: 0.45, stagger: 0.008 }, 5.1)
-      .to('#furn .fade', { opacity: 1, duration: 0.4 }, 5.4)
-      .to('#lit', { opacity: 1, duration: 0.3 }, 5.5)
-      .to({}, { duration: 0.35 });
-  }
-  function staticCut() {
-    // no scroll motion: show the finished drawing
-    $$('.cs .fade').forEach(e => (e.style.opacity = 1));
-    $('#rlab').style.opacity = 0;
-    $$('#pots circle').forEach(c => c.setAttribute('fill', '#FFD3A1'));
-  }
-
   /* ---------- hero parallax ---------- */
   function initHero() {
     G.to('.hero__media', { yPercent: 16, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -1626,7 +1373,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
   function initReel() {
     const mm = G.matchMedia();
     mm.add('(min-width: 900px)', () => {
-      const dist = () => Math.max(0, reel.scrollWidth - innerWidth + 44);
+      const dist = () => Math.max(0, reel.scrollWidth - innerWidth);
       const tw = G.to(reel, {
         x: () => -dist(), ease: 'none',
         scrollTrigger: { trigger: '#rooms', start: () => (rooms.offsetHeight > innerHeight ? 'bottom bottom' : 'top top'), end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: s => reelBar.style.setProperty('--rp', (10 + s.progress * 90) + '%') }
@@ -1817,40 +1564,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
   /* ---------- LIGHTS DOWN (signature 2) ---------- */
   (() => {
     const ld = $('#ld'); if (!ld) return;
-    // procedural parts of the unfinished basement
-    const J = $('#rawJoists'), S = $('#rawStuds'), SR = $('#rawStair'), VX = 1050, VY = 420;
-    for (let x0 = -760; x0 <= 2400; x0 += 116) {
-      let yE = 150, xE = x0 + (VX - x0) * (yE / VY);
-      if (xE > 752 && xE < 1418) { yE = 195; xE = x0 + (VX - x0) * (yE / VY); }
-      mk('line', { x1: x0, y1: 0, x2: xE.toFixed(1), y2: yE }, J);
-    }
-    mk('path', { d: 'M0 46 L1600 70 M0 22 L1600 34', 'stroke-width': 1.2 }, J);
-    for (let x = 810; x <= 1170; x += 36) mk('line', { x1: x, y1: 199, x2: x, y2: 571 }, S);
-    mk('path', { d: 'M790 199 H1180 M790 571 H1180 M790 204 H1180', 'stroke-width': 1.4 }, S);
-    let st = 'M1430 652'; for (let i = 0; i < 9; i++) st += ' h22 v-48'; mk('path', { d: st }, SR);
-    mk('path', { d: 'M1440 676 L1640 214', 'stroke-width': 2.4 }, SR);
-
-    // dark backing plates behind the finished-room notes so they read on any part of the photo
-    // narrow screens crop the drawing: flip a note to the other side of its marker, or drop it, rather than cut it off
-    const fit = () => { const f = ld.getBoundingClientRect(); $$('#rawScene text, .lt-a text', ld).forEach(t => {
-      const o = t._o || (t._o = [+t.getAttribute('x'), t.getAttribute('text-anchor') || 'start', t.parentNode.closest('.lt-a') ? t.previousElementSibling : null]);
-      const put = (x, a) => { t.setAttribute('x', x); t.setAttribute('text-anchor', a); const b = t.getBoundingClientRect(); return b.left >= f.left + 6 && b.right <= f.right - 6; };
-      t.style.display = '';
-      const ok = put(o[0], o[1]) || (o[1] === 'start' ? put(o[0] - (o[2] ? 28 : 48), 'end') : o[1] === 'end' && put(o[0] + 28, 'start'));
-      if (!ok) t.style.display = 'none';
-      if (o[2]) o[2].style.display = ok ? '' : 'none';
-    }); };
-    // where the notes sit, so the tag that travels with the light can step aside instead of printing over them
-    const tag = $('.ld__ring span', ld); let notes = [], tagW = 0;
-    const map = () => { const f = ld.getBoundingClientRect(); tagW = tag.offsetWidth; notes = $$('#rawScene text, .lt-a text', ld).filter(t => t.style.display !== 'none').map(t => { const b = t.getBoundingClientRect(); return [b.left - f.left - 12, b.right - f.left + 12, b.top - f.top - 10, b.bottom - f.top + 10]; }); };
-    const plates = () => (fit(), drawPlates(), map());
-    const drawPlates = () => $$('.lt-a text', ld).forEach(t => {
-      if (t.previousElementSibling && t.previousElementSibling.classList.contains('bk')) t.previousElementSibling.remove();
-      const bb = t.getBBox(); if (!bb.width) return;
-      t.parentNode.insertBefore(mk('rect', { class: 'bk', x: (bb.x - 7).toFixed(1), y: (bb.y - 5).toFixed(1), width: (bb.width + 14).toFixed(1), height: (bb.height + 10).toFixed(1), rx: 2 }), t);
-    });
-    fonts.then(plates); addEventListener("load", plates); addEventListener('resize', plates, { passive: true });
-    const xy = $('#ldXY'), btn = $('#ldBtn');
+    const btn = $('#ldBtn');
     let W = 1, H = 1, base = 200, tx = .42, ty = .5, x = tx, y = ty, r = 0, tr = 0, on = false, hover = false, used = false, last = 0, vis = false, raf = 0;
     const t0 = performance.now(), lClock = clock();
     const size = () => { const b = ld.getBoundingClientRect(); W = b.width; H = b.height; base = Math.max(110, Math.min(270, W * .19)); tr = on ? Math.hypot(W, H) * 2.1 : base; if (RM) r = tr; kick(); };
@@ -1876,9 +1590,6 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
       ld.style.setProperty('--x', (x * 100).toFixed(2) + '%');
       ld.style.setProperty('--y', (y * 100).toFixed(2) + '%');
       ld.style.setProperty('--r', r.toFixed(1) + 'px');
-      const tx0 = x * W + r * .62 + 10, ty0 = y * H;
-      tag.style.opacity = tx0 + tagW > W - 8 || notes.some(n => tx0 < n[1] && tx0 + tagW > n[0] && ty0 > n[2] && ty0 < n[3]) ? 0 : 1;
-      xy.textContent = `X ${x.toFixed(2)} · Y ${y.toFixed(2)}`;
       const moving = Math.abs(tx - x) > .0004 || Math.abs(ty - y) > .0004 || Math.abs(tr - r) > .4;
       if (vis && (moving || idle || (!used && !RM && !on))) raf = requestAnimationFrame(frame);
     }
@@ -2042,7 +1753,7 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
   function initMotion() {
     G = window.gsap; ST = window.ScrollTrigger;
     G.registerPlugin(ST);
-    initLenis(); initCut(); initHero(); initReel(); initCross();
+    initLenis(); initHero(); initReel(); initCross();
     const refresh = () => ST.refresh();
     fonts.then(refresh);
     if (d.readyState !== 'complete') addEventListener('load', refresh, { once: true });
@@ -2050,13 +1761,12 @@ footer{border-top:1px solid var(--hair);padding:40px var(--pad)}
     if (at) scrollTo({ top: docTop(at), behavior: 'instant' });
     if (early) { const el = early; refresh(); if (lenis) lenis.scrollTo(docTop(el), { duration: 1.2, force: true }); else scrollTo({ top: docTop(el), behavior: 'smooth' }); }
   }
-  if (RM) staticCut();
-  else {
+  if (!RM) {
     const add = src => new Promise((res, rej) => { const s = d.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; d.head.append(s); });
     const lib = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/';
     const smooth = Promise.race([add('https://unpkg.com/lenis@1.1.13/dist/lenis.min.js'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
     Promise.race([add(lib + 'gsap.min.js').then(() => add(lib + 'ScrollTrigger.min.js')).then(() => smooth), new Promise((_, no) => setTimeout(no, 4000))])
-      .then(initMotion).catch(() => { de.classList.add('static'); staticCut(); });
+      .then(initMotion).catch(() => { de.classList.add('static'); });
   }
 
   /* ---------- section colour hand-offs ---------- */

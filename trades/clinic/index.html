@@ -392,6 +392,31 @@ footer :focus-visible{outline-color:var(--coral)}
 .anim.go .hero .top,.anim.go .hero .pick,.anim.go .hero .wh,.anim.go .hero .ans{opacity:1;transform:none;transition:opacity .9s,transform 1.1s var(--ease)}
 .anim.go .hero .pick{transition-delay:.12s}.anim.go .hero .ans{transition-delay:.2s}.anim.go .hero .wh{transition-delay:.25s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#pre{display:none}}
+
+/* ===== real photos, plainer and lighter (Dec 2026) ===== */
+.stage{min-height:0;display:flex;align-items:center;justify-content:center;cursor:default;touch-action:auto;padding-top:20px}
+.who{position:relative;width:100%;max-width:470px;aspect-ratio:760/1253}
+.who img{width:100%;height:100%;object-fit:cover;border-radius:22px;display:block}
+.pt{position:absolute;width:44px;height:44px;margin:-22px;padding:0;border:0;background:none;z-index:1}
+.pt::before{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--coral);border:3px solid #fff;box-shadow:0 1px 4px rgb(0 0 0/.35);transition:inset .3s var(--ease)}
+.pt:hover{z-index:3}.pt:hover::before{inset:10px}.pt.on::before{inset:7px}
+.pt::after{content:attr(data-n);position:absolute;left:44px;top:7px;font:500 15px/1 var(--f-t);background:var(--ink);color:var(--chalk);padding:8px 12px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s}
+@media (hover:hover){.pt:not(.on):hover::after{opacity:1}}
+.treat{background:var(--chalk);padding-top:clamp(20px,4.4vw,64px)}.treat img,.fp img{display:block;width:100%;object-fit:cover;border-radius:22px;height:clamp(240px,39vw,600px)}
+.fp{margin-top:28px}.fp img{height:clamp(220px,30vw,480px)}
+.sec{padding:clamp(60px,7vw,104px) 0}.treat+.sec{padding-top:clamp(48px,5vw,76px)}
+.slip dd{max-width:none}.slip dl{min-height:0}
+#where{background:#E9EEEA}#whH{text-shadow:0 0 6px #E9EEEA,0 0 6px #E9EEEA,0 0 16px #E9EEEA,0 0 16px #E9EEEA}
+.mapbox{position:absolute;inset:0;z-index:-1;overflow:hidden}.mp{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.mp.on{opacity:1}
+.mapbox span{position:absolute;left:var(--gut);bottom:18px;font-size:15px;color:var(--muted);background:#E9EEEA;padding:4px 10px;border-radius:99px}
+.lc>img{display:block;width:100%;height:190px;object-fit:cover;border-radius:14px;margin-bottom:20px}.loc{align-items:center}
+.crew{gap:18px;padding-top:0}.crew button{flex:1 1 0;margin:0}.pic{display:block;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#DFE5E0}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.crew button:hover{transform:translateY(-5px)}.crew button[aria-selected=true]{transform:none}.crew button[aria-selected=true] .pic{box-shadow:0 0 0 3px var(--ink)}
+.nm{left:14px;bottom:14px;transform:none}#team .crew{padding-bottom:22px}
+.rows .pf img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:900px){.loc{gap:24px}#map{position:relative;inset:auto;z-index:0;width:auto;height:300px;margin:0 calc(var(--gut)*-1)}.mp{width:1024px;height:640px;left:calc(50% - 332px);top:-200px;right:auto;bottom:auto}.nm{left:8px;bottom:8px}.crew{gap:10px}}
+@media (max-width:640px){.stage{height:auto;margin-left:0;padding-top:12px;align-items:flex-start}.pick{align-self:start;padding-top:12px}.pt{width:34px;height:34px;margin:-17px}.pt::before{inset:10px;border-width:2px}.pt.on::before{inset:5px}
+.crew{grid-template-columns:repeat(6,1fr)}.crew button,.crew button:nth-child(-n+2){grid-column:span 2;margin:0}.crew button:nth-child(-n+2){grid-column:span 3}.crew button:nth-child(-n+2) .nm,.nm{bottom:8px;font-size:15px;padding:8px 11px}.crew button:nth-child(-n+2) .pic{aspect-ratio:1/1.1}.crew button[aria-selected=true]{transform:none}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
 </head>
@@ -436,13 +461,12 @@ footer :focus-visible{outline-color:var(--coral)}
 
 <main id="top">
 <section class="hero" id="hero" aria-labelledby="h1">
-  <canvas id="fig" aria-hidden="true"></canvas>
   <div class="wrap hgrid">
     <div class="hl">
       <div class="top">
         <h1 id="h1"><span>Where </span><span>does it </span><span>hurt?</span></h1>
         <div>
-          <p class="hsub">Physiotherapy and massage in Ottawa. Point at the spot and we'll tell you who you'd see, what a first visit looks like and how long it takes.</p>
+          <p class="hsub">Physiotherapy and massage in Ottawa. Tap the spot and we'll tell you who you'd see, what a first visit looks like and how long it takes.</p>
           <div class="hcta"><a class="btn" href="#book">Book a visit <span class="ar" aria-hidden="true">→</span></a><a class="lk" href="tel:+16135550168">(613) 555-0168</a></div>
         </div>
       </div>
@@ -462,7 +486,7 @@ footer :focus-visible{outline-color:var(--coral)}
       </fieldset>
       <p class="wh" id="wh"><a href="#where" data-loc="w"><i></i><span><b>Westboro</b> <span data-now="w">Mon to Sat</span></span></a><a href="#where" data-loc="o"><i></i><span><b>Orléans</b> <span data-now="o">Mon to Sat</span></span></a></p>
     </div>
-    <div class="stage" id="stage"></div>
+    <div class="stage" id="stage"><div class="who"><img src="assets/hero-person.webp" srcset="assets/hero-person-s.webp 800w, assets/hero-person.webp 1000w" sizes="(max-width:640px) 58vw, (max-width:1180px) 46vw, 31vw" alt="Physiotherapist checking how a patient stands" style="object-position:50% 50%" fetchpriority="high"><button type="button" class="pt" data-r="neck" data-n="Neck" style="left:48.7%;top:21.1%" tabindex="-1" aria-hidden="true"></button><button type="button" class="pt on" data-r="shoulder" data-n="Shoulder" style="left:47.4%;top:28.8%" tabindex="-1" aria-hidden="true"></button><button type="button" class="pt" data-r="back" data-n="Back" style="left:37.5%;top:40.7%" tabindex="-1" aria-hidden="true"></button><button type="button" class="pt" data-r="elbow" data-n="Elbow" style="left:47.4%;top:48.7%" tabindex="-1" aria-hidden="true"></button><button type="button" class="pt" data-r="hip" data-n="Hip" style="left:46.7%;top:59.4%" tabindex="-1" aria-hidden="true"></button><button type="button" class="pt" data-r="wrist" data-n="Wrist" style="left:60.3%;top:65%" tabindex="-1" aria-hidden="true"></button><button type="button" class="pt" data-r="knee" data-n="Knee" style="left:58.6%;top:81.4%" tabindex="-1" aria-hidden="true"></button><button type="button" class="pt" data-r="ankle" data-n="Ankle" style="left:44.7%;top:95.5%" tabindex="-1" aria-hidden="true"></button></div></div>
     <div class="ans" id="ans">
       <h2 id="aH" tabindex="-1">Shoulder</h2>
       <div id="aB" aria-live="polite">
@@ -477,9 +501,9 @@ footer :focus-visible{outline-color:var(--coral)}
       <p class="nma">This isn't medical advice. In an emergency call 911.</p>
     </div>
   </div>
-  <svg id="ov" aria-hidden="true"></svg>
-  <span id="tip" aria-hidden="true"></span>
 </section>
+
+<section class="treat" aria-label="A visit"><div class="wrap"><img src="assets/treatment.webp" srcset="assets/treatment-s.webp 800w, assets/treatment.webp 1800w" sizes="92vw" alt="Therapist working on a patient's neck and shoulder" style="object-position:50% 45%" loading="lazy"></div></section>
 
 <section id="book" class="sec" aria-labelledby="bkH">
   <div class="wrap">
@@ -508,7 +532,6 @@ footer :focus-visible{outline-color:var(--coral)}
         <div class="bf" id="bfoot"><button type="button" class="bback" id="bBack" hidden>Back</button><button type="submit" class="btn"><span id="bNext">Continue</span> <span class="ar" aria-hidden="true">→</span></button></div>
       </form>
       <aside class="slip" aria-label="Your visit so far">
-        <canvas id="mini" aria-hidden="true"></canvas>
         <h3>Your visit</h3>
         <dl><dt>For</dt><dd><span id="sC"></span><small id="sV"></small></dd><dt>With</dt><dd id="sP" class="no">Not chosen yet</dd><dt>Where</dt><dd id="sL" class="no">Not chosen yet</dd><dt>When</dt><dd id="sD" class="no">Not chosen yet</dd><dt>Price</dt><dd id="sF" style="font-size:18px"></dd></dl>
         <p class="own"><b>Demo note for clinic owners:</b> this can hand over to the online booking system you already use, so your schedule stays in one place.</p>
@@ -518,20 +541,20 @@ footer :focus-visible{outline-color:var(--coral)}
 </section>
 
 <section id="where" class="sec" aria-labelledby="whH">
-  <canvas id="map" aria-hidden="true"></canvas>
   <div class="wrap loc">
     <div class="t"><h2 id="whH">Two clinics, one on each side of town.</h2>
       <div class="seg" role="tablist" aria-label="Choose a location" id="seg"><button type="button" role="tab" id="tw" aria-controls="lw" aria-selected="true">Westboro</button><button type="button" role="tab" id="to" aria-controls="lo" aria-selected="false" tabindex="-1">Orléans</button></div>
     </div>
+    <div class="mapbox" id="map"><svg class="mp" data-m="w" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#E9EEEA" d="M0 0H1440V900H0Z"/><path d="M0 0H1440V120C1100 170 900 60 560 150 380 200 160 150 0 210Z" fill="#BFD9E2"/><g stroke="#fff" fill="none"><g stroke-width="11"><path d="M-100 190L40 900"/><path d="M30 190L170 900"/><path d="M160 190L300 900"/><path d="M290 190L430 900"/><path d="M420 190L560 900"/><path d="M550 190L690 900"/><path d="M680 190L820 900"/><path d="M810 190L950 900"/><path d="M940 190L1080 900"/><path d="M1070 190L1210 900"/><path d="M1200 190L1340 900"/><path d="M1330 190L1470 900"/><path d="M1460 190L1600 900"/><path d="M0 330L1440 270"/><path d="M0 422L1440 362"/><path d="M0 514L1440 454"/><path d="M0 606L1440 546"/><path d="M0 698L1440 638"/><path d="M0 790L1440 730"/><path d="M0 882L1440 822"/><path d="M0 974L1440 914"/></g><path stroke="#F8DFA6" stroke-width="22" d="M0 506.56L1440 485.44"/><path stroke="#F8DFA6" stroke-width="18" d="M420 190L520 900"/></g><path d="M640 652l150-10 14 116-150 12z" fill="#CFE3CC"/><g font-size="19" fill="#48625B" font-weight="500"><text x="700" y="72">Ottawa River</text><text x="560" y="516" transform="rotate(-2.4 560 516)">Richmond Road</text><text x="497" y="590" transform="rotate(82 497 590)">Churchill Avenue</text></g><path d="M505 488c0-24-18-40-38-40s-38 16-38 40c0 28 38 64 38 64s38-36 38-64z" fill="#F2704F"/><circle cx="467" cy="486" r="13" fill="#fff"/></svg><svg class="mp" data-m="o" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#E9EEEA" d="M0 0H1440V900H0Z"/><path d="M0 0H1440V190C1200 200 1040 120 760 130 480 140 260 60 0 110Z" fill="#BFD9E2"/><g stroke="#fff" fill="none"><g stroke-width="11"><path d="M-100 190L-150 900"/><path d="M30 190L-20 900"/><path d="M160 190L110 900"/><path d="M290 190L240 900"/><path d="M420 190L370 900"/><path d="M550 190L500 900"/><path d="M680 190L630 900"/><path d="M810 190L760 900"/><path d="M940 190L890 900"/><path d="M1070 190L1020 900"/><path d="M1200 190L1150 900"/><path d="M1330 190L1280 900"/><path d="M1460 190L1410 900"/><path d="M0 330L1440 400"/><path d="M0 422L1440 492"/><path d="M0 514L1440 584"/><path d="M0 606L1440 676"/><path d="M0 698L1440 768"/><path d="M0 790L1440 860"/><path d="M0 882L1440 952"/><path d="M0 974L1440 1044"/></g><path stroke="#F8DFA6" stroke-width="22" d="M0 548.68L1440 573.32"/><path stroke="#F8DFA6" stroke-width="18" d="M509.3 190L419.3 900"/></g><path d="M220 640l140 8-14 118-142-10z" fill="#CFE3CC"/><g font-size="19" fill="#48625B" font-weight="500"><text x="700" y="72">Ottawa River</text><text x="560" y="522" transform="rotate(2.8 560 522)">St. Joseph Boulevard</text><text x="476" y="590" transform="rotate(97 476 590)">Orléans Boulevard</text></g><path d="M505 488c0-24-18-40-38-40s-38 16-38 40c0 28 38 64 38 64s38-36 38-64z" fill="#F2704F"/><circle cx="467" cy="486" r="13" fill="#fff"/></svg><span>Sketch map, not to scale</span></div>
     <div>
-      <div class="lc" id="lw" role="tabpanel" aria-labelledby="tw"><h3>Westboro</h3><p class="now" data-now2="w"></p><p class="sm">Closed Sundays and public holidays.</p>
+      <div class="lc" id="lw" role="tabpanel" aria-labelledby="tw"><img src="assets/front-desk.webp" srcset="assets/front-desk-s.webp 800w, assets/front-desk.webp 1000w" sizes="(max-width:900px) 86vw, 420px" alt="Front desk of a bright clinic" style="object-position:40% 50%" loading="lazy"><h3>Westboro</h3><p class="now" data-now2="w"></p><p class="sm">Closed Sundays and public holidays.</p>
         <dl><div><dt>Address</dt><dd>Richmond Road, near Churchill Avenue. <a href="tel:+16135550168">(613) 555-0168</a></dd></div>
         <div><dt>Hours</dt><dd class="hrs"><span>Mon to Thu</span><span>7 am to 8 pm</span><span>Friday</span><span>7 am to 5 pm</span><span>Saturday</span><span>9 am to 2 pm</span></dd></div>
         <div><dt>Getting in</dt><dd>Ground floor, level from the sidewalk to every room. Push-button front door.</dd></div>
         <div><dt>Parking</dt><dd>Two-hour street parking on the block, and one accessible spot by the door.</dd></div>
         <div><dt>Rooms</dt><dd>Four private rooms and a small gym.</dd></div></dl>
         <a class="btn" href="#book" data-book="w">Book in Westboro <span class="ar" aria-hidden="true">→</span></a></div>
-      <div class="lc" id="lo" role="tabpanel" aria-labelledby="to" hidden><h3>Orléans</h3><p class="now" data-now2="o"></p><p class="sm">Closed Sundays and public holidays.</p>
+      <div class="lc" id="lo" role="tabpanel" aria-labelledby="to" hidden><img src="assets/treatment-room.webp" srcset="assets/treatment-room-s.webp 800w, assets/treatment-room.webp 1600w" sizes="(max-width:900px) 86vw, 420px" alt="Bright treatment room with large windows" style="object-position:50% 55%" loading="lazy"><h3>Orléans</h3><p class="now" data-now2="o"></p><p class="sm">Closed Sundays and public holidays.</p>
         <dl><div><dt>Address</dt><dd>St. Joseph Boulevard, near Orléans Boulevard. <a href="tel:+16135550169">(613) 555-0169</a></dd></div>
         <div><dt>Hours</dt><dd class="hrs"><span>Mon to Wed</span><span>8 am to 7 pm</span><span>Thursday</span><span>10 am to 8 pm</span><span>Friday</span><span>8 am to 4 pm</span><span>Saturday</span><span>9 am to 1 pm</span></dd></div>
         <div><dt>Getting in</dt><dd>Second floor, with a lift from the lobby. Step-free from the parking lot to every room.</dd></div>
@@ -593,6 +616,7 @@ footer :focus-visible{outline-color:var(--coral)}
 <section id="first" class="sec" aria-labelledby="fvH">
   <div class="wrap">
     <div class="fv"><h2 id="fvH">Your first 50 minutes.</h2><p class="lead">You can stop, ask or say no at any point. Bring someone with you if that helps.</p></div>
+    <div class="fp"><img src="assets/treatment-room.webp" srcset="assets/treatment-room-s.webp 800w, assets/treatment-room.webp 1600w" sizes="92vw" alt="Physiotherapist helping a patient lift an arm on a treatment table" style="object-position:50% 55%" loading="lazy"></div>
     <div class="prof">
       <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true" id="prof"></svg>
       <ol class="stops">
@@ -684,38 +708,9 @@ hip:{n:'Hip',w:'Stiffness getting out of the car, an ache on long walks, or gett
 knee:{n:'Knee',w:'Stairs that have become a chore, soreness after a run, or getting moving again after a sprain or surgery.',f:'We watch you squat, step and walk as far as is comfortable, then check the hip and ankle too.',p:'Priya or Maren, physiotherapists',x:"Get seen the same day if you can't put weight on it, or it is hot, red and very swollen."},
 ankle:{n:'Ankle',w:'A rolled ankle on the ice, stiffness first thing in the morning, or a calf that complains on longer runs.',f:"We check how the ankle bends and balances, and look at the shoes you wear most. Bring them if you can.",p:'Priya or Idris, physiotherapists',x:"Get seen the same day if you can't take four steps on it, or if the calf is swollen, warm and sore."}
 };
-var KEYS=Object.keys(R), HR={neck:.075,shoulder:.088,elbow:.066,wrist:.062,back:.115,hip:.088,knee:.08,ankle:.066};
-var cur='shoulder', hov=null, locked=false;
+var KEYS=Object.keys(R);
+var cur='shoulder';
 
-/* ---------- the figure: 23 soft capsules on a small skeleton, in metres ---------- */
-var N=23,A=new Float32Array(N*4),C=new Float32Array(N*4),Z=new Float32Array(N*2),PT={};
-function pose(t,yaw,br,sh){
-  var i=0,cy=Math.cos(yaw),sy=Math.sin(yaw);
-  function P(x,y,z){var X=x*cy+z*sy,Zz=z*cy-x*sy;return [X,y-Zz*.17,Zz]}
-  function cap(a,ra,b,rb){var dx=b[0]-a[0],dy=b[1]-a[1];A[i*4]=a[0];A[i*4+1]=a[1];A[i*4+2]=ra;A[i*4+3]=1/Math.max(1e-5,dx*dx+dy*dy);C[i*4]=b[0];C[i*4+1]=b[1];C[i*4+2]=rb;Z[i*2]=a[2];Z[i*2+1]=b[2];i++}
-  function G2(n){while(n){Z[(i-n)*2]+=.030;Z[(i-n)*2+1]+=.030;n--}} /* a shirt sits a little proud of the body */
-  var hx=.016*sh,cx=-.006*sh,up=.004*br,tl=.010*sh; /* hips one way, chest the other */
-  var hd=[cx*.4-.004*sh,0,0];
-  cap(P(hd[0]+.004,1.705+up,.015),.082,P(hd[0],1.625+up,.034),.062);
-  cap(P(hd[0]*.8,1.56+up,.004),.046,P(cx,1.46+up,-.012),.054);
-  var s=[-1,1],k,L={};
-  for(k=0;k<2;k++){var q=s[k],st=-q*tl*.7;
-    var S=P(cx+q*.186,1.408+up+st,-.005),E=P(cx+q*(.254+(q>0?.012:0)),1.128+up*.6+st,-.022),
-        W=P(cx+q*(q>0?.262:.292),.885+st+(q>0?.02:0),q>0?.10:.055),F=P(cx+q*(q>0?.246:.296),.775+st+(q>0?.024:0),q>0?.145:.085);
-    cap(P(cx,1.485+up,-.02),.042,P(cx+q*.150,1.428+up+st,-.012),.046);
-    cap(P(cx+q*.112,1.392+up,-.006),.056+.003*br,P(hx*.9+q*.080,.955+q*tl*.6,.0),.084);G2(1);cap(S,.060,P(cx+q*.224,1.258+up+st,-.012),.060);G2(1);
-    cap(S,.048,E,.038);cap(E,.039,W,.027);cap(W,.027,F,.031);
-    var H=P(hx+q*.082,.905+q*tl,0),K=P(hx*.6+q*(.112+(q<0?.012:0)),.505,q<0?.045+.012*sh:.018),Ca=P(hx*.2+q*(.121+(q<0?.022:0)),.165,-.018),An=P(q*(.118+(q<0?.026:0)),.085,-.022),Te=P(q*(.146+(q<0?.030:0)),.046,.150);
-    cap(H,.074,K,.066);cap(K,.063,Ca,.057);cap(Ca,.036,An,.034);cap(An,.037,Te,.034);
-    L[q]={S:S,E:E,W:W,H:P(hx+q*.128,.935+q*tl,.01),K:K,A:An};
-  }
-  cap(P(cx,1.34+up,.010),.088+.004*br,P(hx*.9,.975,.004),.090);G2(1);
-  PT.neck=[P(cx*.8,1.515+up,0)];PT.back=[P(hx*.5,1.13,cy<0?-.08:.02)];
-  PT.shoulder=[L[1].S,L[-1].S];PT.elbow=[L[1].E,L[-1].E];PT.wrist=[L[1].W,L[-1].W];PT.hip=[L[1].H,L[-1].H];PT.knee=[L[1].K,L[-1].K];PT.ankle=[L[1].A,L[-1].A];
-}
-function field(x,y,hot){ /* same sum as the shader, for the small drawings and for browsers without WebGL */
-  var S=1e-30,j;for(j=0;j<N;j++){var a=j*4,bx=C[a]-A[a],by=C[a+1]-A[a+1],px=x-A[a],py=y-A[a+1],t=clamp((px*bx+py*by)*A[a+3],0,1);px-=bx*t;py-=by*t;var r=A[a+2]+(C[a+2]-A[a+2])*t;S+=Math.exp(62*(r-(px*px+py*py)/r))}
-  var m=Math.log(S)/62;if(m>0&&hot)hot.forEach(function(h){var dx=x-h[0],dy=y-h[1];m+=.045*Math.exp(-(dx*dx+dy*dy)/(h[2]*h[2]))});return m}
 /* contour lines from any grid of heights (marching squares) */
 function iso(ctx,g,c,r,s,lv,ox,oy){ox=ox||0;oy=oy||0;ctx.beginPath();
   for(var y=0;y<r-1;y++)for(var x=0;x<c-1;x++){var i=y*c+x,a=g[i]-lv,b=g[i+1]-lv,d=g[i+c]-lv,e=g[i+c+1]-lv,k=(a>0?1:0)|(b>0?2:0)|(e>0?4:0)|(d>0?8:0);if(!k||k===15)continue;
@@ -724,88 +719,17 @@ function iso(ctx,g,c,r,s,lv,ox,oy){ox=ox||0;oy=oy||0;ctx.beginPath();
     ctx.moveTo(p[0],p[1]);ctx.lineTo(p[2],p[3]);if(p.length>4){ctx.moveTo(p[4],p[5]);ctx.lineTo(p[6],p[7])}}
   ctx.stroke()}
 function size(cv,w,h,d){d=d||DPR();var W=Math.round(w*d),H=Math.round(h*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}return d}
-function drawFig(ctx,x0,y0,s,r,lo,hi){ /* flat contour version of the figure */
-  var st=2.4,cw=Math.ceil(.92*s/st),ch=Math.ceil(1.95*s/st),g=new Float32Array(cw*ch),hot=r?PT[r].map(function(p){return [p[0],p[1],HR[r]]}):null;
-  for(var y=0;y<ch;y++)for(var x=0;x<cw;x++)g[y*cw+x]=field((x*st)/s-.46,1.86-(y*st)/s,hot);
-  var L=.0001,n=0;for(;L<.15;L+=.0085,n++){ctx.lineWidth=n?1:1.5;ctx.strokeStyle=n?lo:hi;iso(ctx,g,cw,ch,st,L,x0-.46*s,y0-1.86*s)}
-  if(hot)hot.forEach(function(h){ctx.fillStyle='#F2704F';ctx.beginPath();ctx.arc(x0+h[0]*s,y0-h[1]*s,Math.max(3.5,.03*s),0,7);ctx.fill();ctx.strokeStyle='#F2704F';ctx.lineWidth=1.25;[.055,.085].forEach(function(q){ctx.beginPath();ctx.arc(x0+h[0]*s,y0-h[1]*s,q*s,0,7);ctx.stroke()})})}
-
-/* ---------- hero stage ---------- */
-var hero=$('#hero'),fig=$('#fig'),stage=$('#stage'),ov=$('#ov'),tip=$('#tip'),ansEl=$('#ans');
-var gl=null,U={},ctx2=null,G={x:0,y:0,s:300,w:1,h:1,hr:null},Q=DPR(),yaw=-.42,yawT=-.30,mx=0,visible=true,running=false,T0=0,heat={},wide=matchMedia('(min-width:1181px)');
-KEYS.forEach(function(k){heat[k]=0});
-var FS="#version 300 es\nprecision highp float;\nuniform vec2 uR;uniform float uD,uT,uB,uV;uniform vec3 uF;\nuniform vec4 uA[23],uC[23];uniform vec2 uZ[23];uniform vec4 uH[4];\nout vec4 o;\nfloat h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}\nvoid main(){\nvec2 c=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y)/uD;\nvec2 p=vec2(c.x-uF.x,uF.y-c.y)/uF.z;\nvec3 page=vec3(.890,.918,.898),ink=vec3(.059,.188,.169),coral=vec3(.949,.439,.310);\nvec3 col=page;\nvec2 q=c/vec2(560.,430.);\nfloat T=ns(q+vec2(uT*.012,3.))*.68+ns(q*2.3+7.)*.24;\nfloat heat=0.,bump=0.;\nfor(int i=0;i<4;i++){vec2 d=p-uH[i].xy;float r=uH[i].z,g=exp(-dot(d,d)/(r*r))*uH[i].w;heat+=g;bump+=g;}\nheat=min(heat,1.);\nfloat near=0.,m=-9.,H=0.;\nvec2 bb=abs(p-vec2(0.,.9));\nif(bb.x<.72&&bb.y<1.22){\nvec2 w=p+.0055*vec2(sin(p.y*17.+uT*.5),cos(p.x*19.-uT*.4+p.y*7.));\nfloat S=1e-30,Z=0.;\nfor(int i=0;i<23;i++){vec4 A=uA[i],C=uC[i];vec2 a=w-A.xy,b=C.xy-A.xy;float t=clamp(dot(a,b)*A.w,0.,1.);\nvec2 d=a-b*t;float r=mix(A.z,C.z,t),e=exp(62.*(r-dot(d,d)/r));S+=e;Z+=e*mix(uZ[i].x,uZ[i].y,t);}\nm=log(S)/62.;H=m+.42*Z/S;\nH-=uB*.022*exp(-p.x*p.x/.00035)*smoothstep(.98,1.06,p.y)*smoothstep(1.5,1.4,p.y);\nnear=exp(-max(0.,-m)*9.)*smoothstep(.72,.5,bb.x)*smoothstep(1.22,1.02,bb.y);\n}\nfloat t2=T*13.+near*3.2+bump*3.4;\nfloat w2=fwidth(t2),l2=abs(fract(t2)-.5)/max(w2,1e-4);\nfloat idx=step(.9,fract((floor(t2)+.5)/4.+.2));\nfloat a2=(1.-smoothstep(.1,.95,l2))*(.17+.12*idx)*mix(.42,1.,smoothstep(1.15,.62,max(abs(p.x),abs(p.y-.9)*.62)))*smoothstep(1.2,.5,w2);\nfloat edge=smoothstep(0.,90.,uR.y/uD-c.y);\ncol=mix(col,vec3(.955,.970,.955),smoothstep(.35,.95,T)*.45*edge);\ncol=mix(col,mix(ink,coral*.85,min(1.,heat*1.6)),a2*edge*(1.+heat*2.2));\ncol=mix(col,coral,heat*.16);\nvec2 g=(p-vec2(.02,-.022))/vec2(.34,.045);col=mix(col,ink,.20*exp(-dot(g,g)*1.6)*uV);\nfloat wm=min(fwidth(m),.02),body=m<-.03?0.:clamp(m/max(wm,1e-5)+.5,0.,1.)*uV;\nif(body>0.){\nH+=bump*.070+heat*.0022*sin(uT*2.2-length(p-uH[0].xy)*150.);\nfloat lv=H*150.;\nfloat e=fwidth(lv),f=fract(lv),k=floor(lv);\nvec2 n=vec2(dFdx(H),-dFdy(H));n=n/(length(n)+1e-6);\nfloat L=dot(n,normalize(vec2(.62,-.78)));\nfloat hi=clamp(k/20.,0.,1.);\nvec3 lo=vec3(.36,.52,.465),mid=vec3(.125,.310,.275),top=vec3(.045,.165,.147);\nvec3 b=hi<.45?mix(lo,mid,hi/.45):mix(mid,top,(hi-.45)/.55);\nb*=1.+.16*L;\nb=mix(b,coral*mix(.80,1.06,hi),heat*.93);\nfloat sh=smoothstep(.45,1.,f)*(.5-.5*L);b*=1.-.30*sh*smoothstep(.6,.2,e);\nfloat hw=mix(.38,1.0,.5+.5*L)*(1.+heat*.5);\nfloat d=min(f,1.-f)/max(e,1e-4)/max(uD,1.)*1.;\nfloat ln=1.-smoothstep(hw-.35,hw+.45,d);\nvec3 lc=mix(vec3(.50,.68,.62),vec3(.95,.985,.96),.5+.5*L);\nlc=mix(lc,vec3(1.,.875,.79),heat);\nb=mix(b,lc,ln*(.50+.42*(.5+.5*L))*smoothstep(.95,.38,e));\ncol=mix(col,b,body);\n}\no=vec4(col,1);\n}";
-function initGL(){
-  try{gl=fig.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'})}catch(e){}
-  if(!gl)return false;
-  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){if(!gl.isContextLost())console.warn(gl.getShaderInfoLog(o));return null}return o}
-  var v=sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'),f=sh(gl.FRAGMENT_SHADER,FS);
-  if(!v||!f){gl=null;return false}
-  var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){gl=null;return false}
-  gl.useProgram(pr);['uR','uD','uT','uB','uV','uF','uA','uC','uZ','uH'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});return true}
-var glOK=initGL();
-if(!glOK){var nf=fig.cloneNode();fig.parentNode.replaceChild(nf,fig);fig=nf;ctx2=fig.getContext('2d')}
-fig.addEventListener('webglcontextlost',function(e){e.preventDefault();running=false});
-fig.addEventListener('webglcontextrestored',function(){glOK=initGL();start()});
-/* dots, rings and the line that joins the figure to the words */
-var dots=[],rings=[],NS='http://www.w3.org/2000/svg';
-KEYS.forEach(function(k){(k==='neck'||k==='back'?[0]:[0,1]).forEach(function(i){var c=document.createElementNS(NS,'circle');c.setAttribute('r',3);c.setAttribute('class','dot');ov.appendChild(c);dots.push([k,i,c])})});
-var pl=document.createElementNS(NS,'polyline');ov.appendChild(pl);
-[0,1].forEach(function(){var c=document.createElementNS(NS,'circle');c.setAttribute('class','ring');ov.appendChild(c);rings.push(c)});
-function layout(){
-  var a=$('#aH'),ph=innerWidth<=640,s={left:stage.offsetLeft,top:stage.offsetTop,width:stage.offsetWidth,height:stage.offsetHeight};
-  G.w=hero.offsetWidth;G.h=hero.offsetHeight;G.s=Math.min((s.height-(ph?26:40))/1.90,(s.width+(ph?6:40))/.74);
-  G.x=s.left+s.width/2-(ph?0:6);G.y=s.top+s.height/2+G.s*.88;
-  G.lx=a.offsetLeft+ansEl.offsetLeft;G.ly=a.offsetTop+ansEl.offsetTop+a.offsetHeight-1;G.lead=wide.matches}
-var frameT=0,slow=0;
-function px(p){return [G.x+p[0]*G.s,G.y-p[1]*G.s]}
-function draw(now){
-  var t=RM?0:(now-T0)/1000,br=RM?.3:Math.sin(t*1.35),sh=RM?1:Math.sin(t*.42+1.2);
-  var act=hov||cur;KEYS.forEach(function(k){var g=k===cur?1:(k===hov?.55:0);heat[k]=RM?g:heat[k]+(g-heat[k])*.075});
-  var goal=(act==='back'?Math.PI-.30:-.30)+(act==='back'?-1:1)*mx*.30;yaw=RM?goal:yaw+(goal-yaw)*.06;
-  pose(t,yaw,br,sh);
-  var hs=[];KEYS.forEach(function(k){if(heat[k]>.01)PT[k].forEach(function(p){hs.push([p[0],p[1],HR[k],heat[k]])})});hs.sort(function(a,b){return b[3]-a[3]});
-  if(glOK&&gl){
-    var d=size(fig,G.w,G.h,Q);gl.viewport(0,0,fig.width,fig.height);
-    gl.uniform2f(U.uR,fig.width,fig.height);gl.uniform1f(U.uD,d);gl.uniform1f(U.uT,t);gl.uniform1f(U.uB,clamp(-Math.cos(yaw)*1.6,0,1));gl.uniform1f(U.uV,1);gl.uniform3f(U.uF,G.x,G.y,G.s);
-    gl.uniform4fv(U.uA,A);gl.uniform4fv(U.uC,C);gl.uniform2fv(U.uZ,Z);
-    var hh=new Float32Array(16);for(var i=0;i<4;i++)if(hs[i]){hh.set(hs[i],i*4)}else{hh[i*4+2]=.1}
-    gl.uniform4fv(U.uH,hh);gl.drawArrays(gl.TRIANGLES,0,3);
-  }else if(ctx2){var dd=size(fig,G.w,G.h,Math.min(1.5,DPR()));ctx2.setTransform(dd,0,0,dd,0,0);ctx2.fillStyle='#E3EAE5';ctx2.fillRect(0,0,G.w,G.h);drawFig(ctx2,G.x,G.y,G.s,cur,'rgba(15,48,43,.75)','#0F302B')}
-  dots.forEach(function(o){var p=px(PT[o[0]][o[1]]);o[2].setAttribute('cx',p[0].toFixed(1));o[2].setAttribute('cy',p[1].toFixed(1));o[2].style.opacity=o[0]===cur?0:(o[0]===hov?1:.8)});
-  var P=PT[cur].map(px).sort(function(a,b){return b[0]-a[0]}),rr=HR[cur]*G.s*.42;
-  rings.forEach(function(c,i){var p=P[i];c.style.display=p?'':'none';if(p){c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));c.setAttribute('r',(rr*(1+(RM?0:.07*Math.sin(t*2.2)))).toFixed(1))}});
-  if(G.lead){var e=P[0],kx=Math.max(e[0]+rr+12,G.lx-70),x1=e[0]+rr;
-    pl.setAttribute('points',x1.toFixed(1)+','+e[1].toFixed(1)+' '+kx.toFixed(1)+','+e[1].toFixed(1)+' '+(G.lx-26).toFixed(1)+','+G.ly.toFixed(1)+' '+G.lx.toFixed(1)+','+G.ly.toFixed(1));pl.style.display=''}else pl.style.display='none';
-  if(hov&&hov!==cur){var tp=px(PT[hov][0]);tip.style.transform='translate('+Math.round(tp[0]+16)+'px,'+Math.round(tp[1]-17)+'px)'}
-}
-function loop(now){
-  if(!running)return;
-  if(frameT){var dt=now-frameT;if(dt<200){slow=slow*.94+dt*.06;if(slow>24&&Q>.8&&now-T0>1500){Q=Math.max(.8,Q*.82);slow=16}}}else slow=16;
-  frameT=now;draw(now);if(ctx2||RM)running=false;else requestAnimationFrame(loop)}
-function start(){if(running||!visible||document.hidden)return;running=true;frameT=0;requestAnimationFrame(loop)}
-function kick(){if(RM||ctx2)start()}
-new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible)start();else running=false}).observe(hero);
-document.addEventListener('visibilitychange',function(){if(document.hidden)running=false;else start()});
-if(window.ResizeObserver)new ResizeObserver(function(){layout();kick()}).observe(hero);
-function hit(e){var h=hero.getBoundingClientRect(),x=(e.clientX-h.left-G.x)/G.s,y=(G.y-(e.clientY-h.top))/G.s,best=null,bd=e.pointerType==='mouse'||e.type==='mousemove'?.115:.15;
-  KEYS.forEach(function(k){PT[k].forEach(function(p){var d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=k}})});return best}
-function setTip(k){tip.style.opacity=k&&k!==cur?1:0;if(k)tip.textContent=R[k].n}
-var dwell;
-stage.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var k=hit(e);if(k===hov)return;hov=k;stage.style.cursor=k?'pointer':'default';setTip(k);kick();clearTimeout(dwell);
-  if(k&&k!==cur&&!locked)dwell=setTimeout(function(){pick(k)},170)});
-stage.addEventListener('pointerleave',function(){hov=null;setTip(null);clearTimeout(dwell);kick()});
-hero.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')mx=clamp((e.clientX-hero.getBoundingClientRect().left-G.x)/600,-1,1)});
-stage.addEventListener('click',function(e){var k=hit(e);if(k){locked=true;pick(k,true)}});
-$('#chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b){locked=true;pick(b.dataset.r,true)}});
+/* ---------- first screen: dots on the photo and the list do the same thing ---------- */
+var ansEl=$('#ans');
+$('#stage').addEventListener('click',function(e){var b=e.target.closest('.pt');if(b)pick(b.dataset.r,true)});
+$('#chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b)pick(b.dataset.r,true)});
 function pick(k,go){
-  clearTimeout(dwell);
-  if(k!==cur){cur=k;var r=R[k];setTip(null);
+  if(k!==cur){cur=k;var r=R[k];
     $$('.chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.r===k)});
+    $$('.pt').forEach(function(b){b.classList.toggle('on',b.dataset.r===k)});
     $('#aH').textContent=r.n;$('#aW').textContent=r.w;$('#aF').textContent=r.f;$('#aP').textContent=r.p;$('#aX').textContent=r.x;$('#aBk').textContent='Book for my '+k;
     [$('#aH'),$('#aB')].forEach(function(n){n.classList.remove('sw');void n.offsetWidth;n.classList.add('sw')});
-    if(!B.touched){B.c=k;sync()}
-    layout();kick()}
+    if(!B.touched){B.c=k;sync()}}
   if(go&&innerWidth<=1180){var a=ansEl.getBoundingClientRect(),f=innerWidth<=640?.46:.6;if(a.top>innerHeight*(f+.16))scrollBy_(a.top-innerHeight*f)}
 }
 function scrollBy_(d){if(lenis)lenis.scrollTo(scrollY+d,{duration:.9});else window.scrollTo({top:scrollY+d,behavior:RM?'auto':'smooth'})}
@@ -830,44 +754,19 @@ function ap(h){return (h%12||12)+(h<12?' am':' pm')}
     if(op)$('#wh [data-loc="'+k+'"] i').classList.add('op')});
 })();
 
-/* ---------- drawn portraits ---------- */
-var uid=0;
-function nest(d,fill,line,n,gap,sw){var id='k'+(++uid),o='<clipPath id="'+id+'"><path d="'+d+'"/></clipPath><path d="'+d+'" fill="'+fill+'"/><g clip-path="url(#'+id+')" fill="none">';
-  for(var i=n;i>0;i--){var w=i*gap*2;o+='<path d="'+d+'" stroke="'+line+'" stroke-width="'+w+'"/><path d="'+d+'" stroke="'+fill+'" stroke-width="'+(w-(sw||1.3)*2)+'"/>'}
-  return o+'</g><path d="'+d+'" fill="none" stroke="'+line+'" stroke-width="1.6"/>'}
-var FACE='M79 108C77 78 95 58 120 58S163 78 161 108C160 128 156 146 146 160C138 171 130 176 120 176S102 171 94 160C84 146 80 128 79 108Z';
-function man(o){var s='<svg viewBox="0 0 240 '+280+'" aria-hidden="true" focusable="false">';
-  if(o.back)s+=nest(o.back,o.hair,o.hl,8,7);
-  s+='<g transform="translate(0 -20)">';
-  s+='<path d="M101 160V214C103 236 137 236 139 214V150Z" fill="'+o.sk2+'" stroke="'+o.ln+'" stroke-width="1.6"/>';
-  s+=nest(o.top||'M-4 320C-2 262 30 238 97 211C102 236 138 236 143 211C210 238 242 262 244 320Z',o.sh,o.sl,9,9)+'</g>';
-  if(o.over)s+=nest(o.over,o.hair,o.hl,4,6);
-  s+='<path d="M80 112C70 106 68 122 73 131C76 137 82 137 84 133ZM160 112C170 106 172 122 167 131C164 137 158 137 156 133Z" fill="'+o.sk+'" stroke="'+o.ln+'" stroke-width="1.6"/>';
-  s+='<path d="'+FACE+'" fill="'+o.sk+'" stroke="'+o.ln+'" stroke-width="1.6"/>';
-  s+='<path d="M120 58C95 58 77 78 79 108C80 128 84 146 94 160C88 130 92 92 120 58Z" fill="'+o.sk2+'" opacity=".55"/>';
-  if(o.beard)s+=nest(o.beard,o.hair,o.hl,4,5);
-  s+='<g fill="none" stroke="'+o.ln+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">';
-  s+='<path d="M92 '+(o.br||100)+'q9-6 19-2M129 '+((o.br||100)-2)+'q10-4 19 2" stroke-width="'+(o.bw||2.6)+'" stroke="'+(o.bc||o.ln)+'"/>';
-  s+='<path d="M96 113q7-5 14 0M130 113q7-5 14 0"/><path d="M121 112c1 9 5 15 4 19-1 3-5 4-9 2"/>';
-  s+='<path d="M'+(o.mo||'106 148q14 10 28 0')+'"/></g><g fill="'+o.ln+'"><circle cx="103" cy="114.500" r="2.900"/><circle cx="137" cy="114.500" r="2.900"/></g>';
-  if(o.hairF)s+=nest(o.hairF,o.hair,o.hl,6,6);
-  if(o.x)s+=o.x;
-  return s+'</svg>'}
+/* ---------- the team ---------- */
+var FP={"maren":"50% 35%","idris":"50% 30%","colette":"62% 20%","tomasz":"50% 20%","priya":"50% 50%"};
+function face(k,s){return '<img src="assets/team-'+k+'-s.webp" alt="" loading="lazy" style="object-position:'+FP[k]+'">'}
 var CREW=[
-{k:'maren',n:'Maren',w:19,z:2,r:'Registered physiotherapist · Westboro',l:'w',t:'Necks, backs and knees, and people who sit all day. Trained in pelvic floor physio, including after birth. Any exam is explained first, in a private room, and only with your okay. Will ask about your chair before asking about anything else, and skates the canal to work when it opens.',see:['neck','back','knee','pelvic'],
- o:{sk:'#F0CDB5',sk2:'#DDB195',ln:'#3A2A26',hair:'#C9C6BC',hl:'#6D736C',sh:'#1F4D44',sl:'#8FB5A7',back:'M66 122C56 70 82 38 122 38S186 70 175 124C178 150 178 166 170 182C150 192 92 192 72 182C62 168 64 146 66 122Z',hairF:'M75 122C70 78 92 50 128 50C160 50 172 82 165 122C162 104 154 92 140 82C124 96 92 98 82 104C78 110 77 116 75 122Z'}},
-{k:'idris',n:'Idris',w:22,z:4,r:'Registered physiotherapist · Orléans',l:'o',t:'Shoulders, elbows and ankles. Nine years in practice, with extra training in shoulders and in teen athletes. Works with a lot of rec-league players, and with people who have never set foot in a gym. Explains things with whatever is on the desk.',see:['shoulder','elbow','ankle'],
- o:{sk:'#8A5A40',sk2:'#74482F',ln:'#22140E',hair:'#241C1A',hl:'#7C6A60',sh:'#E9E1CF',sl:'#A79C82',hairF:'M77 106C72 68 92 44 121 44S168 68 163 106C160 92 156 84 146 80C130 74 110 74 94 80C84 84 80 92 77 106Z',beard:'M79 122C84 136 94 142 104 141C112 136 128 136 136 141C146 142 156 136 161 122C162 152 148 184 120 184S78 152 79 122Z',mo:'108 152q12 7 24 0'}},
-{k:'colette',n:'Colette',w:21,z:5,r:'Registered massage therapist (RMT) · Both clinics',l:'wo',t:'Tight necks, sore shoulders and new parents. Talks as much or as little as you like. En français aussi.',see:['neck','shoulder'],
- o:{sk:'#C68A62',sk2:'#AD7049',ln:'#2C1A12',hair:'#5A2E1E',hl:'#C58A66',sh:'#D9694A',sl:'#F6C2AE',back:'M118 20C140 8 168 18 174 38C196 42 208 66 198 84C214 100 210 126 194 134C196 156 178 170 160 164L80 164C62 170 44 156 46 134C30 126 26 100 42 84C32 66 44 42 66 38C74 18 98 10 118 20Z',hairF:'M76 112C70 98 78 84 88 84C88 72 102 64 112 70C120 60 136 62 142 72C154 70 164 84 160 94C168 100 168 108 164 114C160 100 152 92 142 92C134 98 124 96 118 90C110 98 98 98 92 94C84 98 78 104 76 112Z',mo:'104 146q16 14 32 0'}},
-{k:'tomasz',n:'Tomasz',w:21,z:3,r:'Registered massage therapist (RMT) · Westboro',l:'w',t:'Backs, hips and forearms. Twenty years at the table, most of them with tradespeople and gardeners. Checks the pressure more than once.',see:['back','hip','elbow'],
- o:{sk:'#EBC3A6',sk2:'#D5A685',ln:'#33261F',hair:'#7A5A3E',hl:'#CDAE8C',sh:'#6F8F9A',sl:'#C9DADF',hairF:'M78 106C70 70 88 42 124 42C156 42 170 66 162 106C160 94 158 86 152 78C138 82 112 80 98 68C90 78 82 90 78 106Z',beard:'M100 141C106 135 114 135 120 138C126 135 134 135 140 141C134 147 126 146 120 143C114 146 106 147 100 141Z',mo:'110 154q10 5 20 0',x:'<g fill="rgba(255,255,255,.18)" stroke="#33261F" stroke-width="2.400"><rect x="87" y="102" width="30" height="24" rx="11"/><rect x="123" y="102" width="30" height="24" rx="11"/><path d="M117 111q3-3 6 0M87 110l-8-2M153 110l8-2" fill="none"/></g>'}},
-{k:'priya',n:'Priya',w:19,z:2,r:'Registered physiotherapist · Both clinics',l:'wo',t:'Hips, knees, ankles and wrists, before and after surgery. Also helps people who have fallen, or are afraid they might, get steady again. Runs badly and happily along the river, so has plenty of sympathy for sore calves.',see:['wrist','hip','knee','ankle','balance'],
- o:{sk:'#B57B55',sk2:'#9C643F',ln:'#24140E',hair:'#1D1A1E',hl:'#776C78',sh:'#C6B25E',sl:'#FFF3C2',back:'M68 126C56 72 82 36 121 36S184 72 173 126C178 150 176 172 166 192H78C64 172 64 150 68 126Z',over:'M160 150C178 166 188 184 180 206C192 222 186 240 176 250C182 268 172 284 162 292C152 280 150 264 156 250C146 236 148 220 156 206C148 188 150 166 160 150Z',hairF:'M76 124C70 80 88 48 120 48S171 80 165 124C160 100 144 84 122 66C100 84 82 100 76 124Z'}}
+{k:'maren',n:'Maren',w:19,z:2,r:'Registered physiotherapist · Westboro',l:'w',t:'Necks, backs and knees, and people who sit all day. Trained in pelvic floor physio, including after birth. Any exam is explained first, in a private room, and only with your okay. Will ask about your chair before asking about anything else, and skates the canal to work when it opens.',see:['neck','back','knee','pelvic']},
+{k:'idris',n:'Idris',w:22,z:4,r:'Registered physiotherapist · Orléans',l:'o',t:'Shoulders, elbows and ankles. Nine years in practice, with extra training in shoulders and in teen athletes. Works with a lot of rec-league players, and with people who have never set foot in a gym. Explains things with whatever is on the desk.',see:['shoulder','elbow','ankle']},
+{k:'colette',n:'Colette',w:21,z:5,r:'Registered massage therapist (RMT) · Both clinics',l:'wo',t:'Tight necks, sore shoulders and new parents. Talks as much or as little as you like. En français aussi.',see:['neck','shoulder']},
+{k:'tomasz',n:'Tomasz',w:21,z:3,r:'Registered massage therapist (RMT) · Westboro',l:'w',t:'Backs, hips and forearms. Works with a lot of tradespeople and gardeners. Checks the pressure more than once.',see:['back','hip','elbow']},
+{k:'priya',n:'Priya',w:19,z:2,r:'Registered physiotherapist · Both clinics',l:'wo',t:'Hips, knees, ankles and wrists, before and after surgery. Also helps people who have fallen, or are afraid they might, get steady again. Runs badly and happily along the river, so has plenty of sympathy for sore calves.',see:['wrist','hip','knee','ankle','balance']}
 ];
 function who(k){return CREW.filter(function(c){return c.k===k})[0]}
 (function(){
-  var w=$('#crew');w.innerHTML=CREW.map(function(c,i){return '<button type="button" role="tab" id="cr'+i+'" aria-controls="bio" aria-selected="false" tabindex="-1" style="--w:'+c.w+';--z:'+c.z+'">'+man(c.o)+'<span class="nm">'+c.n+'</span></button>'}).join('');
+  var w=$('#crew');w.innerHTML=CREW.map(function(c,i){return '<button type="button" role="tab" id="cr'+i+'" aria-controls="bio" aria-selected="false" tabindex="-1" style="--w:'+c.w+';--z:'+c.z+'">'+'<span class="pic">'+face(c.k)+'</span><span class="nm">'+c.n+'</span></button>'}).join('');
   var bs=$$('button',w);
   function sel(i,f){bs.forEach(function(b,j){b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});var c=CREW[i];$('#bioN').textContent=c.n;$('#bioR').textContent=c.r;$('#bioT').textContent=c.t;$('#bioB').innerHTML='Book with '+c.n+' <span class="ar" aria-hidden="true">→</span>';$('#bioB').dataset.who=c.k;if(f)bs[i].focus()}
   tabs(w,bs,sel);sel(2)})();
@@ -891,7 +790,7 @@ function paintB(){
   $('#oC').innerHTML=KEYS.map(function(k){return rad('bc',k,R[k].n,B.c===k)}).join('')+rad('bc','pelvic','Pelvic floor',B.c==='pelvic')+rad('bc','balance','Balance or falls',B.c==='balance')+rad('bc','other','Not sure',B.c==='other');$('#bV').textContent=B.v?'You picked: '+B.v+'.':'';
   var l=CREW.filter(function(c){return !B.k||kind(c)===B.k}).sort(function(a,b){return (b.see.indexOf(B.c)>=0)-(a.see.indexOf(B.c)>=0)});
   $('#oP').innerHTML=rad('bp','any','<span class="pf" style="display:grid;place-items:center"><svg viewBox="0 0 40 40" style="width:34px;margin:0" fill="none" stroke="#0F302B" stroke-width="1.400"><circle cx="20" cy="20" r="5" fill="#F2704F" stroke="none"/><circle cx="20" cy="20" r="11"/><circle cx="20" cy="20" r="17"/></svg></span><span><b>First available</b><span class="sm">Whoever can see you soonest. Right now that’s '+first()+'.</span></span><span class="r"></span>',B.p==='any')+
-    l.map(function(c){return rad('bp',c.k,'<span class="pf">'+man(c.o)+'</span><span><b>'+c.n+'</b><span class="sm">'+c.r+'<br>'+(c.see.indexOf(B.c)<0?c.t.split('.')[0]+'.':B.c==='pelvic'?'Trained in pelvic floor physio, including after birth.':B.c==='balance'?'Works on balance and getting steady after a fall.':'Often sees people about a sore '+B.c+(c.k==='priya'?', before and after surgery too.':'.'))+'</span></span><span class="r"></span>',B.p===c.k)}).join('');
+    l.map(function(c){return rad('bp',c.k,'<span class="pf">'+face(c.k)+'</span><span><b>'+c.n+'</b><span class="sm">'+c.r+'<br>'+(c.see.indexOf(B.c)<0?c.t.split('.')[0]+'.':B.c==='pelvic'?'Trained in pelvic floor physio, including after birth.':B.c==='balance'?'Works on balance and getting steady after a fall.':'Often sees people about a sore '+B.c+(c.k==='priya'?', before and after surgery too.':'.'))+'</span></span><span class="r"></span>',B.p===c.k)}).join('');
   paintW()}
 function works(l){return !B.p||B.p==='any'||who(B.p).l.indexOf(l)>=0}
 function paintW(){
@@ -905,10 +804,7 @@ function paintW(){
 function setS(id,v){var n=$(id);n.textContent=v||'Not chosen yet';n.classList.toggle('no',!v)}
 function kind(c){return /physio/.test(c.r)?'p':'m'}
 function sync(){$('#sV').textContent=B.v;$('#sF').textContent=fee();setS('#sC',cName());setS('#sP',B.p&&(B.p==='any'?'First available':who(B.p).n));setS('#sL',B.l&&LN[B.l]);setS('#sD',B.t!==null&&B.d!==null?dName(days[B.d]).replace(/^(...)\w+/,'$1')+', '+tName(B.t):'');
-  var c=$('input[name=bc][value='+B.c+']');if(c)c.checked=true;mini()}
-function mini(){var cv=$('#mini'),d=size(cv,160,310),x=cv.getContext('2d'),sv=[A.slice(),C.slice(),Z.slice(),{}],k;for(k in PT)sv[3][k]=PT[k];
-  pose(0,-.3,0,1);x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,160,310);drawFig(x,80,296,156,XT[B.c]?null:B.c,'rgba(169,194,184,.55)','rgba(245,248,244,.8)');
-  A.set(sv[0]);C.set(sv[1]);Z.set(sv[2]);for(k in sv[3])PT[k]=sv[3][k]}
+  var c=$('input[name=bc][value='+B.c+']');if(c)c.checked=true}
 function step(n,f){B.step=n;$$('.bs').forEach(function(s){s.classList.toggle('on',+s.dataset.s===n)});$$('#steps li').forEach(function(l,i){l.classList.toggle('on',i===n-1);l.classList.toggle('ok',i<n-1);if(i===n-1)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')});
   $('#bErr').textContent='';$('#bBack').hidden=n===1||n===5;$('#bfoot').style.display=n===5?'none':'';$('#steps').style.display=n===5?'none':'';$('#bNext').textContent=n===4?'Book this time':'Continue';
   if(n===2)paintB();if(n===3)paintW();sync();
@@ -939,32 +835,9 @@ $$('a[href="#book"]').forEach(function(a){a.addEventListener('click',function(e)
   paintB();step(1);upBar();
   goTo($('#book'),innerWidth<981?-20:-6,function(){$('#b1').focus({preventScroll:true})})})});
 
-/* ---------- locations: one sketch map that reshapes ---------- */
-var map=$('#map'),mk=0,mt=0,mapOn=false;
-function gs(x,y,a,b,s){return Math.exp(-((x-a)*(x-a)+(y-b)*(y-b))/(s*s))}
-/* x: 0..1.6 across, y: 0..1 down */
-function fw(x,y,px_,py_){var r=.075+.022*Math.sin(x*4.2+.4)+.17/(1+Math.exp(-(x-1.02)*9));return (y-r)*1.05+.10*Math.sin(x*5+y*3)+.30*gs(x,y,1.05,.85,.34)-.16*gs(x,y,.25,.62,.25)+.16*gs(x,y,.62,.95,.2)+.50*gs(x,y,px_,py_,.105)}
-function fo(x,y,px_,py_){var r=.085+.018*Math.sin(x*5.4+2)+.17/(1+Math.exp(-(x-1.02)*8));return (y-r)*1.35*(1-.35*x)+.09*Math.sin(x*6.5-y*4)-.17*gs(x,y,.95+.12*Math.sin(y*7),y,.08)*clamp((y-.3)*2.4,0,1)+.22*gs(x,y,.3,.8,.25)+.50*gs(x,y,px_,py_,.105)}
-function drawMap(){
-  var b=$('#where'),w=b.clientWidth,h=b.clientHeight,d=size(map,w,h),c=map.getContext('2d'),nar=w<=900,s=nar?7:9,cw=Math.ceil(w/s)+2,ch=Math.ceil(h/s)+2,g=new Float32Array(cw*ch),k=mk*mk*(3-2*mk);
-  c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
-  var gap=nar?$('.lc:not([hidden])').parentNode.offsetTop:0,X=nar?w*.5:Math.min(w*.40,w-660),Y=nar?gap-150:h*.66,U_=nar?430:Math.max(h,760),y0=nar?gap-300-0*U_:0,ox=nar?X/U_-.62:X/U_-.62;
-  function N_(px,py){return [(px/U_)-ox,((py-y0)/U_)+(nar?.12:0)]}
-  var P=N_(X,Y);
-  for(var y=0;y<ch;y++)for(var x=0;x<cw;x++){var q=N_(x*s,y*s);g[y*cw+x]=lerp(fw(q[0],q[1],P[0],P[1]),fo(q[0],q[1],P[0],P[1]),k)}
-  /* river */
-  if(!nar){c.fillStyle='#B9CDC6';c.beginPath();c.moveTo(0,0);for(x=0;x<=w+s;x+=s){var yy=0;for(y=0;y<ch-1;y++){var i=y*cw+Math.min(cw-1,Math.round(x/s));if(g[i]>0){yy=y?(y-1)*s+s*(-g[i-cw])/(g[i]-g[i-cw]):0;break}}c.lineTo(x,yy)}c.lineTo(w,0);c.fill()}
-  c.lineCap='round';var L,n=0;
-  for(L=0;L<1.7;L+=.052,n++){var near=n%5===0;c.strokeStyle='rgba(15,48,43,'+(n===0?.8:near?.42:.22)+')';c.lineWidth=n===0?1.6:near?1.3:1;iso(c,g,cw,ch,s,L)}
-  /* the place itself */
-  var rg=c.createRadialGradient(X,Y,0,X,Y,120);rg.addColorStop(0,'rgba(242,112,79,.42)');rg.addColorStop(1,'rgba(242,112,79,0)');c.fillStyle=rg;c.beginPath();c.arc(X,Y,120,0,7);c.fill();
-  c.fillStyle='#F2704F';c.strokeStyle='#0F302B';c.lineWidth=1.5;c.beginPath();c.arc(X,Y,9,0,7);c.fill();c.stroke();
-  function tx(t,x,y,sz,a,it){c.globalAlpha=a;c.font=(it?'italic ':'')+'500 '+sz+"px 'Funnel Sans',sans-serif";c.textAlign='center';c.lineWidth=5;c.lineJoin='round';c.strokeStyle='#D3DED7';if(!it)c.strokeText(t,x,y);c.fillStyle='#0F302B';c.fillText(t,x,y);c.globalAlpha=1}
-  var LB=nar?[[['Westboro',0,-26,18]],[['Orléans',0,-26,18]]]:[[['Westboro',0,-28,20],['McKellar Park',-250,70,15],['Hintonburg',215,-46,15],['Civic',190,112,15]],[['Orléans',0,-28,20],['Convent Glen',-235,-60,15],['Fallingbrook',205,64,15],['Avalon',-90,128,15]]];
-  [1-k,k].forEach(function(a,j){if(a>.02)LB[j].forEach(function(l){var lx=X+l[1],ly=Y+l[2];if(lx>70&&ly<h-24)tx(l[0],lx,ly,l[3],a)})});
-  if(!nar){c.font="500 15px 'Funnel Sans',sans-serif";c.textAlign='left';c.fillStyle='rgba(15,48,43,.78)';c.fillText('Sketch map, not to scale',$('#whH').getBoundingClientRect().left,h-22);tx('Ottawa River',w-Math.max(170,w*.11),h*.085,19,.85,true)}
-}
-function mapTo(v){mt=v;if(RM){mk=v;drawMap();return}if(mapOn)return;mapOn=true;(function f(){mk+=clamp((mt-mk)*.11,-.05,.05);if(Math.abs(mt-mk)<.004){mk=mt;mapOn=false}drawMap();if(mapOn)requestAnimationFrame(f)})()}
+/* ---------- locations: a simple street map for each ---------- */
+function mapTo(i){$$('#map .mp').forEach(function(m,j){m.classList.toggle('on',i===j)})}
+mapTo(0);
 var segB=[$('#tw'),$('#to')],seg=$('.seg');
 function segSel(i,f){segB.forEach(function(b,j){b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});$('#lw').hidden=i!==0;$('#lo').hidden=i!==1;segBar();mapTo(i);if(f)segB[i].focus()}
 function segBar(){var b=segB[$('#lw').hidden?1:0];seg.style.setProperty('--sx',b.offsetLeft+'px');seg.style.setProperty('--sw',b.offsetWidth+'px')}
@@ -1028,7 +901,7 @@ function intro(){
   gsap.from('.bar i',{scaleX:0,duration:1.1,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'.fg',start:'top 80%'}});
   gsap.fromTo('#billing',{clipPath:'inset(0px 16px 0px 16px round 56px)'},{clipPath:'inset(0px 0px 0px 0px round 0px)',ease:'none',scrollTrigger:{trigger:'#billing',start:'top bottom',end:'top 35%',scrub:.8}});
   gsap.from('.bl ol li',{y:26,opacity:0,duration:.9,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'.bl ol',start:'top 86%'}});
-  gsap.from('#crew svg',{yPercent:34,opacity:0,duration:1.3,stagger:.09,ease:'expo.out',scrollTrigger:{trigger:'#crew',start:'top 78%'}});
+  gsap.from('#crew .pic',{y:40,opacity:0,duration:1.3,stagger:.09,ease:'expo.out',scrollTrigger:{trigger:'#crew',start:'top 78%'}});
   gsap.fromTo('#pfW',{attr:{width:0}},{attr:{width:1000},ease:'none',scrollTrigger:{trigger:'.prof',start:'top 82%',end:'bottom 70%',scrub:.8}});
   gsap.from('.stops li',{y:24,opacity:0,duration:.9,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'.stops',start:'top 88%'}});
   gsap.fromTo('#land',{yPercent:-8,scale:1.12},{yPercent:4,scale:1.12,ease:'none',scrollTrigger:{trigger:'.close',start:'top bottom',end:'bottom top',scrub:true}});
@@ -1037,14 +910,13 @@ var libsDone=false;
 function libs(late){if(libsDone)return;libsDone=true;HAS_G=!!(window.gsap&&window.ScrollTrigger);smooth();if(HAS_G&&!RM&&!late)intro()}
 document.addEventListener('DOMContentLoaded',function(){libs(false)});setTimeout(function(){libs(true)},2500);
 
-if(document.fonts&&document.fonts.load)addEventListener('load',function(){Promise.all([document.fonts.load("500 16px 'Funnel Sans'"),document.fonts.load("italic 500 16px 'Funnel Sans'")]).then(drawMap,function(){})});
-function still(){segBar();drawMap();land()}
-pose(0,yaw,0,1);paintB();step(1);layout();still();
-heat.shoulder=0;T0=performance.now();start();
+function still(){segBar();land()}
+paintB();step(1);still();
+
 var pre=$('#pre');setTimeout(function(){pre.classList.add('out');root.classList.add('go');setTimeout(function(){pre.style.display='none'},520)},RM?0:560);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout();still();kick();if(HAS_G)ScrollTrigger.refresh()});
-addEventListener('pageshow',function(e){bill();if(e.persisted)start()});
-var rz,lw=innerWidth;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){layout();if(innerWidth===lw)return;lw=innerWidth;still();kick();if(HAS_G)ScrollTrigger.refresh()},140)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){still();if(HAS_G)ScrollTrigger.refresh()});
+addEventListener('pageshow',function(e){bill()});
+var rz,lw=innerWidth;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(innerWidth===lw)return;lw=innerWidth;still();if(HAS_G)ScrollTrigger.refresh()},140)});
 })();
 </script>
 </body>

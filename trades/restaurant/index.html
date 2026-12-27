@@ -408,6 +408,38 @@ h1{font-size:min(23.5vw,15.5vh);margin:.12em 0 .16em -.04em}
 @media (max-width:1240px) and (min-aspect-ratio:115/100){#wkC{left:0}.wk-c{left:18px}}
 @media (min-width:561px) and (max-width:860px) and (min-aspect-ratio:115/100){.it{align-items:start;grid-template-columns:60px minmax(0,1fr)}.it .add{position:absolute;right:0;bottom:12px}.it .tg{min-height:44px;margin-top:8px;padding-right:118px;align-content:center}.it h4{font-size:19px}.dots{border:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}#pre{display:none}}
+
+/* ===== real photos, plainer and lighter (Dec 2026) ===== */
+.stage{position:relative;top:auto;z-index:1}.hero{will-change:auto}
+.hero-t{z-index:2;pointer-events:none}.hero-t>*{pointer-events:auto}
+.spots{--u:min(100vw/1440,100vh/866)}
+.spot{left:calc(100% - var(--x)*var(--u));top:calc(50% + var(--y)*var(--u));width:calc(var(--w)*var(--u));height:auto;aspect-ratio:1;cursor:pointer}
+.spot img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 22px 40px rgb(0 0 0/.35);transition:transform .6s var(--ease)}.spot:hover img{transform:scale(1.03)}
+.spot:hover,.spot:focus-visible{z-index:3}.p-tart span{left:42%}
+.tablewrap{display:grid;grid-template-columns:min(50vw,780px) minmax(0,1fr);column-gap:clamp(20px,3.4vw,56px);background:var(--green);padding-bottom:56px}
+.stage{grid-column:1/-1}.sheet{width:auto;margin:0 0 0 clamp(0px,2.6vw,44px);align-self:start}
+.side{position:relative;display:flex;flex-direction:column;gap:28px;padding-right:var(--gut)}
+.side figure{flex:1 1 0;min-height:280px;max-height:860px;position:relative;border-radius:10px;overflow:hidden}.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tkw{position:absolute;inset:0;pointer-events:none}.tk{position:sticky;top:22px;right:auto;margin:22px calc(var(--gut) + 18px) 0 auto;transform:rotate(1.4deg) translateY(-14px);opacity:0;transition:opacity .3s,transform .4s var(--ease),visibility 0s .4s}
+.tk.on{visibility:visible;opacity:1;transform:rotate(1.4deg);pointer-events:auto;transition-delay:0s}
+img.th{border-radius:50%;object-fit:cover;filter:none}.it:hover img.th{transform:scale(1.08)}
+.room img{display:block;width:100%;height:clamp(280px,43vw,680px);object-fit:cover}.room{background:var(--night)}
+#wkC,.wkp{left:0;top:0;transform:none;width:100%;height:100%;border-radius:10px;overflow:hidden;background:var(--green)}
+.wkp>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.wkp>.on{opacity:1}
+.wk-c{left:-18px;bottom:-14px}.week{overflow:clip}
+.lt img{display:block;width:100%;height:clamp(240px,36vw,560px);object-fit:cover;border-radius:10px}
+.crew img{display:block;width:100%;height:clamp(300px,39vw,580px);object-fit:cover;border-radius:10px}
+.slips{min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;align-items:start}
+.slip,.fk .s1,.fk .s2,.fk .s3,.s1,.s2,.s3{position:relative;left:auto;top:auto;right:auto;width:auto;margin:0;transform:none}.s2 blockquote{font-size:31px}.slip:hover{transform:translateY(-4px)}
+@media (max-aspect-ratio:115/100){
+.stage{top:auto;box-shadow:none}.tablewrap{display:block;padding-bottom:0}.side{display:none}.sheet{margin:0}
+.spots{--u:min(100vw/390,1.9px)}.spot{display:none}
+.p-burrata,.p-eggs{display:block}.p-burrata{left:auto;right:calc(-70*var(--u));top:auto;bottom:calc(-46*var(--u));width:calc(300*var(--u));transform:none}.p-eggs{left:calc(-50*var(--u));top:auto;bottom:calc(-64*var(--u));width:calc(200*var(--u));transform:none}
+.wk-r{min-height:0}#wkC{position:relative;height:clamp(300px,86vw,640px)}.wk-c{position:relative;left:16px;bottom:auto;margin-top:-34px}
+.slips{display:grid;max-width:none;margin:32px auto 0}}
+@media (max-aspect-ratio:115/100) and (max-height:760px){.spots{--u:min(72vw/390,1.4px)}}
+@media (max-width:760px){.slips{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media (max-width:1240px) and (min-aspect-ratio:115/100){#wkC{left:0}.wk-c{left:14px;bottom:14px}}
 </style>
 </head>
 <body>
@@ -449,8 +481,7 @@ h1{font-size:min(23.5vw,15.5vh);margin:.12em 0 .16em -.04em}
 <main id="top">
 <div class="tablewrap" id="tw">
   <div class="stage" id="stage">
-    <canvas id="cv" aria-hidden="true"></canvas>
-    <section class="hero" id="hero" aria-labelledby="h1">
+      <section class="hero" id="hero" aria-labelledby="h1">
       <div class="hero-t">
         <p class="kick">Seasonal shared plates <span>Hintonburg, Ottawa</span></p>
         <h1 id="h1"><span class="ln">Pull up</span> <span class="ln">a chair.</span></h1>
@@ -461,10 +492,9 @@ h1{font-size:min(23.5vw,15.5vh);margin:.12em 0 .16em -.04em}
         </div>
         <p class="open"><span class="od" data-dot></span><span data-open>Hours below</span></p>
       </div>
-      <div class="spots" id="spots"></div>
+      <div class="spots" id="spots"><button type="button" class="spot p-burrata" data-id="burrata" style="--x:480;--y:62;--w:440"><img src="assets/dish-burrata.webp" srcset="assets/dish-burrata-s.webp 800w, assets/dish-burrata.webp 1000w" sizes="(max-aspect-ratio:115/100) 78vw, 31vw" alt="" style="object-position:50% 50%" fetchpriority="high"><span aria-hidden="true"></span></button><button type="button" class="spot p-eggs" data-id="eggs" style="--x:145;--y:-198;--w:290"><img src="assets/dish-eggs.webp" srcset="assets/dish-eggs-s.webp 800w, assets/dish-eggs.webp 1000w" sizes="(max-aspect-ratio:115/100) 52vw, 21vw" alt="" style="object-position:50% 50%" loading="lazy"><span aria-hidden="true"></span></button><button type="button" class="spot p-tart" data-id="tart" style="--x:125;--y:287;--w:300"><img src="assets/dish-tart.webp" srcset="assets/dish-tart-s.webp 800w, assets/dish-tart.webp 1000w" sizes="(max-aspect-ratio:115/100) 52vw, 21vw" alt="" style="object-position:50% 50%" loading="lazy"><span aria-hidden="true"></span></button><button type="button" class="spot p-pasta" data-id="pasta" style="--x:710;--y:387;--w:260"><img src="assets/dish-pasta.webp" srcset="assets/dish-pasta-s.webp 800w, assets/dish-pasta.webp 1000w" sizes="(max-aspect-ratio:115/100) 52vw, 21vw" alt="" style="object-position:50% 50%" loading="lazy"><span aria-hidden="true"></span></button><button type="button" class="spot p-carrots" data-id="carrots" style="--x:625;--y:-243;--w:190"><img src="assets/dish-carrots.webp" srcset="assets/dish-carrots-s.webp 800w, assets/dish-carrots.webp 1000w" sizes="(max-aspect-ratio:115/100) 52vw, 21vw" alt="" style="object-position:50% 50%" loading="lazy"><span aria-hidden="true"></span></button></div>
     </section>
-    <aside class="tk" id="tk" aria-label="Your table so far"></aside>
-  </div>
+    </div>
 
   <section class="sheet" id="menu" aria-labelledby="mh">
     <div class="sheet-in">
@@ -484,19 +514,19 @@ h1{font-size:min(23.5vw,15.5vh);margin:.12em 0 .16em -.04em}
         <li class="it" data-id="olives" data-t="v vg gf"><canvas class="th" width="10" height="10" aria-hidden="true"></canvas><div class="tx"><h4><span class="nm">Warm olives, orange, rosemary</span><span class="dots" aria-hidden="true"></span><span class="pr">$9</span></h4><p>Two kinds, warmed in their own oil.</p><p class="tg"><span class="vg">Vegan</span> <span class="gf">Gluten-free</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Warm olives, orange, rosemary" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Warm olives, orange, rosemary">Add</button></div></li>
       </ul></div>
       <div class="grp"><h3>From the garden</h3><ul>
-        <li class="it" data-id="burrata" data-t="v gf"><canvas class="th" width="10" height="10" aria-hidden="true"></canvas><div class="tx"><h4><span class="nm">Burrata and slow-roast tomatoes</span><span class="dots" aria-hidden="true"></span><span class="pr">$21</span></h4><p>Greenhouse tomatoes from Ontario, four hours in a low oven. Basil oil.</p><p class="tg"><span class="v">Vegetarian</span> <span class="gf">Gluten-free</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Burrata and slow-roast tomatoes" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Burrata and slow-roast tomatoes">Add</button></div></li>
-        <li class="it" data-id="beets" data-t="v gf"><canvas class="th" width="10" height="10" aria-hidden="true"></canvas><div class="tx"><h4><span class="nm">Roast beets, whipped feta</span><span class="dots" aria-hidden="true"></span><span class="pr">$17</span></h4><p>Three kinds of beet, walnuts, a lot of dill. Vegan without the feta, just ask.</p><p class="tg"><span class="v">Vegetarian</span> <span class="gf">Gluten-free</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Roast beets, whipped feta" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Roast beets, whipped feta">Add</button></div></li>
-        <li class="it" data-id="carrots" data-t="v vg gf sp"><canvas class="th" width="10" height="10" aria-hidden="true"></canvas><div class="tx"><h4><span class="nm">Charred carrots and tahini</span><span class="dots" aria-hidden="true"></span><span class="pr">$15</span></h4><p>Cooked over coals. Red chili, sesame, parsley.</p><p class="tg"><span class="vg">Vegan</span> <span class="gf">Gluten-free</span> <span class="sp">Spicy</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Charred carrots and tahini" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Charred carrots and tahini">Add</button></div></li>
-        <li class="it" data-id="eggs" data-t="v gf sp"><canvas class="th" width="10" height="10" aria-hidden="true"></canvas><div class="tx"><h4><span class="nm">Eggs in spiced tomato</span><span class="dots" aria-hidden="true"></span><span class="pr">$18</span></h4><p>With chickpeas and fresh chili, in the pan. Vegan without the eggs, with extra chickpeas.</p><p class="tg"><span class="v">Vegetarian</span> <span class="gf">Gluten-free</span> <span class="sp">Spicy</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Eggs in spiced tomato" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Eggs in spiced tomato">Add</button></div></li>
+        <li class="it" data-id="burrata" data-t="v gf"><img class="th" src="assets/dish-burrata-s.webp"  sizes="80px" alt="" style="object-position:50% 50%" loading="lazy"><div class="tx"><h4><span class="nm">Burrata and slow-roast tomatoes</span><span class="dots" aria-hidden="true"></span><span class="pr">$21</span></h4><p>Greenhouse tomatoes from Ontario, four hours in a low oven. Basil oil.</p><p class="tg"><span class="v">Vegetarian</span> <span class="gf">Gluten-free</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Burrata and slow-roast tomatoes" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Burrata and slow-roast tomatoes">Add</button></div></li>
+        <li class="it" data-id="beets" data-t="v gf"><img class="th" src="assets/dish-beets-s.webp"  sizes="80px" alt="" style="object-position:50% 50%" loading="lazy"><div class="tx"><h4><span class="nm">Roast beets, whipped feta</span><span class="dots" aria-hidden="true"></span><span class="pr">$17</span></h4><p>Three kinds of beet, walnuts, a lot of dill. Vegan without the feta, just ask.</p><p class="tg"><span class="v">Vegetarian</span> <span class="gf">Gluten-free</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Roast beets, whipped feta" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Roast beets, whipped feta">Add</button></div></li>
+        <li class="it" data-id="carrots" data-t="v vg gf sp"><img class="th" src="assets/dish-carrots-s.webp"  sizes="80px" alt="" style="object-position:50% 50%" loading="lazy"><div class="tx"><h4><span class="nm">Charred carrots and tahini</span><span class="dots" aria-hidden="true"></span><span class="pr">$15</span></h4><p>Cooked over coals. Red chili, sesame, parsley.</p><p class="tg"><span class="vg">Vegan</span> <span class="gf">Gluten-free</span> <span class="sp">Spicy</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Charred carrots and tahini" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Charred carrots and tahini">Add</button></div></li>
+        <li class="it" data-id="eggs" data-t="v gf sp"><img class="th" src="assets/dish-eggs-s.webp"  sizes="80px" alt="" style="object-position:50% 50%" loading="lazy"><div class="tx"><h4><span class="nm">Eggs in spiced tomato</span><span class="dots" aria-hidden="true"></span><span class="pr">$18</span></h4><p>With chickpeas and fresh chili, in the pan. Vegan without the eggs, with extra chickpeas.</p><p class="tg"><span class="v">Vegetarian</span> <span class="gf">Gluten-free</span> <span class="sp">Spicy</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Eggs in spiced tomato" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Eggs in spiced tomato">Add</button></div></li>
       </ul></div>
       <div class="grp"><h3>From the stove</h3><ul>
-        <li class="it" data-id="pasta" data-t="v"><canvas class="th" width="10" height="10" aria-hidden="true"></canvas><div class="tx"><h4><span class="nm">Mushroom tagliatelle</span><span class="dots" aria-hidden="true"></span><span class="pr">$24</span></h4><p>Noodles cut by hand each afternoon. Thyme, brown butter, aged cheese.</p><p class="tg"><span class="v">Vegetarian</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Mushroom tagliatelle" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Mushroom tagliatelle">Add</button></div></li>
-        <li class="it" data-id="mussels" data-t="gf"><canvas class="th" width="10" height="10" aria-hidden="true"></canvas><div class="tx"><h4><span class="nm">Mussels, white wine and juniper</span><span class="dots" aria-hidden="true"></span><span class="pr">$24</span></h4><p>A pound in the pot. Drink the broth.</p><p class="tg"><span class="gf">Gluten-free</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Mussels, white wine and juniper" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Mussels, white wine and juniper">Add</button></div></li>
+        <li class="it" data-id="pasta" data-t="v"><img class="th" src="assets/dish-pasta-s.webp"  sizes="80px" alt="" style="object-position:50% 50%" loading="lazy"><div class="tx"><h4><span class="nm">Mushroom tagliatelle</span><span class="dots" aria-hidden="true"></span><span class="pr">$24</span></h4><p>Noodles cut by hand each afternoon. Thyme, brown butter, aged cheese.</p><p class="tg"><span class="v">Vegetarian</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Mushroom tagliatelle" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Mushroom tagliatelle">Add</button></div></li>
+        <li class="it" data-id="mussels" data-t="gf"><img class="th" src="assets/dish-mussels-s.webp"  sizes="80px" alt="" style="object-position:50% 50%" loading="lazy"><div class="tx"><h4><span class="nm">Mussels, white wine and juniper</span><span class="dots" aria-hidden="true"></span><span class="pr">$24</span></h4><p>A pound in the pot. Drink the broth.</p><p class="tg"><span class="gf">Gluten-free</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Mussels, white wine and juniper" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Mussels, white wine and juniper">Add</button></div></li>
         <li class="it" data-id="trout" data-t="gf"><canvas class="th" width="10" height="10" aria-hidden="true"></canvas><div class="tx"><h4><span class="nm">Seared trout, lemon butter</span><span class="dots" aria-hidden="true"></span><span class="pr">$29</span></h4><p>Crisp edges, capers, new potatoes, dill.</p><p class="tg"><span class="gf">Gluten-free</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Seared trout, lemon butter" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Seared trout, lemon butter">Add</button></div></li>
         <li class="it" data-id="steak" data-t="gf"><canvas class="th" width="10" height="10" aria-hidden="true"></canvas><div class="tx"><h4><span class="nm">Flank steak and fries</span><span class="dots" aria-hidden="true"></span><span class="pr">$34</span></h4><p>Ten ounces, sliced, with salsa verde. Feeds one hungry person or two who share. $27 on Saturdays.</p><p class="tg"><span class="gf">Gluten-free</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Flank steak and fries" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Flank steak and fries">Add</button></div></li>
       </ul></div>
       <div class="grp"><h3>Something sweet</h3><ul>
-        <li class="it" data-id="tart" data-t="v"><canvas class="th" width="10" height="10" aria-hidden="true"></canvas><div class="tx"><h4><span class="nm">Apple tart, maple cream</span><span class="dots" aria-hidden="true"></span><span class="pr">$12</span></h4><p>Baked small and served warm.</p><p class="tg"><span class="v">Vegetarian</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Apple tart, maple cream" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Apple tart, maple cream">Add</button></div></li>
+        <li class="it" data-id="tart" data-t="v"><img class="th" src="assets/dish-tart-s.webp"  sizes="80px" alt="" style="object-position:50% 50%" loading="lazy"><div class="tx"><h4><span class="nm">Apple tart, maple cream</span><span class="dots" aria-hidden="true"></span><span class="pr">$12</span></h4><p>Baked small and served warm.</p><p class="tg"><span class="v">Vegetarian</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Apple tart, maple cream" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Apple tart, maple cream">Add</button></div></li>
         <li class="it" data-id="choc" data-t="v vg gf"><canvas class="th" width="10" height="10" aria-hidden="true"></canvas><div class="tx"><h4><span class="nm">Dark chocolate pot</span><span class="dots" aria-hidden="true"></span><span class="pr">$10</span></h4><p>Olive oil, orange, sea salt. Two spoons.</p><p class="tg"><span class="vg">Vegan</span> <span class="gf">Gluten-free</span></p></div><div class="add"><button type="button" class="mi" aria-label="Remove one Dark chocolate pot" hidden>−</button><output hidden aria-label="On your table">0</output><button type="button" class="pl" aria-label="Add Dark chocolate pot">Add</button></div></li>
       </ul></div>
       <div class="grp"><h3>To drink</h3><ul>
@@ -506,6 +536,7 @@ h1{font-size:min(23.5vw,15.5vh);margin:.12em 0 .16em -.04em}
       <p class="mnote">Prices before tax. Tell us about allergies and we’ll cook around them. Gluten-free dishes are made without gluten, but wheat is used in the same kitchen. The drinks with alcohol need ID, at the table or at the door.</p>
     </div>
   </section>
+ <div class="side"><figure><img src="assets/burrata.webp" srcset="assets/burrata-s.webp 800w, assets/burrata.webp 1300w" sizes="40vw" alt="Burrata with tomatoes, figs and edible flowers" style="object-position:64% 50%" loading="lazy"></figure><figure><img src="assets/mussels.webp" srcset="assets/mussels-s.webp 800w, assets/mussels.webp 1300w" sizes="40vw" alt="A pot of mussels beside a glass of white wine" style="object-position:60% 50%" loading="lazy"></figure><figure><img src="assets/pasta.webp" srcset="assets/pasta-s.webp 800w, assets/pasta.webp 1300w" sizes="40vw" alt="A bowl of tagliatelle on a marble counter" style="object-position:50% 52%" loading="lazy"></figure><div class="tkw"><aside class="tk" id="tk" aria-label="Your table so far"></aside></div></div>
 </div>
 
 <section class="order" id="order" aria-labelledby="oh">
@@ -547,6 +578,7 @@ h1{font-size:min(23.5vw,15.5vh);margin:.12em 0 .16em -.04em}
   </div>
 </section>
 
+<section class="room" aria-label="The dining room"><img src="assets/dining-room.webp" srcset="assets/dining-room-s.webp 800w, assets/dining-room.webp 2000w" sizes="100vw" alt="The dining room in the evening, with cooks working behind the pass" style="object-position:50% 60%" loading="lazy"></section>
 <section class="week" id="week" aria-labelledby="wh">
   <div class="wrap wk">
     <div class="wk-l">
@@ -555,7 +587,7 @@ h1{font-size:min(23.5vw,15.5vh);margin:.12em 0 .16em -.04em}
       <div class="days" id="days" role="radiogroup" aria-label="Specials by day"></div>
     </div>
     <div class="wk-r">
-      <canvas id="wkC" aria-hidden="true"></canvas>
+      <div class="wkp" id="wkC"><canvas data-p="drawn" aria-hidden="true"></canvas><img data-p="mussels" src="assets/mussels.webp" srcset="assets/mussels-s.webp 800w, assets/mussels.webp 1300w" sizes="(max-aspect-ratio:115/100) 92vw, 44vw" alt="A pot of mussels" style="object-position:60% 50%" loading="lazy"><img data-p="carrots" src="assets/dish-carrots.webp" srcset="assets/dish-carrots-s.webp 800w, assets/dish-carrots.webp 1000w" sizes="(max-aspect-ratio:115/100) 92vw, 44vw" alt="Whole roast carrots on a plate" style="object-position:50% 50%" loading="lazy"><img data-p="pasta" src="assets/pasta.webp" srcset="assets/pasta-s.webp 800w, assets/pasta.webp 1300w" sizes="(max-aspect-ratio:115/100) 92vw, 44vw" alt="A bowl of tagliatelle" style="object-position:50% 52%" loading="lazy"><img data-p="tart" src="assets/tarts.webp" srcset="assets/tarts-s.webp 800w, assets/tarts.webp 1300w" sizes="(max-aspect-ratio:115/100) 92vw, 44vw" alt="Apple tart beside a raspberry tart" style="object-position:0% 100%" loading="lazy"></div>
       <div class="wk-c" aria-live="polite"><h3 id="wkN"></h3><p id="wkP"></p><button type="button" class="btn" id="wkA"></button></div>
     </div>
   </div>
@@ -564,7 +596,7 @@ h1{font-size:min(23.5vw,15.5vh);margin:.12em 0 .16em -.04em}
 <section class="party" id="parties" aria-labelledby="ph">
   <div class="wrap">
     <div class="pt-h"><h2 id="ph">The long table is yours.</h2><p>Birthdays, rehearsal dinners, the whole office. We close the back room for 8 to 30 guests, push the tables together and keep the plates coming. There’s a bar in the room and space for a speech. More than 30? Call us about taking the whole restaurant.</p></div>
-    <div class="lt"><canvas id="ltC" aria-hidden="true"></canvas></div>
+    <div class="lt"><img src="assets/long-table.webp" srcset="assets/long-table-s.webp 800w, assets/long-table.webp 1900w" sizes="92vw" alt="A long table set for a private dinner by candlelight" style="object-position:50% 50%" loading="lazy"></div>
     <form class="pf" id="pf" novalidate>
       <div class="pf-g">
         <label for="ltR"><output id="ltN">14</output> guests</label>
@@ -594,12 +626,13 @@ h1{font-size:min(23.5vw,15.5vh);margin:.12em 0 .16em -.04em}
       <p>We opened with nine tables and one rule: if we wouldn’t fight over the last bite, it doesn’t go on the menu. It changes when the farms do. In December that means beets, apples, and anything that spent the summer in a jar.</p>
       <p>There are eleven tables now, and the rule hasn’t changed.</p>
     </div>
-    <div class="slips">
-      <figure class="slip s1"><blockquote>We came for one plate and stayed for six. The mussels are the reason I own a big pot now.</blockquote><figcaption>Amira, Hintonburg <span class="ex">Example</span></figcaption></figure>
+    <div class="crew">
+      <img src="assets/service.webp" srcset="assets/service-s.webp 800w, assets/service.webp 1500w" sizes="(max-aspect-ratio:115/100) 92vw, 44vw" alt="A server talking with guests at their table" style="object-position:80% 40%" loading="lazy"></div>
+  </div>
+ <div class="wrap slips"><figure class="slip s1"><blockquote>We came for one plate and stayed for six. The mussels are the reason I own a big pot now.</blockquote><figcaption>Amira, Hintonburg <span class="ex">Example</span></figcaption></figure>
       <figure class="slip s2"><blockquote>My dad doesn’t share food. He shared the carrots.</blockquote><figcaption>Jonah, the Glebe <span class="ex">Example</span></figcaption></figure>
       <figure class="slip s3"><blockquote>Ordered at 5:40, home by 6:15, tart still warm.</blockquote><figcaption>Dee, Westboro <span class="ex">Example</span></figcaption></figure>
     </div>
-  </div>
 </section>
 
 <section class="find" id="find" aria-labelledby="ih">
@@ -902,6 +935,7 @@ function totals(){var s=sum(),h=Math.round(s*13)/100;return'<div class="bs pen">
 function paintBill(){
   var n=count(),max=clamp(Math.floor((stageH-400)/33),2,9);
   $('#tk').innerHTML='<p class="bt">Your table <small>'+(n?n+(n===1?' item':' items'):'')+'</small></p>'+(n?lines(max)+totals()+'<p class="bf">'+feeds()+'</p>':'<p class="pen be">Nothing yet. Add a dish and it lands right here.</p>')+'<a class="btn" href="#order" data-go="pick">Order for pick-up</a><a class="btn ink" href="#order" data-go="book">Book a table</a>';
+  $('#tk').classList.toggle('on',n>0);
   $('#bill').innerHTML='<p class="bt">Salt &amp; Juniper <small>'+(mode==='pick'?'Pick-up':'Booking')+'</small></p>'+(n?lines(20,!sent)+totals()+'<p class="bf">'+(mode==='pick'?'Pay when you pick up. '+feeds():'We’ll have these started when you sit down. '+feeds())+'</p>':'<p class="pen be">'+(mode==='pick'?'No dishes yet.':'No dishes yet, and that’s fine. You can order at the table.')+'</p>')+(sent?'<p class="stamp">'+(mode==='pick'?'To the kitchen':'Table held')+'</p>':'<a class="btn alt" style="border:1px solid" href="#menu">'+(n?'Add something':'Look at the menu')+'</a>');
   $$('[data-count]').forEach(function(e){if(e.textContent!==String(n)){e.textContent=n;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}});
   $('[data-mb]').textContent=n?'Order '+n+' for '+money(sum()):'Order pick-up';
@@ -926,103 +960,15 @@ $$('.flt button').forEach(function(b){b.addEventListener('click',function(){var 
 /* ---------- small drawings in the menu ---------- */
 var thumbs=[];
 function thumb(k,id,size){if(k.done)return;k.done=1;var f=id==='bread'?.76:id==='mussels'?.9:DRINK[id]?.74:.97,r=size/2*f,sp=Food.make(id==='eggs'?'eggs2':id,r*Math.min(2,window.devicePixelRatio||1)+.01),w=sp.width/Math.min(2,window.devicePixelRatio||1);k.width=sp.width;k.height=sp.height;k.getContext('2d').drawImage(sp,0,0);k.style.width=k.style.height=w+'px';k.style.margin=(size-w)/2+'px';k.r=r;k.style.maxWidth='none'}
-function drawThumbs(){$$('.th').forEach(function(k){if(k.done)return;var r=k.getBoundingClientRect();if(r.height&&r.top<innerHeight*1.8&&r.bottom>-600)thumb(k,k.closest('.it').dataset.id,r.width)})}
+function drawThumbs(){$$('canvas.th').forEach(function(k){if(k.done)return;var r=k.getBoundingClientRect();if(r.height&&r.top<innerHeight*1.8&&r.bottom>-600)thumb(k,k.closest('.it').dataset.id,r.width)})}
 
 /* ---------- the table ---------- */
 var stage=$('#stage'),hero=$('#hero'),tw=$('#tw'),sheet=$('#menu'),stageH=innerHeight;
 var Table=(function(){
-  var cv=$('#cv'),c=cv.getContext('2d',{alpha:false}),W=0,H=0,DP=1,S=1,TALL=false,STRIP=176,A=[],B=[],P=[],Dk=[],E=[],glyphs=[],shades={},spr={},tile,pat,p=0,pT=0,LT={x:0,y:0},LP={x:0,y:0},ptr=null,vis=true,t0=0,ready=false,zone={},cand={},gl,flick=1;
-  /* design positions: wide is 1440x866 measured from the right, tall is 390 wide measured from the bottom. h = how high it stands */
-  var WIDE=[['napkin',742,520,112,.07,3],['fork',742,512,112,.05,4],['knife',1226,470,112,-.04,4],['crumbs',905,752,92,0,1],['lemon',1172,618,27,.4,7],['sprig',1096,268,62,-.5,4],['cellar',1214,322,32,0,12],
-    ['empty2',1462,428,104,0,9],['burrata',984,452,204,-.25,13],['eggs',1330,146,126,.12,17],['@',1322,672,146,.4,16],['bread',806,792,92,-.13,10],['olives',800,212,62,0,15],['wine',928,148,51,0,44],['water',1140,762,46,.3,40],['spritz',1060,158,47,.2,40],['candle',1180,206,0,0,24]];
-  var LONG=[['napkin',52,-196,66,.09,3,0],['fork',50,-200,68,.06,4,0],['crumbs',150,-62,50,0,1,.5],['sprig',300,-196,36,1,4,1],['empty2',398,-196,44,0,9,1],['burrata',196,-196,112,-.25,13,.5],['eggs',352,-324,56,.2,16,1],['@',340,-66,80,.3,16,1],['bread',64,-46,52,-.16,10,0],['wine',34,-280,24,0,34,0],['spritz',204,-44,27,.3,32,.5],['candle',282,-312,0,0,18,.6]];
-  function sprite(id,r){var k=id+Math.round(r*DP);if(!spr[k]){var s=Food.make(id,Math.max(4,r*DP));spr[k]=s;s.sh=Food.shade(s,Math.max(2,r*DP*.05+3*DP))}return spr[k]}
-  function weave(){ /* linen: two sets of threads, each a little uneven */
-    var n=Math.round(180*DP)*2,k=Food.cv(n),x=k.getContext('2d'),im=x.createImageData(n,n),d=im.data,r=Food.seed(7),th=Math.max(1,Math.round(1.25*DP)),i,j,cols=[],rows=[],a=0,b=0;
-    for(i=0;i<=n/th;i++){a=a*.55+(r()-.5)*.5;b=b*.55+(r()-.5)*.5;cols[i]=a+(r()>.97?.34:0);rows[i]=b+(r()>.97?.34:0)}
-    for(j=0;j<n;j++)for(i=0;i<n;i++){var u=Math.floor(i/th),v=Math.floor(j/th),over=(u+v)&1,q=(over?cols[u]:rows[v])+(over?.13:-.13)+(r()-.5)*.17,o=(j*n+i)*4,w=q>0?255:0;d[o]=w;d[o+1]=w;d[o+2]=w?225:0;d[o+3]=Math.min(255,Math.abs(q)*(q>0?66:120))}
-    x.putImageData(im,0,0);return k}
-  function place(L){return L.map(function(o){var id=o[0]==='@'?SPEC[today.d][0]:o[0],q={id:id,rot:o[4],h:o[5],hot:o[0]==='@'?2:ITEMS[id]?1:0};
-    if(TALL){q.x=o[6]*W+(o[1]-o[6]*390)*S;q.y=H+o[2]*S}else{q.x=W-(1440-o[1])*S;q.y=H/2+(o[2]-433)*S}
-    q.r=(o[3]||46*(TALL?.62:1.15))*S;if(q.id==='mussels'&&o[0]==='@')q.r*=.94;q.sr=q.r;q.sp=sprite(id,q.r);return q})}
-  function gloss(){var n=256,k=Food.cv(n),x=k.getContext('2d');x.translate(n/2,n/2);x.lineCap='butt';for(var i=-60;i<60;i++){var a=i/60*1.25,f=Math.pow(Math.cos(a/1.25*Math.PI/2),2);x.strokeStyle='rgba(255,246,222,'+(f*.85)+')';x.lineWidth=3.2;x.beginPath();x.arc(0,0,121,a,a+.026);x.stroke();x.strokeStyle='rgba(255,246,222,'+(f*.34)+')';x.lineWidth=5;x.beginPath();x.arc(0,0,98,a+Math.PI,a+Math.PI+.026);x.stroke()}return k}
-  var CAP=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)?3e6:6.4e6;
-  function size(){
-    var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;W=w;H=stageH=h;TALL=innerWidth/innerHeight<=1.15;DP=Math.min(window.devicePixelRatio||1,2);if(W*H*DP*DP>CAP)DP=Math.max(1,Math.sqrt(CAP/(W*H)));
-    cv.width=Math.round(W*DP);cv.height=Math.round(H*DP);spr={};var ht=$('.hero-t');S=TALL?clamp(Math.min(W/390,(H-ht.offsetTop-ht.offsetHeight+4)/316),.6,1.5):Math.min(H/850,W/1330);tile=weave();pat=c.createPattern(tile,'repeat');gl=gl||gloss();
-    A=place(TALL?LONG:WIDE);cand.a=A.filter(function(o){return o.id==='candle'})[0];
-    layoutB();P.concat(Dk).forEach(function(q){q.sp=null});letters();spots();ready=true;target();p=pT;frame(performance.now(),true)}
-  function letters(){glyphs=[];var box=hero.getBoundingClientRect(),h=$('#h1');root.classList.add('inked');var cs=getComputedStyle(h);glyphs.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;c.save();c.font=glyphs.font;var m=c.measureText('Pg'),rg=document.createRange();
-    $$('.ln',h).forEach(function(l){var t=l.firstChild;for(var i=0;i<t.length;i++){rg.setStart(t,i);rg.setEnd(t,i+1);var r=rg.getBoundingClientRect(),as=m.fontBoundingBoxAscent||r.height*.8,ds=m.fontBoundingBoxDescent||r.height*.2;glyphs.push([t.data[i],r.left-box.left,r.top-box.top+as*r.height/(as+ds)])}});c.restore()}
-  function layoutB(){var sr=sheet.offsetLeft+sheet.offsetWidth,tk=$('#tk'),tv=!TALL&&getComputedStyle(tk).display!=='none';zone=TALL?{x:0,w:W,y:H-STRIP,h:STRIP}:{x:sr+16,w:(tv?W-tk.offsetWidth-34:W-12)-sr-16,y:0,h:H,tk:tv,tw:tk.offsetWidth};
-    var z=zone;B=[];function f(id,x,y,r,rot,h){var q={id:id,x:x,y:y,r:r,rot:rot,h:h,sr:r};q.sp=sprite(id,r);B.push(q);return q}
-    if(TALL){f('crumbs',W*.3,H-96,58,0,1);cand.b={x:W*.52,y:H-STRIP-4,r:0}}
-    else{var s=Math.min(1,H/800);f('crumbs',z.x+z.w*.5,H*.5,74*s,0,1);f('sprig',z.x+z.w*.5,H*.255,50*s,.6,4);if(z.tk){f('napkin',W-z.tw*.4,H*.56,72*s,.1,3);f('fork',W-z.tw*.4-2,H*.56-4,74*s,.08,4);cand.b=f('candle',W-z.tw*.86,H-78*s,50*s,0,24);f('cellar',W-z.tw*.86,H-178*s,27*s,0,12)}else cand.b=f('candle',W-34,H-34,30,0,20)}
-    settle(true)}
-  function slots(n){var z=zone,o=[],i;
-    if(TALL){var w=z.w-(Dk.length?58:0),r=Math.min(70,w/n/2*.95);if(r>=45){var g=Math.min(w/n,r*2.5);for(i=0;i<n;i++)o.push([w/2+(i-(n-1)/2)*g,z.y+z.h/2+(i%2?6:-4),r])}else{var k=Math.ceil(n/2);r=Math.min(47,w/(k+.5)/2*.97);g=Math.min(w/(k+.5),r*2.8);for(i=0;i<n;i++){var up=i%2;o.push([w/2+((i>>1)-(k-1)/2)*g+(up?.25:-.25)*g,z.y+z.h*(up?.735:.265),r])}}return o}
-    var T=n<=4?[[.27,.17],[.73,.37],[.27,.6],[.73,.81]]:n<=7?[[.25,.13],[.74,.2],[.26,.385],[.75,.46],[.25,.64],[.74,.72],[.27,.885]]:[[.24,.1],[.74,.15],[.26,.3],[.76,.36],[.24,.5],[.75,.565],[.25,.7],[.76,.77],[.26,.9],[.75,.97]],R=n<=4?Math.min(z.w*.262,z.h*.158,128):n<=7?Math.min(z.w*.238,z.h*.122):Math.min(z.w*.232,z.h*.096);
-    if(z.w<300&&n<=3){T=[[.44,.17],[.56,.5],[.44,.82]];R=Math.min(z.w*.44,z.h*.15)}
-    var sx=Math.min(1,R*4.6/z.w);for(i=0;i<n;i++)o.push([z.x+z.w*(.5+(T[i][0]-.5)*sx),z.h*T[i][1],R]);return o}
-  function settle(now){ /* everybody shuffles over to make room */
-    var base=TALL||zone.w<300?3:4,n=Math.min(10,Math.max(base,P.length)),s=slots(n),i;
-    P.forEach(function(q,i){var t=s[Math.min(i,n-1)];q.tx=t[0];q.ty=t[1];q.tr=t[2]*(ART[q.id]||1);if(now||q.x===undefined){q.x=q.tx;q.y=q.ty;q.r=q.tr}});
-    for(i=0;i<4;i++){var e=E[i]=E[i]||{id:i%2?'empty2':'empty',h:9,rot:0,a:0};e.on=i<n&&i>=P.length&&P.length<base;if(i<s.length){e.tx=s[i][0];e.ty=s[i][1];e.tr=s[i][2]*.9}if(now||e.x===undefined){e.x=e.tx;e.y=e.ty;e.r=e.tr;e.a=e.on?1:0}}
-    Dk.forEach(function(q,i){if(TALL){q.tx=W-32;q.ty=zone.y+zone.h*(Dk.length===1?.5:(i+.5)/Dk.length);q.tr=Math.min(25,zone.h/Dk.length/2.1)}else if(zone.tk){q.tx=W-zone.tw*(i%2?.2:.5);q.ty=H-(74+Math.floor(i/2)*88)*Math.min(1,H/800);q.tr=37*Math.min(1,H/800)}else{q.tx=W-32;q.ty=H-96-i*56;q.tr=24}if(now||q.x===undefined){q.x=q.tx;q.y=q.ty;q.r=q.tr}})}
-  var ART={bread:.74,eggs:.9,mussels:.92,olives:.72,choc:.84};
-  function add(id,from){var L=DRINK[id]?Dk:P,q={id:id,h:DRINK[id]?34:13,rot:(L.length*1.7+id.length)%2-1,lift:1,a:0,at:0};if(L.length>=(DRINK[id]?3:10))return false;L.push(q);settle();q.x=q.tx;q.y=q.ty;q.r=q.tr;
-    var on=pT>.45&&vis;if(RM||!on){q.lift=0;q.a=1;kick();return true}
-    q.at=performance.now()+(from&&from.r?560:0);if(from&&from.r)fly(from,q);kick();return true}
-  function drop(id){var L=DRINK[id]?Dk:P,i=L.length-1;while(i>=0&&L[i].id!==id)i--;if(i<0)return;if(ITEMS[id].n>=L.filter(function(q){return q.id===id}).length)return;var g=L.splice(i,1)[0];g.gone=1;ghosts.push(g);settle();
-    ORDER.forEach(function(o){var have=(DRINK[o]?Dk:P).filter(function(q){return q.id===o}).length;while(have<ITEMS[o].n&&add(o))have++});kick()}
-  var ghosts=[];
-  function fly(k,q){var a=k.getBoundingClientRect(),s=stage.getBoundingClientRect(),f=document.createElement('canvas'),li=k.closest('.it'),x0=a.left+a.width/2,y0=a.top+a.height/2,x1=s.left+q.tx,y1=s.top+q.ty,z=q.tr/k.r,fr=[];
-    f.width=k.width;f.height=k.height;f.getContext('2d').drawImage(k,0,0);f.className='fly';f.style.width=f.style.height=k.style.width;document.body.appendChild(f);var w=parseFloat(k.style.width)/2;
-    for(var i=0;i<=14;i++){var t=i/14,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,up=Math.sin(Math.PI*t);fr.push({transform:'translate('+(mix(x0,x1,e)-w)+'px,'+(mix(y0,y1,e)-w-up*70)+'px) rotate('+(q.rot*e)+'rad) scale('+(mix(1,z,e)*(1+up*.35))+')'})}
-    li.classList.add('away');var an=f.animate(fr,{duration:560,easing:'linear'});function end(){f.remove();li.classList.remove('away')}an.onfinish=end;setTimeout(end,900)}
-  /* light: rests by the candle, leans toward the pointer */
-  function target(){var y=Math.max(0,-tw.getBoundingClientRect().top),s=TALL?H-STRIP:H;pT=TALL?clamp((y-s*.3)/(s*.55),0,1):clamp(y/(s*.8),0,1);return y}
-  function rest(){var a=TALL?{x:W*.52,y:H-300*S}:{x:W-430*S,y:H*.42},b=TALL?{x:W*.5,y:H-STRIP*.6}:{x:zone.x+zone.w*.62,y:H*.45};return{x:mix(a.x,b.x,p),y:mix(a.y,b.y,p)}}
-  function one(o,x,y,r,a,lift){if(a<=0||x<-r*2.2||x>W+r*2.2||y<-r*2.2||y>H+r*2.2)return;var s=o.sp||(o.sp=sprite(o.id,(o.sr=o.tr||o.r))),k=r/o.sr/DP,dx=x-LP.x,dy=y-LP.y,d=Math.hypot(dx,dy)||1,u=Math.min(1,d/(640*S)),off=o.h*Math.max(.55,S)*(.42+.95*u)*(1+(lift||0)*4),sx=dx/d*off,sy=dy/d*off+off*.22;
-    c.save();c.translate(x+sx,y+sy);c.rotate(o.rot||0);c.scale(k*(1.02+(lift||0)*.12),k*(1.02+(lift||0)*.12));c.globalAlpha=a*(.56-.2*(lift||0));c.drawImage(s.sh,-s.sh.width/2,-s.sh.height/2);c.restore();
-    c.save();c.translate(x+sx*.28,y+sy*.28+1);c.rotate(o.rot||0);c.scale(k,k);c.globalAlpha=a*.5*(1-(lift||0));c.drawImage(s.sh,-s.sh.width/2,-s.sh.height/2);c.restore();
-    var gls=o.id==='wine'||o.id==='water'||o.id==='spritz';if(gls){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=a;var gx=x+sx*1.5,gy=y+sy*1.5,g=c.createRadialGradient(gx,gy,0,gx,gy,r*.95),cl=o.id==='wine'?'190,40,46':o.id==='spritz'?'240,110,40':'190,220,170';g.addColorStop(0,'rgba('+cl+',.24)');g.addColorStop(.5,'rgba('+cl+',.08)');g.addColorStop(1,'rgba('+cl+',0)');c.fillStyle=g;c.fillRect(gx-r,gy-r,r*2,r*2);c.restore()}
-    c.save();c.translate(x,y);c.globalAlpha=a;c.save();c.rotate(o.rot||0);var z=k*(1+(lift||0)*.3);c.scale(z,z);c.drawImage(s,-s.width/2,-s.height/2);c.restore();
-    if(o.h>8&&!gls&&!/bread|cellar|lemon|candle/.test(o.id)){c.rotate(Math.atan2(-dy,-dx));var q=r*2.06*(1+(lift||0)*.3);c.globalAlpha=a*.8;c.drawImage(gl,-q/2,-q/2,q,q)}c.restore()}
-  function flame(o,ox,oy,t){if(!o.r)return;var x=o.x+ox,y=o.y+oy,r=o.r,f=RM?0:Math.sin(t*.011)*.5+Math.sin(t*.023+1)*.3;c.save();c.globalCompositeOperation='lighter';var g=c.createRadialGradient(x,y,0,x,y,r*3.4);g.addColorStop(0,'rgba(255,176,74,'+(.4+f*.05)+')');g.addColorStop(.25,'rgba(255,150,50,.2)');g.addColorStop(1,'rgba(255,140,40,0)');c.fillStyle=g;c.fillRect(x-r*4,y-r*4,r*8,r*8);c.restore();
-    c.save();c.translate(x,y-r*.05);c.rotate(-.62+f*.1);var fl=r*(.98+f*.06),fw=r*.23;c.globalCompositeOperation='lighter';[[1.12,'rgba(255,120,20,.28)'],[.94,'rgba(255,150,40,.5)'],[.72,'rgba(255,214,110,.9)'],[.46,'#FFFFFF']].forEach(function(z){var a=fl*z[0],b=fw*z[0];c.fillStyle=z[1];c.beginPath();c.moveTo(0,b*.8);c.bezierCurveTo(-b*1.5,b*.5,-b*1.1,-a*.45,0,-a);c.bezierCurveTo(b*1.1,-a*.45,b*1.5,b*.5,0,b*.8);c.fill()});c.restore()}
-  function cloth(ox,oy){c.fillStyle='#1B5140';c.fillRect(0,0,W,H);var g=Math.max(120,(TALL?132:236)*S),x,y;c.fillStyle='rgba(238,226,190,.085)';
-    for(x=((ox*1-g*.35)%g+g)%g-g;x<W+g;x+=g){c.fillRect(x,0,6*S,H);c.fillRect(x+11*S,0,1.6*S,H)}for(y=((oy+g*.28)%g+g)%g-g;y<H+g;y+=g){c.fillRect(0,y,W,6*S);c.fillRect(0,y+11*S,W,1.6*S)}}
-  function crease(ox,oy){function band(v,h){var w=34*Math.max(.7,S),G=v?c.createLinearGradient(h-w,0,h+w,0):c.createLinearGradient(0,h-w,0,h+w);G.addColorStop(0,'rgba(4,26,18,0)');G.addColorStop(.47,'rgba(4,26,18,.2)');G.addColorStop(.52,'rgba(255,250,220,.15)');G.addColorStop(1,'rgba(255,250,220,0)');c.fillStyle=G;v?c.fillRect(h-w,0,w*2,H):c.fillRect(0,h-w,W,w*2)}
-    band(1,W*(TALL?.5:.488)+ox);band(1,W*1.02+ox);band(1,W*1.55+ox);band(0,H*(TALL?.52:.56)+oy)}
-  function frame(t,force){
-    var dt=Math.min(50,t-t0||16);t0=t;var k=RM?1:1-Math.pow(.0016,dt/1000*1.6);p=Math.abs(pT-p)<.0006?pT:mix(p,pT,force?1:k);var q=RM?(p>.5?1:0):p*p*(3-2*p),ox=TALL?0:-q*W,oy=TALL?-q*STRIP*1.35:0;
-    hero.style.transform='translate3d('+ox+'px,'+oy+'px,0)';var bx=TALL?0:(1-q)*W,by=TALL?(1-q)*STRIP*1.35:0,tk=$('#tk');
-    if(!TALL){var v=clamp((q-.55)/.45,0,1);v=1-Math.pow(1-v,3);tk.style.transform='translateY('+((v-1)*115).toFixed(2)+'%) rotate('+(1.4*v)+'deg)';tk.style.visibility=v>.02?'visible':'hidden'}hero.inert=q>.6;
-    var R=rest(),far=ptr&&!RM;LT.x=far?mix(R.x,ptr.x,.72):R.x;LT.y=far?mix(R.y,ptr.y,.72):R.y;var l=force?1:1-Math.pow(.02,dt/1000*1.5);LP.x=mix(LP.x,LT.x,l);LP.y=mix(LP.y,LT.y,l);flick=RM?1:1+Math.sin(t*.0071)*.012+Math.sin(t*.0173)*.01;
-    c.setTransform(DP,0,0,DP,0,0);c.globalAlpha=1;cloth(ox,oy);
-    if(q<1&&glyphs.length){c.font=glyphs.font;ink(ox,oy,1)}
-    c.save();c.setTransform(1,0,0,1,Math.round(ox*DP)%tile.width,Math.round(oy*DP)%tile.height);c.fillStyle=pat;c.fillRect(-tile.width,-tile.height,cv.width+tile.width*2,cv.height+tile.height*2);c.restore();if(q<1&&glyphs.length)ink(ox,oy,.72);crease(ox,oy);
-    if(q<1)A.forEach(function(o){one(o,o.x+ox,o.y+oy,o.r,1,0)});
-    if(q>0){B.forEach(function(o){one(o,o.x+bx,o.y+by,o.r,1,0)});var m=force||RM?1:1-Math.pow(.001,dt/1000*1.5);
-      E.forEach(function(e){e.a=mix(e.a,e.on?1:0,m);e.x=mix(e.x,e.tx,m);e.y=mix(e.y,e.ty,m);e.r=mix(e.r,e.tr,m);if(e.a>.02)one(e,e.x+bx,e.y+by,e.r,e.a,0)});
-      ghosts=ghosts.filter(function(g){g.a-=dt/220;g.lift+=dt/300;if(g.a>0)one(g,g.x+bx,g.y+by,g.r,g.a,g.lift);return g.a>0});
-      P.concat(Dk).forEach(function(o){if(t<o.at)return;o.a=o.at?1:Math.min(1,o.a+dt/160);o.lift=RM?0:Math.max(0,o.lift-dt/190);o.x=mix(o.x,o.tx,m);o.y=mix(o.y,o.ty,m);o.r=mix(o.r,o.tr,m);one(o,o.x+bx,o.y+by,o.r,o.a,o.lift*o.lift*.5)})}
-    var rad=Math.hypot(W,TALL?H*.8:H)*.74*flick,g=c.createRadialGradient(LP.x,LP.y,0,LP.x,LP.y,rad);g.addColorStop(0,'rgb(255,250,236)');g.addColorStop(.3,'rgb(250,232,200)');g.addColorStop(.62,'rgb(236,226,200)');g.addColorStop(1,'rgb(140,154,138)');c.globalCompositeOperation='multiply';c.fillStyle=g;c.fillRect(0,0,W,H);
-    c.globalCompositeOperation='lighter';g=c.createRadialGradient(LP.x,LP.y,0,LP.x,LP.y,rad*.42);g.addColorStop(0,'rgba(255,170,70,.15)');g.addColorStop(1,'rgba(255,170,70,0)');c.fillStyle=g;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';
-    if(q<1&&cand.a)flame(cand.a,ox,oy,t);if(q>0&&cand.b)flame(cand.b,bx,by,t);
-    if(TALL&&q>0){c.fillStyle='rgba(245,236,217,'+.5*q+')';for(var j=-6;j<W;j+=13)c.fillRect(j,H-7,8,1.6)}}
-  function ink(ox,oy,a){c.font=glyphs.font;c.fillStyle='#FFF6E2';c.textBaseline='alphabetic';c.globalAlpha=a;for(var i=0;i<glyphs.length;i++)c.fillText(glyphs[i][0],glyphs[i][1]+ox,glyphs[i][2]+oy);c.globalAlpha=1}
-  var run=0,lt=0,slow=0,seen=0;function loop(t){if(!vis){run=0;lt=0;return}var d=t-lt;lt=t;if(d>0&&d<120){seen++;slow+=d>21?1:0;if(seen>=40){if(slow>18&&DP>1&&CAP>1.4e6){CAP=Math.min(CAP,W*H*DP*DP)*.6;size()}seen=slow=0}}target();frame(t);run=requestAnimationFrame(loop)}
-  function kick(){if(!ready)return;if(RM){target();frame(performance.now(),true);frame(performance.now(),true);return}if(!run&&vis)run=requestAnimationFrame(loop)}
-  function spots(){var box=$('#spots'),old=document.activeElement&&box.contains(document.activeElement);box.innerHTML='';A.forEach(function(o){if(!o.hot)return;var b=document.createElement('button'),it=ITEMS[o.id],s=o.hot===2;b.type='button';b.className='spot'+(s?' sp':'');b.dataset.id=o.id;b.style.cssText='left:'+o.x+'px;top:'+o.y+'px;width:'+o.r*1.9+'px;height:'+o.r*1.9+'px';b.setAttribute('aria-label','Add '+it.name+' to your table, $'+price(o.id,today.d));b.innerHTML='<span aria-hidden="true">'+(s?(today.i?DAYS[today.d]+'’s':'Today’s')+' special<br>':'')+SHORT[o.id]+' <b>$'+price(o.id,today.d)+'</b></span>';box.appendChild(b);var sp=$('span',b),bw=sp.offsetWidth/2+10,sh=Math.min(0,W-bw-o.x)+Math.max(0,bw-o.x);if(sh)sp.style.marginLeft=sh+'px'})}
+  function none(){}
+  function spots(){stageH=innerHeight;$$('#spots .spot').forEach(function(b){var id=b.dataset.id,s=SPEC[today.d][0]===id,p=price(id,today.d);b.classList.toggle('sp',s);b.setAttribute('aria-label','Add '+ITEMS[id].name+' to your table, $'+p);$('span',b).innerHTML=(s?(today.i?DAYS[today.d]+'’s':'Today’s')+' special<br>':'')+SHORT[id]+' <b>$'+p+'</b>'})}
   $('#spots').addEventListener('click',function(e){var b=e.target.closest('.spot');if(!b)return;var id=b.dataset.id;setQty(id,ITEMS[id].n+1);toast(SHORT[id]+(ITEMS[id].n>1?' again':'')+', on your table.')});
-  stage.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=stage.getBoundingClientRect();ptr={x:e.clientX-r.left,y:e.clientY-r.top}});
-  stage.addEventListener('pointerleave',function(){ptr=null});
-  stage.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;var r=stage.getBoundingClientRect();ptr={x:e.clientX-r.left,y:e.clientY-r.top};clearTimeout(ptr0);ptr0=setTimeout(function(){ptr=null},2600)});var ptr0;
-  if('IntersectionObserver'in window)new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;kick()}).observe(stage);
-  if(RM)addEventListener('scroll',function(){if(vis){target();frame(performance.now(),true)}},{passive:true});
-  return{size:size,add:add,drop:drop,kick:kick,letters:function(){letters();kick()},weave:function(){return tile},dp:function(){return DP},refresh:function(){if(ready){A=place(TALL?LONG:WIDE);spots();kick()}},fps:function(){return run}}
+  return{size:spots,refresh:spots,add:none,drop:none,kick:none,letters:none,weave:function(){return null}}
 })();
 
 /* ---------- pick-up and booking ---------- */
@@ -1064,44 +1010,20 @@ function finish(){var n=$('#oN').value.trim().split(/\s+/)[0],d=digits($('#oP').
 function unsend(){sent=false;$('#done').hidden=true;$('#of').hidden=false;paintBill()}
 
 /* ---------- this week ---------- */
-var Week=(function(){var cv=$('#wkC'),c=cv.getContext('2d'),day=today.d,W=0,D=1,base,cur,old,t0=0,run=0,on=false;
+var Week=(function(){var box=$('#wkC'),cv=$('canvas',box),day=today.d;
   $('#days').innerHTML=[2,3,4,5,6,0].map(function(d){var s=SPEC[d];return'<label><input type="radio" name="wd" value="'+d+'"'+(d===day?' checked':'')+'><span class="d">'+DAYS[d]+(d===day?'<b>'+(today.i===0?(d?'tonight':'today'):today.i===1?'tomorrow':'next up')+'</b>':'')+'</span><span>'+s[2]+'</span><span>$'+s[1]+'</span></label>'}).join('');
   function text(){var s=SPEC[day],it=ITEMS[s[0]],here=day===today.d;$('#wkN').textContent=it.name;$('#wkP').textContent=s[3]+' $'+s[1]+' instead of $'+it.price+'.';$('#wkA').textContent=here?'Put it on my table':'Book for '+DAYS[day]}
-  function build(){var w=cv.clientWidth;if(!w)return;D=Math.min(window.devicePixelRatio||1,2);if(w*D>1500)D=1500/w;W=w;cv.width=cv.height=Math.round(w*D);var R=w*.485,k=base=Food.cv(cv.width),x=k.getContext('2d'),m=w/2;x.scale(D,D);x.save();x.beginPath();x.arc(m,m,R,0,7);x.clip();x.fillStyle='#1B5140';x.fillRect(0,0,w,w);x.fillStyle='rgba(238,226,190,.09)';for(var i=-6;i<8;i++){x.fillRect(m+i*w*.17,0,5,w);x.fillRect(m+i*w*.17+9,0,1.5,w);x.fillRect(0,m+i*w*.17,w,5);x.fillRect(0,m+i*w*.17+9,w,1.5)}
-    var tl=Table.weave();if(tl){x.save();x.scale(1/D,1/D);x.fillStyle=x.createPattern(tl,'repeat');x.fillRect(0,0,w*D,w*D);x.restore()}var g=x.createRadialGradient(m*.92,m*.86,0,m,m,R);g.addColorStop(0,'rgba(255,214,140,.2)');g.addColorStop(.6,'rgba(10,30,20,.06)');g.addColorStop(1,'rgba(4,20,14,.6)');x.fillStyle=g;x.fillRect(0,0,w,w);x.restore();x.setLineDash([7,6]);x.strokeStyle='rgba(245,236,217,.55)';x.lineWidth=1.6;x.beginPath();x.arc(m,m,R-9,0,7);x.stroke();
-    [['napkin',.165,.5,.145,.05],['fork',.168,.5,.15,.04],['knife',.835,.5,.15,-.04],['sprig',.7,.2,.08,.5],['wine',.3,.185,.058,0],['cellar',.78,.8,.034,0]].forEach(function(o){var s=Food.make(o[0],o[3]*w*D),h=Food.shade(s,7*D);x.save();x.translate(o[1]*w+5,o[2]*w+8);x.rotate(o[4]);x.scale(1/D,1/D);x.globalAlpha=.5;x.drawImage(h,-h.width/2,-h.height/2);x.restore();x.save();x.translate(o[1]*w,o[2]*w);x.rotate(o[4]);x.scale(1/D,1/D);x.drawImage(s,-s.width/2,-s.height/2);x.restore()});
-    cur=dish(day);old=null;paint(1)}
-  function dish(d){var id=SPEC[d][0],s=Food.make(id,W*D*(id==='mussels'?.215:.24));s.sh=Food.shade(s,12*D);return s}
-  function put(s,a,rot,k,dx){c.save();c.translate(W/2+dx,W/2);c.rotate(rot);c.scale(k/D,k/D);c.save();c.globalAlpha=a*.5;c.rotate(-rot);c.translate(9*D,15*D);c.rotate(rot);c.drawImage(s.sh,-s.sh.width/2,-s.sh.height/2);c.restore();c.globalAlpha=a;c.drawImage(s,-s.width/2,-s.height/2);c.restore()}
-  function paint(e){c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,W);c.drawImage(base,0,0,W,W);if(old&&e<1)put(old,1-Math.min(1,e*1.6),-e*1.2,1-e*.1,e*W*.3);var q=1-Math.pow(1-e,3);put(cur,Math.min(1,e*2.2),(1-q)*1.5,1+(1-q)*.16,-(1-q)*W*.3)}
-  function step(t){var e=clamp((t-t0)/750,0,1);paint(e);run=e<1?requestAnimationFrame(step):0}
-  function pickDay(d){day=d;text();if(!W)return;old=cur;cur=dish(d);if(RM){paint(1);return}t0=performance.now();if(!run)run=requestAnimationFrame(step)}
+  function build(){var id=SPEC[day][0],im=$('[data-p="'+id+'"]',box);$$('[data-p]',box).forEach(function(e){e.classList.toggle('on',e===(im||cv))});if(im)return;
+    var w=box.clientWidth,h=box.clientHeight,D=Math.min(window.devicePixelRatio||1,2),c=cv.getContext('2d'),s=Food.make(id,Math.min(w,h)*.36*D),q=Food.shade(s,12*D);cv.width=w*D;cv.height=h*D;c.globalAlpha=.5;c.drawImage(q,(cv.width-q.width)/2+8*D,(cv.height-q.height)*.42+14*D);c.globalAlpha=1;c.drawImage(s,(cv.width-s.width)/2,(cv.height-s.height)*.42)}
+  function pickDay(d){day=d;text();build()}
   $('#days').addEventListener('change',function(e){pickDay(+e.target.value)});
   $('#wkA').addEventListener('click',function(){var s=SPEC[day];if(day===today.d){setQty(s[0],ITEMS[s[0]].n+1);toast(SHORT[s[0]]+', on your table.')}else{bkDate=(day-now().d+7)%7;setQty(s[0],Math.max(1,ITEMS[s[0]].n));fillDays();setMode('book');go($('#order'))}});
-  text();if('IntersectionObserver'in window)new IntersectionObserver(function(es){if(es[0].isIntersecting&&!on){on=true;build()}},{rootMargin:'500px'}).observe($('#week'));else on=true;
-  return{build:function(){if(on)build()}}})();
+  text();build();
+  return{build:build}})();
 
 /* ---------- the long table: grows and shrinks with the guest list ---------- */
-var Long=(function(){var cv=$('#ltC'),c=cv.getContext('2d'),r=$('#ltR'),n=14,W=0,H=0,D=1,vert=false,spr=null,ch=[],len=0,sc=0,run=0,on=false,vis=false,done=false,SP=76,HW=78,MX=1.5;
-  var DISH=['burrata','candle','beets','pasta','olives','candle','tart','carrots','mussels','candle','eggs','trout'];
-  function size(){W=cv.clientWidth;H=cv.clientHeight;if(!W||!on)return;D=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(W*D);cv.height=Math.round(H*D);vert=W<560;
-    var R={empty:21,chair:30,wine:9,water:8.5,candle:15,olives:17,eggs:23,mussels:24,sprig:15};spr={};['empty','chair','wine','water','sprig'].concat(DISH).forEach(function(k){if(spr[k])return;var q=R[k]||26,p=Food.make(k,q*MX*D);p.sh=Food.shade(p,3*D);spr[k]=p});len=0;kick()}
-  function goal(m){return Math.floor(m/2)*SP+22}
-  function fit(l){var a=vert?H:W,b=vert?W:H;return Math.min(MX,a/(l+96),b/(HW*2+110))}
-  function put(k,x,y,rot,a,z){if(a<.01)return;var p=spr[k];c.save();c.translate(x,y);c.rotate(rot);c.scale((z||1)/MX/D,(z||1)/MX/D);c.globalAlpha=a*.55;c.save();c.rotate(-rot-(vert?-Math.PI/2:0));c.translate(4*D,7*D);c.rotate(rot+(vert?-Math.PI/2:0));c.drawImage(p.sh,-p.sh.width/2,-p.sh.height/2);c.restore();c.globalAlpha=a;c.drawImage(p,-p.width/2,-p.height/2);c.restore()}
-  function paint(t){var L=goal(n),k=RM||!len?1:.16;len=mix(len,L,k);sc=fit(len);var side=Math.floor(n/2),odd=n%2,moving=Math.abs(len-L)>.4,a=-len/2,i;
-    c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);c.translate(W/2,H/2);if(vert)c.rotate(Math.PI/2);c.scale(sc,sc);
-    for(i=0;i<30;i++){var o=ch[i]=ch[i]||{x:0,y:0,a:0,o:1},end=odd&&i===n-1,v=i<n,z=Math.min(side-1,i>>1),tx=end?L/2+20:-L/2+11+SP*(z+.5),ty=end?0:(i%2?1:-1)*(HW+18),tr=end?Math.PI/2:i%2?Math.PI:0;if(!v){tx=L/2+30;o.o=mix(o.o,1,k)}else o.o=mix(o.o,0,k);o.x=mix(o.x||tx,tx,k);o.y=mix(o.y||ty,ty,k);if(o.a<.02)o.r=tr;o.r=mix(o.r,tr,k);o.a=mix(o.a,v?1:0,Math.min(1,k*1.4));if(Math.abs(o.x-tx)>.4||Math.abs(o.a-(v?1:0))>.02)moving=true;put('chair',o.x,o.y+(o.y>0?1:o.y<0?-1:0)*o.o*30,o.r,o.a)}
-    c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=26*D;c.shadowOffsetX=8*D;c.shadowOffsetY=14*D;c.fillStyle='#EFE4CB';c.fillRect(a,-HW,len,HW*2);c.restore();
-    c.save();c.beginPath();c.rect(a,-HW,len,HW*2);c.clip();var tl=Table.weave();if(tl){c.save();c.globalAlpha=.5;c.scale(1/D/1.4,1/D/1.4);c.fillStyle=c.createPattern(tl,'repeat');c.fillRect(-len*D,-HW*2*D,len*2*D,HW*4*D);c.restore()}
-    c.fillStyle='rgba(197,51,26,.86)';[[-HW+7,5],[-HW+15,1.4],[HW-12,5],[HW-16.4,1.4]].forEach(function(b){c.fillRect(a,b[0],len,b[1])});c.fillStyle='#1B5140';c.fillRect(a,-17,len,34);if(tl){c.save();c.beginPath();c.rect(a,-17,len,34);c.clip();c.scale(1/D/1.4,1/D/1.4);c.fillStyle=c.createPattern(tl,'repeat');c.fillRect(-len*D,-40*D,len*2*D,80*D);c.restore()}c.restore();
-    for(i=0;i<30;i++){o=ch[i];end=odd&&i===n-1;if(end){put('empty',len/2-26,0,1,o.a);continue}var py=(o.y>0?1:-1)*(HW-33);if(Math.abs(o.x)<len/2-8){put('empty',o.x,py,i,o.a);put(i%3?'wine':'water',o.x+27,py+(py>0?-16:16),0,o.a)}}
-    var m=Math.max(2,Math.floor((len-(odd?50:0))/70));for(i=0;i<m;i++){var x=a+(len-(odd?46:0))*(i+.5)/m;put(DISH[i%12],x,0,i*1.3,1)}
-    c.globalCompositeOperation='lighter';for(i=0;i<m;i++)if(DISH[i%12]==='candle'){x=a+(len-(odd?46:0))*(i+.5)/m;var g=c.createRadialGradient(x,0,0,x,0,96);g.addColorStop(0,'rgba(255,176,74,.5)');g.addColorStop(.3,'rgba(255,150,50,.16)');g.addColorStop(1,'rgba(255,140,40,0)');c.fillStyle=g;c.fillRect(x-96,-96,192,192);c.fillStyle='#FFF1B8';c.beginPath();c.ellipse(x-1,-4,2.4,6,-.4,0,7);c.fill()}c.globalCompositeOperation='source-over';
-    run=moving&&vis?requestAnimationFrame(paint):0}
-  function kick(){if(W&&spr&&!run)run=requestAnimationFrame(paint)}
-  function draw(){$('#ltN').textContent=n;var pr=+$('input[name=pm]:checked').value;$('#ltP').textContent='$'+(n*pr).toLocaleString('en-CA');r.setAttribute('aria-valuetext',n+' guests');kick()}
-  if('IntersectionObserver'in window)new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;if(vis&&!on){on=true;size()}else kick()},{rootMargin:'300px'}).observe(cv);else{on=vis=true}
+var Long=(function(){var r=$('#ltR'),n=14,done=false;
+  function draw(){$('#ltN').textContent=n;var pr=+$('input[name=pm]:checked').value;$('#ltP').textContent='$'+(n*pr).toLocaleString('en-CA');r.setAttribute('aria-valuetext',n+' guests')}
   var keep=null;r.addEventListener('pointerdown',function(){keep=n},true);r.addEventListener('pointercancel',function(){if(keep!==null){n=keep;r.value=n;draw()}keep=null});r.addEventListener('pointerup',function(){keep=null});
   r.addEventListener('input',function(){n=+r.value;draw();if(done)reset()});$$('input[name=pm]').forEach(function(e){e.addEventListener('change',function(){draw();if(done)reset()})});
   var dt=$('#ptD'),mn=now().date;function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}dt.min=iso(mn);
@@ -1110,7 +1032,7 @@ var Long=(function(){var cv=$('#ltC'),c=cv.getContext('2d'),r=$('#ltR'),n=14,W=0
   $('#ptP').addEventListener('input',function(){if(this.getAttribute('aria-invalid')==='true')err(badPhone(this.value))});
   $('#pf').addEventListener('submit',function(e){e.preventDefault();var m=badPhone($('#ptP').value);err(m);if(m){$('#ptP').focus();return}done=true;var v=dt.value.split('-'),d=v.length===3?new Date(+v[0],v[1]-1,+v[2]):null,o=$('#pfD');o.hidden=false;
     o.innerHTML='<h3>'+n+' chairs, pencilled in.</h3><p>Tobin calls you back within a day, and can email you the quote. You’ll go over the room'+(d?' for '+DAYS[d.getDay()]+', '+d.toLocaleDateString('en-CA',{month:'long',day:'numeric'}):' and find a date')+', talk through the food, and ask who can’t eat what. Nothing is booked until you say so.</p><p class="demo">This is a demo site by Ottawa Web SEO, so nothing was sent. <a href="/preview-nw9vtf4u/#start">Want one like it for your business? →</a></p>';o.focus({preventScroll:true});var b=o.getBoundingClientRect();if(b.bottom>innerHeight-80)go(o,innerHeight-b.height-110)});
-  draw();return{size:function(){if(on)size()},sync:function(){n=+r.value;draw()}}})();
+  draw();return{size:function(){},sync:function(){n=+r.value;draw()}}})();
 
 /* ---------- a map on a napkin ---------- */
 (function(){var P=[['M-6 74C70 52 120 92 196 66S330 34 402 60 530 70 606 40',3,'#3D6FA8'],['M-6 92C76 70 126 108 200 84S334 52 406 78 528 88 606 60',2,'#3D6FA8'],['M20 212C150 190 300 186 420 170S540 150 584 140',3.4,'#25305E'],['M22 220C152 198 300 194 420 178S542 158 586 148',1.6,'#25305E'],['M14 398C120 372 240 344 336 316S500 262 592 226',6,'#25305E'],['M180 206C184 262 198 340 214 470',3,'#25305E'],['M306 176C312 240 322 280 330 316S352 420 362 474',2.4,'#25305E'],['M452 164C458 206 462 236 470 270S492 370 500 440',2.4,'#25305E'],['M20 500C160 486 380 470 590 462',5,'#8C8AA0'],['M20 512C160 498 380 482 590 474',2,'#8C8AA0'],['M70 190C74 260 84 330 94 380',2,'#25305E']],
@@ -1133,7 +1055,7 @@ if('IntersectionObserver'in window)new IntersectionObserver(function(es,o){if(es
 /* ---------- moving around the page ---------- */
 var tt;function toast(m){var e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2400)}
 function topOf(e){var y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y}
-function go(el,off){var tall=innerWidth/innerHeight<=1.15,y;if(el.id==='top')y=0;else if(el.id==='menu')y=tall?topOf(tw)+stage.offsetHeight-176+2:topOf(tw)+stage.offsetHeight-24;else y=topOf(el)-(off===undefined?0:off);if(lenis)lenis.scrollTo(y,{duration:1.2,force:true});else scrollTo({top:y,behavior:RM?'auto':'smooth'})}
+function go(el,off){var tall=innerWidth/innerHeight<=1.15,y;if(el.id==='top')y=0;else if(el.id==='menu')y=topOf(el)-(innerWidth<=980?64:24);else y=topOf(el)-(off===undefined?0:off);if(lenis)lenis.scrollTo(y,{duration:1.2,force:true});else scrollTo({top:y,behavior:RM?'auto':'smooth'})}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var el=$(a.getAttribute('href'));if(!el)return;e.preventDefault();$('#toast').classList.remove('on');var g=a.dataset.go;if(g==='pick'||g==='book')setMode(g);go(el);if(a.classList.contains('skip')){el.tabIndex=-1;el.focus({preventScroll:true})}else if(g){var f=$('input[name=mode]:checked');setTimeout(function(){f.focus({preventScroll:true})},RM?0:900)}});
 /* pressing the mouse stops the glide, so the page can't slide out from under a click */
 document.addEventListener('pointerdown',function(e){if(lenis&&lenis.isScrolling&&e.pointerType==='mouse')lenis.scrollTo(scrollY,{immediate:true,force:true})},true);
@@ -1160,10 +1082,9 @@ addEventListener('scroll',drawThumbs,{passive:true});
 function motion(){gsap.registerPlugin(ScrollTrigger);
   gsap.fromTo('#bill',{yPercent:-78},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.printer',start:'top 92%',end:'top 38%',scrub:.7}});
   gsap.from('.modes label',{x:function(i){return i?90:-90},opacity:0,duration:1.1,ease:'power3.out',stagger:.08,clearProps:'transform,opacity',scrollTrigger:{trigger:'.modes',start:'top 86%'}});
-  gsap.from('#wkC',{rotate:34,duration:1.7,ease:'power3.out',scrollTrigger:{trigger:'#week',start:'top 62%'}});
   gsap.from('.days label',{x:-36,opacity:0,duration:.8,stagger:.06,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.days',start:'top 84%'}});
   gsap.from('.pt-h h2',{clipPath:'inset(0 0 100% 0)',y:50,duration:1.2,ease:'expo.out',clearProps:'all',scrollTrigger:{trigger:'.pt-h',start:'top 82%'}});
-  $$('.slip').forEach(function(s,i){gsap.from(s,{x:[-160,220,-120][i],y:120,rotate:[-24,28,-16][i],opacity:0,duration:1.1,delay:i*.12,ease:'back.out(1.3)',clearProps:'transform,opacity',scrollTrigger:{trigger:'.slips',start:'top 76%'}})});
+  $$('.slip').forEach(function(s,i){gsap.from(s,{y:50,opacity:0,duration:.9,delay:i*.1,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.slips',start:'top 76%'}})});
   gsap.from('.nap',{rotate:-7,y:70,duration:1.2,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:'.nap',start:'top 88%'}});
   gsap.from('.ft-b',{yPercent:46,ease:'none',scrollTrigger:{trigger:'.ft',start:'top bottom',end:'bottom bottom',scrub:.6}})}
 var libsDone=false;
@@ -1183,7 +1104,7 @@ if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListen
 document.addEventListener('DOMContentLoaded',function(){libs(false)});setTimeout(function(){libs(true)},2500);
 addEventListener('pageshow',function(){Long.sync();var m=$('input[name=mode]:checked');if(m)setMode(m.value)});
 setInterval(function(){var d=today.d,i=today.i;openState();fillTimes();if(d!==today.d||i!==today.i){fillDays();paintPrices();paintBill();Table.refresh()}},60000);
-var rz,lw=innerWidth,lh=innerHeight;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(innerWidth===lw&&(Math.abs(innerHeight-lh)<130&&innerWidth<1000))return;var ww=innerWidth!==lw;lw=innerWidth;lh=innerHeight;Table.size();paintBill();if(ww){$$('.th').forEach(function(k){k.done=0;k.style.cssText=''});drawThumbs();Week.build();foot();Long.size()}if(HAS_G)ScrollTrigger.refresh()},160)});
+var rz,lw=innerWidth,lh=innerHeight;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(innerWidth===lw&&(Math.abs(innerHeight-lh)<130&&innerWidth<1000))return;var ww=innerWidth!==lw;lw=innerWidth;lh=innerHeight;Table.size();paintBill();if(ww){$$('canvas.th').forEach(function(k){k.done=0;k.style.cssText=''});drawThumbs();Week.build();foot();Long.size()}if(HAS_G)ScrollTrigger.refresh()},160)});
 })();
 </script>
 </body>

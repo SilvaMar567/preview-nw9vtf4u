@@ -20,12 +20,12 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@500&display=swap"><style>#pre{display:none}</style></noscript>
-<link rel="preload" as="image" href="assets/hero.jpg" imagesrcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" imagesizes="(max-width:600px) 114vw, (max-width:1000px) 105vw, 88vw">
+<link rel="preload" as="image" href="assets/hero.webp" imagesrcset="assets/hero-s.webp 800w, assets/hero.webp 2000w" imagesizes="(max-width:900px) 100vw, 48vw">
 <style>
 :root{
   --bg:#ECEFF0; --page:#F2F2EE; --ink:#121417; --muted:#6B7078; --hair:rgba(18,20,23,.12); --hair2:rgba(18,20,23,.22);
-  --ember:#E2582B; --ice:#3F95D0; --acc:#3F95D0; --heat:.2;
-  --f-d:'Space Grotesk',system-ui,sans-serif; --f-t:'Inter',system-ui,sans-serif; --f-m:'IBM Plex Mono',ui-monospace,monospace;
+  --ember:#E2582B; --cta:#C8431A; --ice:#3F95D0; --acc:#3F95D0; --heat:.2;
+  --f-d:'Space Grotesk',system-ui,sans-serif; --f-t:'Inter',system-ui,sans-serif; --f-m:'Inter',system-ui,sans-serif;
   --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px; --s7:160px;
   --gut:clamp(20px,4vw,56px); --ease:cubic-bezier(.2,.7,.1,1);
 }
@@ -37,14 +37,14 @@ a{color:inherit}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mono{font-family:var(--f-m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-m);font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted)}
 .wrap{padding:0 var(--gut);max-width:1600px;margin:0 auto}
 
 /* concept bar */
 .cbar{height:34px;background:#0D0C0B;color:#EDE6DA;font:400 12px/1 'Inter',sans-serif;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gut);position:relative;z-index:5}
 .cbar-l{display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cdot{width:6px;height:6px;border-radius:50%;background:#C9A25B;flex:none}
-.clab{font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#C9A25B}
+.clab{font:500 14.5px/1 'JetBrains Mono',monospace;letter-spacing:0;text-transform:none;color:#C9A25B}
 .cbar a{text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(237,230,218,.3);padding-bottom:1px}
 .cbar a:hover{border-color:#EDE6DA}
 .cs{display:none}
@@ -65,9 +65,9 @@ button,input,select{font:inherit;color:inherit}
 .hd{display:flex;align-items:center;justify-content:space-between;padding:22px var(--gut);gap:24px;position:relative;z-index:4}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 19px/1 var(--f-d);letter-spacing:-.02em}
 .brand svg{width:28px;height:28px}
-.brand small{display:block;font:400 10px/1 var(--f-m);letter-spacing:.16em;color:var(--muted);margin-top:5px;text-transform:uppercase}
+.brand small{display:block;font:400 14.5px/1 var(--f-m);letter-spacing:0;color:var(--muted);margin-top:5px;text-transform:none}
 .nav{display:flex;align-items:center;gap:30px}
-.nav a.l{font:500 12px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;position:relative;padding:6px 0}
+.nav a.l{font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;text-decoration:none;position:relative;padding:6px 0}
 .nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .nav a.l:hover::after{transform:scaleX(1);transform-origin:left}
 .btn{--b:var(--ink);display:inline-flex;align-items:center;gap:12px;padding:15px 24px;border-radius:999px;border:1px solid var(--b);background:var(--b);color:var(--page);text-decoration:none;font:500 14px/1 var(--f-t);cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .4s var(--ease),transform .2s}
@@ -78,7 +78,7 @@ button,input,select{font:inherit;color:inherit}
 .btn:hover .ar{transform:translateX(4px)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--hair2)}
 .btn.ghost:hover{color:var(--page);border-color:var(--acc)}
-.tel{white-space:nowrap;font:500 13px/1 var(--f-m);letter-spacing:.04em;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.tel{white-space:nowrap;font:500 14.5px/1 var(--f-m);letter-spacing:0;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .tel i{width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 0 rgba(226,88,43,.5);animation:ping 2.4s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(226,88,43,.45)}70%{box-shadow:0 0 0 9px rgba(226,88,43,0)}100%{box-shadow:0 0 0 0 rgba(226,88,43,0)}}
 .nav a.l,.nav .btn,.brand small{white-space:nowrap}
@@ -103,7 +103,7 @@ h1 .w{color:var(--ember)} h1 .c{color:var(--ice)}
 .h-read div+div{padding-left:16px}
 .h-read div:last-child{border-right:0}
 .h-read b{display:block;font:500 clamp(22px,2vw,30px)/1 var(--f-d);letter-spacing:-.03em;margin-bottom:8px;font-variant-numeric:tabular-nums}
-.h-read span{font:400 10.5px/1.4 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}
+.h-read span{font:400 14.5px/1.4 var(--f-m);letter-spacing:0;text-transform:none;color:var(--muted);display:block}
 .h-r{position:relative;min-height:520px}
 .frame{position:absolute;inset:0 0 var(--s4) 0;overflow:hidden;background:#0d0f11}
 .frame img{width:100%;height:100%;object-fit:cover;object-position:72% 50%;transform:scale(1.08);will-change:transform}
@@ -119,10 +119,10 @@ h1 .w{color:var(--ember)} h1 .c{color:var(--ice)}
 .hud .xh::before{left:50%;top:-14px;bottom:-14px;width:1px}
 .hud .xh::after{top:50%;left:-14px;right:-14px;height:1px}
 .hud .lead{position:absolute;left:calc(56% + 32px);top:58%;width:clamp(24px,4vw,90px);height:1px;background:rgba(242,242,238,.6)}
-.hud .tag{position:absolute;left:calc(56% + 32px + clamp(24px,4vw,90px) + 10px);top:calc(58% - 30px);font:400 10.5px/1.7 var(--f-m);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.hud .tag{position:absolute;left:calc(56% + 32px + clamp(24px,4vw,90px) + 10px);top:calc(58% - 30px);font:400 12px/1.7 var(--f-m);letter-spacing:0;text-transform:none;white-space:nowrap}
 .hud .tag b{color:#fff;font-weight:500}
-.hud .cap{position:absolute;left:18px;bottom:16px;font:400 10px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,242,238,.7)}
-.hud .cap2{position:absolute;right:18px;top:16px;font:400 10px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,242,238,.7)}
+.hud .cap{position:absolute;left:18px;bottom:16px;font:400 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:rgba(242,242,238,.7)}
+.hud .cap2{position:absolute;right:18px;top:16px;font:400 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:rgba(242,242,238,.7)}
 .h-foot{position:absolute;left:0;right:0;bottom:0;height:var(--s4);display:flex;align-items:center;justify-content:space-between}
 @media (max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr);min-height:0}
@@ -137,11 +137,11 @@ h1 .w{color:var(--ember)} h1 .c{color:var(--ice)}
   .hud .tag{left:auto;right:12px;top:calc(62% + 22px)}
 }
 
-@media (max-width:560px){.h-foot.mono{font-size:9.5px;letter-spacing:.04em;white-space:nowrap}}
+@media (max-width:560px){.h-foot.mono{font-size:14px;letter-spacing:.04em;white-space:nowrap}}
 
 /* narrow phones: keep the whole headline inside the column */
 @media (max-width:389px){h1{font-size:11.2vw}}
-@media (max-width:340px){.nav .tel{font-size:12px;letter-spacing:0}.chk form{flex-wrap:wrap}}
+@media (max-width:340px){.nav .tel{font-size:14.5px;letter-spacing:0}.chk form{flex-wrap:wrap}}
 
 /* sections general */
 section{position:relative}
@@ -168,18 +168,18 @@ h3{font:500 clamp(22px,2vw,30px)/1.1 var(--f-d);letter-spacing:-.025em;margin:0}
 .dial-read b sup{font-size:.36em;vertical-align:.95em;letter-spacing:0;margin-left:.04em}
 .dial-hint{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
 .presets{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:var(--s3)}
-.chip{border:1px solid var(--hair2);background:transparent;border-radius:999px;padding:9px 14px;font:500 11px/1 var(--f-m);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.chip{border:1px solid var(--hair2);background:transparent;border-radius:999px;padding:9px 14px;font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--page);border-color:var(--ink)}
 .panel{border-top:1px solid var(--ink)}
 .prow{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--hair);align-items:baseline}
-.prow dt{font:400 10.5px/1.4 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.prow dt{font:400 14.5px/1.4 var(--f-m);letter-spacing:0;text-transform:none;color:var(--muted)}
 .prow dd{margin:0;font:500 clamp(17px,1.4vw,21px)/1.25 var(--f-d);letter-spacing:-.015em;font-variant-numeric:tabular-nums}
 .mode{display:inline-flex;align-items:center;gap:10px}
 .mode i{width:9px;height:9px;border-radius:50%;background:var(--acc)}
 .say{margin:var(--s3) 0 0;font:400 clamp(17px,1.35vw,20px)/1.5 var(--f-t);color:#23272c;min-height:6em;transition:opacity .35s}
 .say.fade{opacity:0}
-.note{margin-top:var(--s2);font:400 11px/1.5 var(--f-m);color:var(--muted);letter-spacing:.04em}
+.note{margin-top:var(--s2);font:400 14.5px/1.5 var(--f-m);color:var(--muted);letter-spacing:0}
 @media (max-width:900px){.dgrid{grid-template-columns:1fr}.dial-box{width:min(420px,82vw)}.prow{grid-template-columns:110px 1fr}}
 
 /* systems */
@@ -188,10 +188,10 @@ h3{font:500 clamp(22px,2vw,30px)/1.1 var(--f-d);letter-spacing:-.025em;margin:0}
 .sbtn{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:70px minmax(0,1.3fr) minmax(0,1fr) 140px 40px;gap:20px;align-items:center;padding:26px 0;cursor:pointer;transition:padding .4s var(--ease)}
 .sbtn:hover{padding-left:12px}
 .sbtn:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
-.sbtn .n{font:400 12px/1 var(--f-m);color:var(--muted)}
+.sbtn .n{font:400 14.5px/1 var(--f-m);color:var(--muted)}
 .sbtn .t{font:500 clamp(22px,2.4vw,36px)/1.05 var(--f-d);letter-spacing:-.03em}
 .sbtn .b{color:#3a3f46;font-size:15px}
-.sbtn .e{font:500 12px/1.3 var(--f-m);letter-spacing:.06em;text-transform:uppercase}
+.sbtn .e{font:500 14.5px/1.3 var(--f-m);letter-spacing:0;text-transform:none}
 .sbtn .x{width:28px;height:28px;border:1px solid var(--hair2);border-radius:50%;position:relative;justify-self:end;transition:transform .5s var(--ease),background .3s}
 .sbtn .x::before,.sbtn .x::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1px;background:var(--ink);transform:translate(-50%,-50%)}
 .sbtn .x::after{transform:translate(-50%,-50%) rotate(90deg)}
@@ -201,12 +201,12 @@ h3{font:500 clamp(22px,2vw,30px)/1.1 var(--f-d);letter-spacing:-.025em;margin:0}
 .srow.open .sbody{grid-template-rows:1fr}
 .sbody>div{overflow:hidden;min-height:0}
 .sin{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:20px;padding:0 0 32px}
-.sin h4{margin:0 0 10px;font:500 10.5px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sin h4{margin:0 0 10px;font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:var(--muted)}
 .sin ul{margin:0;padding:0;list-style:none}
 .sin li{padding:7px 0 7px 18px;position:relative;font-size:15px;border-top:1px solid var(--hair)}
 .sin li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:1px;background:var(--ink)}
 .sin .con li::before{background:var(--muted)}
-.spec dl{margin:0 0 12px}.spec dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--hair);font-size:14px}.spec dt{font:400 10.5px/1.6 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.spec dd{margin:0;font:500 16px/1.3 var(--f-d);text-align:right}
+.spec dl{margin:0 0 12px}.spec dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--hair);font-size:14px}.spec dt{font:400 14.5px/1.6 var(--f-m);letter-spacing:0;text-transform:none;color:var(--muted)}.spec dd{margin:0;font:500 16px/1.3 var(--f-d);text-align:right}
 @media (max-width:860px){
   .sbtn{grid-template-columns:36px 1fr 30px;gap:12px}
   .sbtn .b,.sbtn .e{display:none}
@@ -220,7 +220,7 @@ h3{font:500 clamp(22px,2vw,30px)/1.1 var(--f-d);letter-spacing:-.025em;margin:0}
   radial-gradient(90% 80% at 10% 100%,rgba(63,149,208,.2),transparent 60%),
   linear-gradient(160deg,#2a2e33,#15181b 70%)}
 .ph::before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.ph::after{content:attr(data-cap);position:absolute;left:14px;bottom:12px;font:400 10px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,242,238,.62)}
+.ph::after{content:attr(data-cap);position:absolute;left:14px;bottom:12px;font:400 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:rgba(242,242,238,.62)}
 .ph:has(img)::after{content:none} /* the file note shows only if a photo failed, never while it loads */
 .ph .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(242,242,238,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(242,242,238,.06) 1px,transparent 1px);background-size:32px 32px}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
@@ -232,10 +232,10 @@ h3{font:500 clamp(22px,2vw,30px)/1.1 var(--f-d);letter-spacing:-.025em;margin:0}
 #sizer .lede{color:#B5BAC0}
 .szg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,96px)}
 .fld{border-top:1px solid var(--hair2);padding:22px 0 26px}
-.fld legend,.fld label.lab{display:flex;justify-content:space-between;width:100%;font:500 10.5px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:#8E949C;margin-bottom:16px;padding:0}
+.fld legend,.fld label.lab{display:flex;justify-content:space-between;width:100%;font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:#8E949C;margin-bottom:16px;padding:0}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 .big{font:500 clamp(40px,4.4vw,64px)/1 var(--f-d);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.big small{font:400 14px/1 var(--f-m);letter-spacing:.08em;color:#8E949C;margin-left:8px}
+.big small{font:400 14px/1 var(--f-m);letter-spacing:0;color:#8E949C;margin-left:8px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:10px 0 0;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:1px;background:linear-gradient(90deg,var(--acc) var(--p,40%),rgba(233,234,230,.25) var(--p,40%))}
 input[type=range]::-moz-range-track{height:1px;background:rgba(233,234,230,.25)}
@@ -245,7 +245,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{border:1px solid var(--hair2);border-radius:999px;padding:11px 16px;font:500 13px/1 var(--f-t);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.seg label{border:1px solid var(--hair2);border-radius:999px;padding:11px 16px;font:500 14.5px/1 var(--f-t);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .seg label:hover{border-color:#E9EAE6}
 .seg input:checked+label{background:#E9EAE6;color:var(--ink);border-color:#E9EAE6}
 .seg input:focus-visible+label{outline:2px solid var(--acc);outline-offset:3px}
@@ -259,7 +259,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .kv div:nth-child(even){padding-left:14px}
 .kv b{display:block;font:500 22px/1.1 var(--f-d);letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
 .range{margin:26px 0 6px;font:500 clamp(36px,4vw,58px)/1 var(--f-d);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
-.reb{display:inline-flex;gap:8px;align-items:center;font:500 11px/1 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:24px}
+.reb{display:inline-flex;gap:8px;align-items:center;font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:var(--acc);margin-bottom:24px}
 .reb::before{content:"";width:14px;height:1px;background:currentColor}
 #sizer .btn{--b:#E9EAE6;color:var(--ink)}
 #sizer .btn:hover{color:#fff}
@@ -270,7 +270,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .inp:focus{outline:none;border-color:var(--acc)}
 .inp::placeholder{color:#7E848C}
 select.inp option{color:#121417}
-.serr{min-height:1.35em;margin:0 0 14px;font:400 13px/1.35 var(--f-t);color:#F0A184}
+.serr{min-height:1.35em;margin:0 0 14px;font:400 14.5px/1.35 var(--f-t);color:#F0A184}
 .inp[aria-invalid="true"]{border-color:#E2582B}
 .sent{display:none;padding:18px 0 0}
 .sent.on{display:block;animation:rise .6s var(--ease)}
@@ -330,20 +330,20 @@ select.inp option{color:#121417}
 .plans .pc.hot{background:linear-gradient(180deg,rgba(18,20,23,.035),transparent)}
 .pname{font:500 32px/1 var(--f-d);letter-spacing:-.03em}
 .pprice{font:500 clamp(40px,4vw,58px)/1 var(--f-d);letter-spacing:-.04em;margin:18px 0 4px}
-.pprice small{font:400 13px/1 var(--f-m);color:var(--muted);letter-spacing:.06em}
+.pprice small{font:400 14.5px/1 var(--f-m);color:var(--muted);letter-spacing:0}
 .feat{list-style:none;margin:0;padding:0}
 .feat li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--hair);font-size:15px}
 .feat li>span{padding:14px 24px 14px 0}
 .feat li>span+span{border-left:1px solid var(--hair);padding-left:24px}
 .ck{display:inline-block;width:14px;height:8px;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(-45deg) translate(2px,-2px)}
 .dash{display:inline-block;width:12px;height:1px;background:var(--muted);vertical-align:middle}
-.ex{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--hair2);border-radius:999px;padding:4px 9px;font:500 9.5px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.ex{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--hair2);border-radius:999px;padding:4px 9px;font:500 12px/1 var(--f-m);letter-spacing:0;text-transform:none;color:var(--muted);white-space:nowrap}
 .plans-cta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:var(--s4);flex-wrap:wrap}
 @media (max-width:760px){
   .plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plans>div:first-child{display:none}
   .plans .pc:first-of-type{border-left:0;padding-left:0}
   .feat li{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .feat li>span:first-child{grid-column:1/-1;padding:14px 0 4px;font:500 11px/1.3 var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .feat li>span:first-child{grid-column:1/-1;padding:14px 0 4px;font:500 14.5px/1.3 var(--f-m);letter-spacing:0;text-transform:none;color:var(--muted)}
   .feat li>span:nth-child(2){border-left:0;padding-left:0}
   .feat li>span+span{padding-top:4px}
   .pname{font-size:24px}.pprice{font-size:34px}.pprice small{display:block;margin-top:6px}
@@ -359,7 +359,7 @@ select.inp option{color:#121417}
 .rv .r1 .q{font:500 clamp(28px,3vw,48px)/1.12 var(--f-d);letter-spacing:-.03em}
 .rv .r2{grid-column:9/13;padding-top:var(--s5)}
 .rv .r3{grid-column:6/11;padding-top:var(--s4);border-top:1px solid var(--hair)}
-.who{display:block;font-style:normal;font:400 11px/1.5 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.who{display:block;font-style:normal;font:400 14.5px/1.5 var(--f-m);letter-spacing:0;text-transform:none;color:var(--muted)}
 .who b{color:var(--ink);font-weight:500}
 .stars{display:inline-flex;gap:3px;vertical-align:middle}
 .stars i{width:9px;height:9px;background:var(--ink);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
@@ -393,13 +393,13 @@ select.inp option{color:#121417}
 .area{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s3);margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid rgba(233,234,230,.16)}
 .area ul{list-style:none;margin:0;padding:0;columns:4 180px;column-gap:var(--s3)}
 .area li{padding:10px 0;border-bottom:1px solid rgba(233,234,230,.1);font:400 15px/1.3 var(--f-t);break-inside:avoid;display:flex;justify-content:space-between}
-.area li span{font:400 10px/1.3 var(--f-m);letter-spacing:.1em;color:#8E949C}
+.area li span{font:400 14.5px/1.3 var(--f-m);letter-spacing:0;color:#8E949C}
 footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env(safe-area-inset-bottom));font-size:14px}
 .ft{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:var(--s3)}
 .ft b{display:block;color:#E9EAE6;font:500 18px/1.2 var(--f-d);margin-bottom:8px}
 .ft a{text-decoration:none;border-bottom:1px solid rgba(154,160,167,.3)}
 .ft a:hover{color:#E9EAE6}
-.fine{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid rgba(233,234,230,.1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 11px/1.5 var(--f-m);letter-spacing:.06em}
+.fine{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid rgba(233,234,230,.1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 14.5px/1.5 var(--f-m);letter-spacing:0}
 @media (max-width:760px){.area{grid-template-columns:1fr}.ft{grid-template-columns:1fr 1fr}}
 
 /* sticky mobile call + quote */
@@ -413,10 +413,10 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 @media (max-width:767px){.mbar{display:flex}footer{padding-bottom:calc(var(--s4) + 76px + env(safe-area-inset-bottom))}}
 
 /* rating line, used beside every quote button */
-.rl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font:400 13px/1.2 var(--f-t);color:var(--muted)}
+.rl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font:400 14.5px/1.2 var(--f-t);color:var(--muted)}
 .rl b{font:500 15px/1 var(--f-d);color:var(--ink);letter-spacing:-.01em}
 .rl .stars i{background:var(--ember)}
-.rl .ex{padding:3px 7px;font-size:9px}
+.rl .ex{padding:3px 7px;font-size:12px}
 .close .rl,#sizer .rl{color:#B5BAC0}.close .rl b,#sizer .rl b{color:#E9EAE6}
 .close .ex,#sizer .ex{color:#8E949C;border-color:rgba(233,234,230,.24)}
 
@@ -429,7 +429,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 .qc .qt i:nth-child(3){bottom:-6px;left:-6px;border-bottom-width:1px;border-left-width:1px}
 .qc .qt i:nth-child(4){bottom:-6px;right:-6px;border-bottom-width:1px;border-right-width:1px}
 .qc-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.qc-hd .mono{font-size:10.5px}
+.qc-hd .mono{font-size:14px}
 .qc-hd .live{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
 .qc-hd .live i{width:6px;height:6px;border-radius:50%;background:var(--qa)}
 @media (max-width:389px){.qc-hd .mono{letter-spacing:.06em}}
@@ -451,26 +451,26 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 .qch input:focus-visible+label{outline:2px solid var(--qa);outline-offset:3px}
 .qch .u{width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 0 rgba(226,88,43,.5);animation:ping 2.4s infinite}
 .qg+.qg{margin-top:14px}
-.qlab{display:block;font:500 10.5px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.qlab{display:block;font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:9px}
 .qurg{margin:12px 0 0;font:400 14px/1.4 var(--f-t);color:#7a2f14;display:none}
 .qurg a{font-weight:500;color:var(--ember);text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap}
 .qc.urg .qurg{display:block;animation:rise .6s var(--ease)}
-.qnote{margin:14px 0 0;font:400 13px/1.4 var(--f-t);color:var(--muted)}
+.qnote{margin:14px 0 0;font:400 14.5px/1.4 var(--f-t);color:var(--muted)}
 .qc.urg .qnote{display:none}
-.qerr{min-height:1.3em;margin:8px 0 0;font:400 13px/1.35 var(--f-t);color:#9C3E1C}
+.qerr{min-height:1.3em;margin:8px 0 0;font:400 14.5px/1.35 var(--f-t);color:#9C3E1C}
 .qf{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
 .qnf{grid-column:1/-1}
 @media (min-width:1101px){.qf{grid-template-columns:repeat(3,minmax(0,1fr))}.qnf{grid-column:span 2}.qfl label{letter-spacing:.06em}}
-.qfl label{display:flex;justify-content:space-between;font:500 10.5px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.qfl label{display:flex;justify-content:space-between;font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:var(--muted)}
 .qfl label em{font-style:normal;letter-spacing:.06em;text-transform:none;opacity:.8}
 .qin{display:block;width:100%;background:transparent;border:0;border-bottom:1px solid var(--hair2);border-radius:0;padding:9px 0 8px;font:400 16px/1.2 var(--f-t);color:var(--ink);transition:border-color .3s}
 .qin:hover{border-color:var(--ink)}
 .qin:focus{outline:none;border-color:var(--qa);box-shadow:0 1px 0 0 var(--qa)}
 .qin::placeholder{color:#9A9FA6}
 .qin[aria-invalid="true"]{border-color:#C9592F}
-.qfe{display:block;min-height:0;padding-top:3px;font:400 12px/1.3 var(--f-t);color:#9C3E1C}
+.qfe{display:block;min-height:0;padding-top:3px;font:400 14.5px/1.3 var(--f-t);color:#9C3E1C}
 .qc-ft{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding-top:12px;border-top:1px solid var(--hair)}
-.qback{background:none;border:0;padding:10px 2px;font:500 11px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:color .3s}
+.qback{background:none;border:0;padding:10px 2px;font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:var(--muted);cursor:pointer;transition:color .3s}
 .qback:hover{color:var(--ink)}
 .qback[hidden]{display:inline-block;visibility:hidden}
 .qc .btn{padding:14px 22px}
@@ -491,11 +491,11 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 .qd-rc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid var(--ink)}
 .qd-rc div{padding:10px 10px 10px 0;border-right:1px solid var(--hair)}
 .qd-rc div+div{padding-left:10px}.qd-rc div:last-child{border-right:0}
-.qd-rc dt{font:400 9.5px/1.3 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.qd-rc dt{font:400 14.5px/1.3 var(--f-m);letter-spacing:0;text-transform:none;color:var(--muted)}
 .qd-rc dd{margin:4px 0 0;font:500 14px/1.25 var(--f-d);overflow-wrap:anywhere}
-.qd-edit{display:block;background:none;border:0;padding:14px 2px;margin:2px 0 0 -2px;font:500 11px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:color .3s}
+.qd-edit{display:block;background:none;border:0;padding:14px 2px;margin:2px 0 0 -2px;font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer;transition:color .3s}
 .qd-edit:hover{color:var(--qa)}
-.qd-demo{margin:2px 0 0;font:400 12px/1.45 var(--f-t);color:var(--muted)}
+.qd-demo{margin:2px 0 0;font:400 14.5px/1.45 var(--f-t);color:var(--muted)}
 .qd-demo a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--hair2);transition:border-color .3s}
 .qd-demo a:hover{border-color:var(--ink)}
 @media (max-width:560px){
@@ -555,7 +555,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 .cm-out div:nth-child(odd){padding-right:16px;border-right:1px solid var(--hair)}
 .cm-out div:nth-child(even){padding-left:16px}
 .cm-out b{display:block;font:500 clamp(26px,2.4vw,36px)/1 var(--f-d);letter-spacing:-.035em;margin-top:8px;font-variant-numeric:tabular-nums}
-.cm-out small{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.cm-out small{display:block;margin-top:6px;font-size:14.5px;color:var(--muted)}
 .cm-say{margin:20px 0 0;font-size:16px;line-height:1.55;color:#23272c;min-height:5em;transition:opacity .3s}
 .cm-say.fade{opacity:0}
 @media (max-width:900px){.cmg{grid-template-columns:1fr}}
@@ -579,7 +579,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 .ba .aft img{position:absolute;left:0;top:-1.54%;height:103.083%;max-width:none}
 .ba .bef{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0);z-index:2}
 .ba .bef.ph{position:absolute}
-.ba .tagl{position:absolute;top:14px;z-index:3;font:500 10.5px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:#F2F2EE;background:rgba(13,15,17,.55);padding:7px 10px;border-radius:999px;transition:opacity .25s}
+.ba .tagl{position:absolute;top:14px;z-index:3;font:500 12px/1 var(--f-m);letter-spacing:0;text-transform:none;color:#F2F2EE;background:rgba(13,15,17,.55);padding:7px 10px;border-radius:999px;transition:opacity .25s}
 .ba .tagl.l{left:14px}.ba .tagl.r{right:14px}
 .ba .hdl{position:absolute;top:0;bottom:0;left:var(--x,50%);z-index:4;width:0;outline:none}
 .ba .hdl::before{content:"";position:absolute;top:0;bottom:0;left:-.5px;width:1px;background:#F2F2EE}
@@ -603,10 +603,10 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 .map .hood.hit text{fill:var(--ink);font-weight:500}
 .map .hood .ring{opacity:0;transition:opacity .4s}
 .map .hood.hit .ring{opacity:1}
-.tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:#F2F2EE;padding:10px 12px;font:400 13px/1.35 var(--f-t);white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 14px)) translateY(6px);transition:opacity .25s,transform .35s var(--ease)}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:#F2F2EE;padding:10px 12px;font:400 14.5px/1.35 var(--f-t);white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 14px)) translateY(6px);transition:opacity .25s,transform .35s var(--ease)}
 .tip.on{opacity:1;transform:translate(-50%,calc(-100% - 14px))}
 .tip b{display:block;font:500 15px/1.2 var(--f-d);margin-bottom:3px}
-.tip span{font:400 10px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:#9AA0A7}
+.tip span{font:400 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:#9AA0A7}
 .leg{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .leg span{display:inline-flex;align-items:center;gap:8px}
 .leg i{width:9px;height:9px;border-radius:50%}
@@ -619,7 +619,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 .chk-a.no{color:#7a2f14}
 .zones{list-style:none;margin:var(--s4) 0 0;padding:0;columns:2;column-gap:var(--s3)}
 .zones li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--hair);font-size:14.5px;break-inside:avoid}
-.zones li span{font:400 10px/1.5 var(--f-m);letter-spacing:.1em;color:var(--muted)}
+.zones li span{font:400 14.5px/1.5 var(--f-m);letter-spacing:0;color:var(--muted)}
 @media (max-width:900px){.jm{grid-template-columns:1fr}}
 
 /* owner + crew */
@@ -643,9 +643,9 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 .plate:hover{border-color:rgba(233,234,230,.6);transform:translateY(-3px)}
 .plate::before,.plate::after{content:"";position:absolute;top:7px;width:5px;height:5px;border-radius:50%;border:1px solid rgba(233,234,230,.35)}
 .plate::before{left:7px}.plate::after{right:7px}
-.plate .mono{display:block;font-size:9.5px;color:#8E949C}
+.plate .mono{display:block;font-size:14px;color:#8E949C}
 .plate b{display:block;font:500 clamp(17px,1.35vw,20px)/1.15 var(--f-d);letter-spacing:-.015em;color:#E9EAE6;margin:12px 0 10px}
-.plate small{margin-top:auto;font:400 11px/1.3 var(--f-m);letter-spacing:.06em;color:#8E949C}
+.plate small{margin-top:auto;font:400 14.5px/1.3 var(--f-m);letter-spacing:0;color:#8E949C}
 @media (max-width:1100px){.pl-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:620px){.pl-row{grid-template-columns:1fr 1fr}.pl-row .plate:last-child{grid-column:1/-1}}
 
@@ -687,14 +687,14 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 @media (max-height:520px){.phm{padding-top:104px;gap:12px}.phm nav{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}}
 @media (prefers-reduced-motion:reduce){.phm,.phm *,.phm::before,.phm::after{transition:none!important}}
 /* opens like the thermostat dial; the links climb from January to July */
-.phm-btn{font:500 12px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase}
+.phm-btn{font:500 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none}
 .phm{color:#F2F2EE}
 .phm::before{background:#121417;clip-path:circle(0 at var(--bx,90%) var(--by,60px));transition:clip-path .55s cubic-bezier(.6,0,.2,1)}
 .phm.phm-on::before{clip-path:circle(150vmax at var(--bx,90%) var(--by,60px))}
-.phm__k{font:400 11px/1 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:rgba(242,242,238,.6)}
+.phm__k{font:400 14.5px/1 var(--f-m);letter-spacing:0;text-transform:none;color:rgba(242,242,238,.6)}
 .phm nav a{justify-content:space-between;gap:16px;padding:.26em 0;border-bottom:1px solid rgba(242,242,238,.16);font:500 38px/1.05 var(--f-d);letter-spacing:-.03em;font-size:min(clamp(36px,11.2vw,78px),max(24px,calc((100vh - 270px)/9.72)));font-size:min(clamp(36px,11.2vw,78px),max(24px,calc((100svh - 270px)/9.72)))}
 .phm nav b{font-weight:500}
-.phm nav .t{font:500 13px/1 var(--f-m);letter-spacing:.04em;color:var(--t);font-style:normal}
+.phm nav .t{font:500 14.5px/1 var(--f-m);letter-spacing:0;color:var(--t);font-style:normal}
 .phm nav a:hover b,.phm nav a:active b,.phm nav a[aria-current] b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em;text-decoration-color:var(--ember)}
 .phm__t{font:500 17px/1 var(--f-m)}
 .phm .btn{--b:#F2F2EE;color:#121417}
@@ -702,6 +702,23 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 @media (max-width:980px){.hd{position:sticky;top:0;z-index:45;padding-top:10px;padding-bottom:10px;transition:transform .45s var(--ease),background-color .3s}.hd.stuck{background:var(--page);box-shadow:0 1px 0 var(--hair)}.hd.hide{transform:translateY(-101%)}}
 /* the "want this" link is easy to tap */
 .cbar>a{position:relative}.cbar>a::after{content:"";position:absolute;inset:-15px -14px}
+
+/* ===== real photos, plainer and lighter (Dec 2026) ===== */
+.btn{--b:var(--cta);color:#fff}.btn::before{background:var(--ink)}.qc .btn::before{background:var(--ink)}
+.btn.ghost{color:var(--ink)}.close .btn.ghost{color:#E9EAE6}
+.nhband .btn{--b:#160B06;color:#fff}#sizer .btn{--b:var(--cta);color:#fff}#sizer .btn::before{background:#E9EAE6}#sizer .btn:hover{color:var(--ink)}
+.muted,.mono{color:#59606A}footer .mono,.close .mono,#sizer .mono{color:#A9AFB6}#sizer .sh .mono{color:#E9EAE6}h2 em{color:color-mix(in srgb,var(--acc) 82%,#000)}h1 .c{color:#2C80BA}.nhband .mono{opacity:1}
+.frame{inset:0}.frame img{transform:scale(1.18);transform-origin:60% 0%}.frame::after{content:none}
+.sec{padding:clamp(56px,7vw,100px) 0}
+#installs,#systems,#reviews,#area{--bg:#fff;background:#fff}
+#reviews,#area{padding-top:clamp(56px,7vw,100px)!important}#plans,#faq,#owner{padding-top:clamp(56px,7vw,100px)!important}
+.team{background:#fff;padding:clamp(48px,5vw,76px) 0}.team-g{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.team img{width:100%;height:clamp(240px,31vw,460px);object-fit:cover;display:block}.team h2{font-size:clamp(34px,3.7vw,56px)}.team p{margin:16px 0 0;font-size:18px;line-height:1.55}
+#air{opacity:.5}#dial{border-top:0}
+.ba-wrap{display:block}.ba{aspect-ratio:auto;height:clamp(280px,46vw,680px)}.ba-cap{margin-top:20px;max-width:640px}
+.jobs{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.jobs .job{grid-column:auto;margin:0;width:auto}.jobs .job .ph{aspect-ratio:7/5}
+.plate small,.plate .mono{letter-spacing:0;color:#A9AFB6}
+@media (max-width:860px){.team-g,.jobs{grid-template-columns:1fr}#air{opacity:0}}
 </style>
 </head>
 <body>
@@ -751,7 +768,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
       <p class="h-sub" data-rv>Heating and cooling sized for a city that swings 65 degrees a year. Real heat-loss numbers, a clean install, the same crew every fall.</p>
     </div>
     <form class="qc" id="quote" novalidate aria-labelledby="qcTitle">
-      <div class="qt" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      
       <div class="qc-hd">
         <span class="mono live" id="qcTitle"><i></i>Free quote · about a minute</span>
         <span class="mono qc-n" aria-live="polite"><span class="sr">Step </span><b id="qcN">01</b> / 03</span>
@@ -820,15 +837,8 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
     </form>
   </div>
   <div class="h-r">
-    <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="frame" data-clip><img id="heroImg" src="assets/hero.jpg" srcset="assets/m/hero-1280.jpg 1280w, assets/m/hero-1800.jpg 1800w, assets/hero.jpg 2560w" sizes="(max-width:600px) 114vw, (max-width:1000px) 105vw, 88vw" alt="A high-efficiency furnace and copper piping lit by a single caged bulb in a dark Ottawa basement" fetchpriority="high"></div>
-    <div class="hud" aria-hidden="true">
-      <div class="cap2">Unit 01 · Basement · Glebe</div>
-      <div class="xh"></div><div class="lead"></div>
-      <div class="tag">Supply <b id="hudS">46.8</b>°C<br>Return <b id="hudR">20.4</b>°C<br>Outside <b id="hudO">−18</b>°C</div>
-      <div class="cap">Fig. 01 — Cold-climate heat pump, dual-fuel</div>
-    </div>
-    <div class="h-foot mono"><span>Live readout (illustrative)</span><span>45.42° N · 75.69° W</span></div>
+    <div class="frame" data-clip><img id="heroImg" src="assets/hero.webp" srcset="assets/hero-s.webp 800w, assets/hero.webp 2000w" sizes="(max-width:900px) 100vw, 48vw" alt="Technician checking an outdoor cooling unit beside a white house" style="object-position:50% 0%" fetchpriority="high"></div>
+    
   </div>
 </section>
 
@@ -841,11 +851,18 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
   </div>
 </div>
 
+<section id="team" class="team" aria-labelledby="tm-h">
+  <div class="wrap team-g">
+    <img src="assets/crew-van.webp" srcset="assets/crew-van-s.webp 800w, assets/crew-van.webp 1600w" sizes="(max-width:860px) 92vw, 56vw" alt="Two technicians in uniform sitting in the front of a work van" style="object-position:50% 40%" loading="lazy">
+    <div><h2 id="tm-h">The crew in the van.</h2><p>Six technicians, two trucks on call every night from November to March. The tech who installs your system is the one who comes back for the tune-up.</p></div>
+  </div>
+</section>
+
 <section id="dial" aria-labelledby="dial-h">
   <canvas id="air" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="sh">
-      <span class="mono">02 — The dial</span>
+      <span class="mono">The dial</span>
       <div>
         <h2 id="dial-h">Turn the weather. See what the house <em>should</em> run.</h2>
         <p class="lede">Drag the dial, or focus it and use the arrow keys. Same house, same 21°C inside, from a January night to a July heat wave.</p>
@@ -894,7 +911,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 <section id="systems" class="sec" aria-labelledby="sys-h">
   <div class="wrap">
     <div class="sh">
-      <span class="mono">03 — Systems, plainly</span>
+      <span class="mono">Systems, plainly</span>
       <div><h2 id="sys-h">Four ways to heat an Ottawa house. One is right for yours.</h2>
       <p class="lede">No brand loyalty speech. Here is what each system is good at, and where it falls short.</p></div>
     </div>
@@ -938,7 +955,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 <section id="comfort" class="sec" aria-labelledby="cm-h">
   <div class="wrap">
     <div class="sh">
-      <span class="mono">04 — Comfort map</span>
+      <span class="mono">Comfort map</span>
       <div><h2 id="cm-h">The thermostat says 21°C. Ask the <em>bedroom</em>.</h2>
       <p class="lede">Same house, two systems. Flip between an oversized old furnace and a heat pump sized room by room, then drag the weather. Hover, tap or tab through the rooms to see why each one runs hot or cold. Just one cold room? A duct fix often solves it for $250 to $900, with no new system.</p></div>
     </div>
@@ -972,7 +989,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 <section id="sizer" class="sec" aria-labelledby="sz-h">
   <div class="wrap">
     <div class="sh">
-      <span class="mono">05 — System sizer</span>
+      <span class="mono">System sizer</span>
       <div><h2 id="sz-h">Ninety seconds to a ballpark.</h2>
       <p class="lede">Four questions. You get the system we'd likely recommend, a rough heat load and a price range. The home visit firms it up.</p></div>
     </div>
@@ -1034,7 +1051,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 <section id="urgent" aria-labelledby="urg-h">
   <div class="mq" aria-hidden="true"><div class="mq-t" id="mq"></div></div>
   <div class="nhband">
-    <span class="mono" id="urg-h">06 — No heat, 24/7</span>
+    <span class="mono" id="urg-h">No heat, 24/7</span>
     <p><b>What it costs</b>$129 by day, $189 nights, weekends and holidays. It comes off the repair, and you get the price first.</p>
     <p><b>Renting?</b>Tell your landlord in writing. We come once they approve, and we bill them. Can't reach them? Call 311.</p>
     <p><b>Furnace won't light</b>Check the switch on the furnace and the filter first. Still nothing? Call, any hour.</p>
@@ -1047,36 +1064,36 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 <section id="installs" class="sec" aria-labelledby="in-h">
   <div class="wrap">
     <div class="sh">
-      <span class="mono">07 — How an install goes</span>
+      <span class="mono">How an install goes</span>
       <div><h2 id="in-h">Measured, quoted, installed, checked.</h2></div>
     </div>
     <div class="proc" id="proc">
       <i class="pl" id="procL"></i>
-      <div class="pst"><span class="mono">Step 01</span><h3>Home visit</h3><p>We measure rooms, windows and insulation for a real heat-loss calculation. No rule of thumb.</p></div>
-      <div class="pst"><span class="mono">Step 02</span><h3>Fixed quote</h3><p>One price in writing, with the rebate paperwork listed if you may qualify.</p></div>
-      <div class="pst"><span class="mono">Step 03</span><h3>Install day</h3><p>One to two days. Floors covered, old unit hauled away, heat back on by evening.</p></div>
-      <div class="pst"><span class="mono">Step 04</span><h3>Commissioning</h3><p>We test airflow and refrigerant charge, show you the thermostat, and book a first-winter check.</p></div>
+      <div class="pst"><span class="mono">Step 1</span><h3>Home visit</h3><p>We measure rooms, windows and insulation for a real heat-loss calculation. No rule of thumb.</p></div>
+      <div class="pst"><span class="mono">Step 2</span><h3>Fixed quote</h3><p>One price in writing, with the rebate paperwork listed if you may qualify.</p></div>
+      <div class="pst"><span class="mono">Step 3</span><h3>Install day</h3><p>One to two days. Floors covered, old unit hauled away, heat back on by evening.</p></div>
+      <div class="pst"><span class="mono">Step 4</span><h3>Commissioning</h3><p>We test airflow and refrigerant charge, show you the thermostat, and book a first-winter check.</p></div>
     </div>
     <div class="ba-wrap">
       <div class="ba" id="ba" data-clip="l">
         <div class="lay aft"><img src="assets/project-kanata.jpg" srcset="assets/m/project-kanata-640.jpg 640w, assets/m/project-kanata-960.jpg 960w, assets/m/project-kanata-1400.jpg 1400w, assets/project-kanata.jpg 1800w" sizes="(max-width:600px) 83vw, (max-width:1000px) 105vw, 61vw" alt="After: a dual-fuel system, gas furnace with a heat pump coil, neatly piped in a Kanata basement" loading="lazy" onerror="this.parentNode.classList.add('ph');this.parentNode.setAttribute('data-cap','PHOTO · project-kanata.jpg');this.remove()"></div>
-        <div class="lay bef ph" data-cap="PHOTO · before.jpg"><div class="grid"></div><img src="assets/before.jpg" srcset="assets/m/before-640.jpg 640w, assets/m/before-960.jpg 960w, assets/m/before-1400.jpg 1400w, assets/before.jpg 1800w" sizes="(max-width:600px) 83vw, (max-width:1000px) 105vw, 61vw" alt="Before: a 1980s oil furnace and a steel oil tank in the same Kanata basement" loading="lazy" onerror="this.remove()"></div>
+        <div class="lay bef ph" data-cap="PHOTO · before.jpg"><img src="assets/before.jpg" srcset="assets/m/before-640.jpg 640w, assets/m/before-960.jpg 960w, assets/m/before-1400.jpg 1400w, assets/before.jpg 1800w" sizes="(max-width:600px) 83vw, (max-width:1000px) 105vw, 61vw" alt="Before: a 1980s oil furnace and a steel oil tank in the same Kanata basement" loading="lazy" onerror="this.remove()"></div>
         <span class="tagl l" aria-hidden="true">Before</span><span class="tagl r" aria-hidden="true">After</span>
         <div class="hdl" id="baH" tabindex="0" role="slider" aria-label="Before and after comparison, percent of the before photo shown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent before">
           <span class="knob" aria-hidden="true"><svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 1 2 6l5 5M19 1l5 5-5 5M2 6h22"/></svg></span>
         </div>
       </div>
       <div class="ba-cap">
-        <span class="mono">Fig. 05 · Kanata · two days apart</span>
+        <span class="mono">Kanata · two days apart</span>
         <h3>Off oil, same basement.</h3>
         <p>A 1987 oil furnace and a 900-litre tank out. A cold-climate heat pump with a 96% gas furnace behind it in. The tank was pumped, cut and hauled the same morning.</p>
         <span class="ex">Example job</span>
       </div>
     </div>
     <div class="jobs">
-      <div class="job j1"><figure><div class="ph" data-cap="PHOTO · project-glebe.jpg" data-clip><div class="grid"></div><img src="assets/project-glebe.jpg" srcset="assets/m/project-glebe-640.jpg 640w, assets/m/project-glebe-960.jpg 960w, assets/m/project-glebe-1400.jpg 1400w, assets/project-glebe.jpg 1800w" sizes="(max-width:600px) 65vw, (max-width:1000px) 83vw, 54vw" alt="Ductless heads in a 1920s Glebe brick home" loading="lazy" onerror="this.remove()"></div><figcaption><span><b>The Glebe · 1924 brick</b>Four-zone ductless, off baseboard</span><span class="mono">Fig. 02</span></figcaption></figure></div>
-      <div class="job j3"><figure><div class="ph" data-cap="PHOTO · project-manotick.jpg" data-clip="l"><div class="grid"></div><img src="assets/project-manotick.jpg" srcset="assets/m/project-manotick-640.jpg 640w, assets/m/project-manotick-960.jpg 960w, assets/m/project-manotick-1400.jpg 1400w, assets/project-manotick.jpg 1800w" sizes="(max-width:600px) 55vw, (max-width:1000px) 70vw, 46vw" alt="Heat pump outdoor unit beside a Manotick home after an oil conversion" loading="lazy" onerror="this.remove()"></div><figcaption><span><b>Manotick · ex-oil</b>Heat pump with electric backup, tank removed</span><span class="mono">Fig. 03</span></figcaption></figure></div>
-      <div class="job j4"><figure><div class="ph" data-cap="PHOTO · crew-install.jpg" data-clip="c"><div class="grid"></div><img src="assets/crew-install.jpg" srcset="assets/m/crew-install-640.jpg 640w, assets/m/crew-install-960.jpg 960w, assets/crew-install.jpg 1440w" sizes="(max-width:600px) 46vw, (max-width:1000px) 58vw, 30vw" alt="Technician brazing a copper refrigerant line during a heat pump install" loading="lazy" onerror="this.remove()"></div><figcaption><span><b>Install day</b>Brazing the line set, nitrogen purge</span><span class="mono">Fig. 04</span></figcaption></figure></div>
+      <div class="job j1"><figure><div class="ph" data-clip><img src="assets/job-glebe.webp" srcset="assets/job-glebe-s.webp 800w, assets/job-glebe.webp 1400w" sizes="(max-width:860px) 92vw, 31vw" alt="Wall-mounted outdoor heat pump unit on white siding" style="object-position:50% 50%" loading="lazy"></div><figcaption><span><b>The Glebe · 1924 house</b>Four-zone ductless, off baseboard</span></figcaption></figure></div>
+      <div class="job j3"><figure><div class="ph" data-clip><img src="assets/job-manotick.webp" srcset="assets/job-manotick-s.webp 800w, assets/job-manotick.webp 1400w" sizes="(max-width:860px) 92vw, 31vw" alt="Outdoor unit beside the back of a house" style="object-position:30% 70%" loading="lazy"></div><figcaption><span><b>Manotick · ex-oil</b>Heat pump with electric backup, tank removed</span></figcaption></figure></div>
+      <div class="job j4"><figure><div class="ph" data-clip><img src="assets/job-check.webp" srcset="assets/job-check-s.webp 800w, assets/job-check.webp 1400w" sizes="(max-width:860px) 92vw, 31vw" alt="Technician connecting gauges to an outdoor unit" style="object-position:40% 50%" loading="lazy"></div><figcaption><span><b>Install day</b>Final pressure check on the outdoor unit</span></figcaption></figure></div>
     </div>
   </div>
 </section>
@@ -1084,12 +1101,12 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 <section id="plans" class="sec" aria-labelledby="pl-h" style="padding-top:0">
   <div class="wrap">
     <div class="sh">
-      <span class="mono">08 — Maintenance plans</span>
+      <span class="mono">Maintenance plans</span>
       <div><h2 id="pl-h">The cheapest repair is the one in September.</h2>
       <p class="lede">Most no-heat calls we see in January started as a dirty flame sensor or a clogged filter in the fall. Just want one visit? A single furnace check is $149 plus HST, with no plan.</p></div>
     </div>
     <div class="plans">
-      <div><span class="mono">Plan</span><div class="ph" data-cap="PHOTO · tuneup.jpg" style="aspect-ratio:16/10;margin:16px 24px 20px 0"><div class="grid"></div><img src="assets/tuneup.jpg" srcset="assets/m/tuneup-640.jpg 640w, assets/m/tuneup-960.jpg 960w, assets/m/tuneup-1400.jpg 1400w, assets/tuneup.jpg 1800w" sizes="(max-width:600px) 73vw, (max-width:1000px) 25vw, 30vw" alt="Gloved hands cleaning a furnace flame sensor during a fall tune-up" loading="lazy" onerror="this.remove()"></div></div>
+      <div><span class="mono">Plan</span><div class="ph" style="aspect-ratio:16/10;margin:16px 24px 20px 0"><img src="assets/tuneup-visit.webp" srcset="assets/tuneup-visit-s.webp 800w, assets/tuneup-visit.webp 1200w" sizes="32vw" alt="Technician checking a floor vent in a house" style="object-position:40% 60%" loading="lazy"></div></div>
       <div class="pc"><div class="pname">Tune</div><div class="pprice">$14<small> / month</small></div><span class="ex">Example pricing</span></div>
       <div class="pc hot"><div class="pname">Priority</div><div class="pprice">$26<small> / month</small></div><span class="ex">Example pricing</span></div>
     </div>
@@ -1108,7 +1125,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 <section id="reviews" class="sec" aria-labelledby="rv-h" style="padding-top:0">
   <div class="wrap">
     <div class="sh">
-      <span class="mono">09 — From the basement</span>
+      <span class="mono">From the basement</span>
       <div><h2 id="rv-h">What people say after the first cold snap.</h2></div>
     </div>
     <div class="rate"><b>4.9</b><span class="stars" aria-label="5 stars"><i></i><i></i><i></i><i></i><i></i></span><span class="mono">212 Google reviews</span><span class="ex">Example rating</span></div>
@@ -1122,7 +1139,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 
 <section id="faq" class="sec" aria-labelledby="fq-h" style="padding-top:0">
   <div class="wrap faqg">
-    <div><span class="mono">10 — Questions</span><h2 id="fq-h" style="font-size:clamp(34px,3.6vw,56px);margin-top:16px">Asked every week.</h2></div>
+    <div><span class="mono">Questions</span><h2 id="fq-h" style="font-size:clamp(34px,3.6vw,56px);margin-top:16px">Asked every week.</h2></div>
     <div class="faq">
       <details open><summary>Do heat pumps really work at −30°C?<i></i></summary><div class="a"><p>Cold-climate models keep making heat to around −25°C to −30°C, but they make less of it as it gets colder. That's why we pair them with a backup (a furnace or electric strips) sized for the few coldest nights. You don't have to do anything; the thermostat switches on its own.</p></div></details>
       <details><summary>Replace my furnace, or go heat pump?<i></i></summary><div class="a"><p>If your furnace is under 10 years old and your AC is dying, adding a heat pump to the furnace (dual-fuel) is often the smart move. If both are old, we'll price both routes side by side so you can choose.</p></div></details>
@@ -1146,7 +1163,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 <section id="area" class="sec" aria-labelledby="ar-h" style="padding-top:0">
   <div class="wrap">
     <div class="sh">
-      <span class="mono">11 — Service area</span>
+      <span class="mono">Service area</span>
       <div><h2 id="ar-h">Kanata to Orléans, Manotick to <em>Rockcliffe</em>.</h2>
       <p class="lede">A few of this winter's jobs. Hover, tap or tab to a dot to see what we did there.</p></div>
     </div>
@@ -1196,18 +1213,18 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 <section id="owner" class="sec" aria-labelledby="ow-h" style="padding-top:0">
   <div class="wrap">
     <div class="sh">
-      <span class="mono">12 — The owner</span>
+      <span class="mono">The owner</span>
       <div></div>
     </div>
     <div class="own">
-      <div class="own-p"><div class="ph" data-cap="PHOTO · owner.jpg" data-clip="c"><div class="grid"></div><img src="assets/owner.jpg" srcset="assets/m/owner-640.jpg 640w, assets/m/owner-960.jpg 960w, assets/owner.jpg 1120w" sizes="(max-width:600px) 51vw, (max-width:1000px) 65vw, 38vw" alt="Ray D., owner of Northlight Heating and Air, in a customer's basement beside a furnace" loading="lazy" onerror="this.remove()"></div></div>
+      <div class="own-p"><div class="ph" data-cap="PHOTO · owner.jpg" data-clip="c"><img src="assets/owner.jpg" srcset="assets/m/owner-640.jpg 640w, assets/m/owner-960.jpg 960w, assets/owner.jpg 1120w" sizes="(max-width:600px) 51vw, (max-width:1000px) 65vw, 38vw" alt="Ray D., owner of Northlight Heating and Air, in a customer's basement beside a furnace" loading="lazy" onerror="this.remove()"></div></div>
       <div class="own-t">
         <h2 id="ow-h" style="font-size:clamp(30px,3.3vw,54px);max-width:20ch">“I'd rather fix the cold bedroom than sell you a bigger furnace.”</h2>
         <p class="note">I spent eleven winters on no-heat calls for other companies, and most of them traced back to a furnace that was the wrong size for the house. At Northlight nobody gets a price until we've measured every room. If your upstairs is cold, I want to know why before I sell you anything.</p>
         <div class="sig"><b>Ray D.</b><span class="mono">Owner · licensed gas technician</span><span class="ex">Example</span></div>
         <div class="crew">
-          <div class="ph" data-cap="PHOTO · crew-install.jpg" data-clip="l"><div class="grid"></div><img src="assets/crew-install.jpg" srcset="assets/m/crew-install-640.jpg 640w, assets/m/crew-install-960.jpg 960w, assets/crew-install.jpg 1440w" sizes="(max-width:600px) 46vw, (max-width:1000px) 58vw, 30vw" alt="A Northlight technician brazing a copper refrigerant line on install day" loading="lazy" onerror="this.remove()"></div>
-          <div><span class="mono">The crew</span><p>Six technicians, two trucks on call every night from November to March. The tech who installs your system is the one who comes back for the tune-up.</p></div>
+          <div class="ph" data-clip><img src="assets/crew-work.webp" srcset="assets/crew-work-s.webp 800w, assets/crew-work.webp 800w" sizes="200px" alt="Technician opening an outdoor unit with a drill" style="object-position:30% 40%" loading="lazy"></div>
+          <div><span class="mono">On every crew</span><p>ODP-certified for refrigerant, with TSSA-registered gas technicians. The number is on every quote.</p></div>
         </div>
       </div>
     </div>
@@ -1216,7 +1233,7 @@ footer{background:#0B0C0E;color:#9AA0A7;padding:var(--s4) 0 calc(var(--s4) + env
 
 <section class="close" aria-labelledby="cl-h">
   <div class="wrap">
-    <span class="mono">13 — Book a visit</span>
+    <span class="mono">Book a visit</span>
     <h2 class="big-cta" id="cl-h">It's <span class="tv" id="ctaT">−18°C</span> on the dial.<br>Let's get it right inside.</h2>
     <div class="cta-row"><a class="btn" href="#quote" data-quote>Get my free quote <span class="ar">→</span></a><a class="btn ghost" href="tel:+16135550142">(613) 555-0142</a><p class="rl" aria-label="Rated 4.9 out of 5 from 212 Google reviews (example figures)"><b aria-hidden="true">4.9</b><span class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span aria-hidden="true">212 Google reviews</span><span class="ex" aria-hidden="true">Example</span></p></div>
     <div class="plates">
@@ -1300,7 +1317,7 @@ var state={target:-18, shown:-18, vel:0, drag:false, last:0, lastMove:0};
 function chipsOff(){$$('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')})}
 var knob=$('#knob'), arc=$('#arc'), pip=$('#pip'), dT=$('#dT'), ctaT=$('#ctaT');
 var rMode=$('#rMode'), rSys=$('#rSys'), rSup=$('#rSup'), rEff=$('#rEff'), rSay=$('#rSay');
-var hudO=$('#hudO'), hudS=$('#hudS');
+
 var bands=[
   {max:-22, mode:'Heating', sys:'Dual-fuel: heat pump + furnace', eff:'COP ≈ 1.6, then 96% AFUE', sup:48,
    say:'At −25°C a cold-climate heat pump still delivers heat, just less of it. Below the balance point we set, the furnace takes over automatically, so the house never notices the switch.'},
@@ -1332,7 +1349,7 @@ function render(){
   var p=pt(a,R); pip.setAttribute('cx',p[0].toFixed(2)); pip.setAttribute('cy',p[1].toFixed(2));
   var txt=minus(ti);
   if(dT.textContent!==txt){
-    dT.textContent=txt; ctaT.textContent=txt+'°C'; hudO.textContent=txt;
+    dT.textContent=txt; ctaT.textContent=txt+'°C';
     box.setAttribute('aria-valuenow',ti);
     var b0=bands[bandOf(ti)];
     box.setAttribute('aria-valuetext',(ti<0?'minus ':'')+Math.abs(ti)+' degrees outside, '+b0.mode.toLowerCase()+', '+b0.sys);
@@ -1452,13 +1469,6 @@ function airTick(now){
 }
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){dialVisible=es[0].isIntersecting;if(!dialVisible)cx.clearRect(0,0,W,H)},{rootMargin:'100px'}).observe($('#dial'))}
 
-/* ---------- hero readout (illustrative) ---------- */
-var hudBase={s:46.8,r:20.4};
-function hudTick(now){
-  if(RM)return;
-  hudS.textContent=(hudBase.s+Math.sin(now*0.0007)*0.6+Math.sin(now*0.0031)*0.15).toFixed(1);
-  $('#hudR').textContent=(hudBase.r+Math.sin(now*0.0005+1)*0.2).toFixed(1);
-}
 
 /* ---------- marquee tied to scroll speed ---------- */
 var mq=$('#mq'), mqSpeed=0, mqX=0, mqW=0;
@@ -1474,7 +1484,7 @@ function mqTick(){
 }
 
 /* ---------- main loop ---------- */
-function loop(now){dialTick();airTick(now);hudTick(now);mqTick();cmTick(now);baTick();requestAnimationFrame(loop)}
+function loop(now){dialTick();airTick(now);mqTick();cmTick(now);baTick();requestAnimationFrame(loop)}
 
 var rmT; function remeasure(){clearTimeout(rmT);rmT=setTimeout(function(){if(HAS_G&&!RM)ScrollTrigger.refresh()},700)}
 $$('.faq details').forEach(function(d){d.addEventListener('toggle',remeasure)});
@@ -1950,7 +1960,7 @@ upBar();
 function intro(){
   if(!HAS_G||RM)return;
   gsap.registerPlugin(ScrollTrigger);
-  gsap.to('#heroImg',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#heroImg',{yPercent:4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   $$('main [data-rv]').forEach(function(el){
     if(el.closest('.hero'))return;
     gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}});
@@ -1973,7 +1983,6 @@ function intro(){
   gsap.to('#procL',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#proc',start:'top 75%',end:'bottom 45%',scrub:0.6,
     onUpdate:function(st){$$('.pst').forEach(function(p,i){p.classList.toggle('lit',st.progress>=i/4+0.02)})}}});
   gsap.from('.dial-box',{rotate:-40,scale:.88,opacity:0,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:'#dial',start:'top 70%'}});
-  $$('.jobs .job').forEach(function(j,i){gsap.to(j,{yPercent:-(i%2?8:4),ease:'none',scrollTrigger:{trigger:j,start:'top bottom',end:'bottom top',scrub:true}})});
 }
 function ready(){
   /* short, fixed-length loader: it never waits for a font, a photo or a library */
