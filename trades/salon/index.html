@@ -174,8 +174,9 @@ h3{font:italic 600 clamp(26px,2.3vw,36px)/1.1 var(--fd);letter-spacing:-.01em}
 .nails{background:var(--soft);padding:var(--sec) 0 clamp(64px,7vw,110px);overflow:clip}
 .n-top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:32px 5vw;align-items:end}
 .n-mid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end;margin-top:clamp(32px,4vw,64px);margin-bottom:clamp(32px,4vw,56px)}
-.hands{display:flex;justify-content:center}
-.hands svg{flex:1;min-width:0;display:block;overflow:visible}
+.hands{display:grid;align-self:center}
+.hands svg{width:100%;height:auto;display:block;overflow:visible}
+.hands svg{filter:drop-shadow(0 7px 7px rgba(70,16,36,.3))}
 .fg{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .fg .mv{transition:transform .5s cubic-bezier(.3,1.7,.4,1)}
 @media (hover:hover){.fg:hover .mv{transform:translateY(-9px)}}
@@ -316,7 +317,7 @@ legend{font-size:15px;color:var(--mut)}.ring legend{color:var(--ink)}legend b{fo
   .tm p{font-size:16px}.tm h3{font-size:12vw}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important}.js .rv{opacity:1;transform:none}}
-.tl{font-size:15px;color:var(--mut);margin-top:22px}.tones{display:flex;margin-left:-8px}.tones label{position:relative;width:46px;height:46px;cursor:pointer}.tones i{position:absolute;inset:9px;border-radius:50%;background:var(--c);transition:transform .4s cubic-bezier(.3,1.7,.4,1)}.tones input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.tones input:checked+i{transform:scale(1.12);box-shadow:0 0 0 3px var(--soft),0 0 0 5px var(--ink)}.tones input:focus-visible+i{outline:2px solid var(--ink);outline-offset:7px}
+
 @media (min-width:981px){.pols label{width:clamp(46px,4.3vw,66px);height:clamp(64px,5.8vw,90px)}.pols i{height:clamp(48px,4.4vw,70px)}}
 .pull{grid-column:1/-1;padding-top:clamp(10px,4vw,64px)}
 .pull p{font:italic 600 clamp(38px,4.7vw,80px)/1 var(--fd);letter-spacing:-.03em;margin-bottom:26px;text-wrap:balance}
@@ -373,7 +374,7 @@ legend{font-size:15px;color:var(--mut)}.ring legend{color:var(--ink)}legend b{fo
   <div class="wrap n-top"><h2 id="nT">Ten little opinions.</h2><p class="lead">Build the set you’d ask for. Pick a polish and all ten change. Tap one nail to give it a colour of its own.</p></div>
   <div class="wrap n-mid"><div class="hands" id="hands"></div><img src="assets/nails.webp" width="1100" height="1050" loading="lazy" alt="Two hands with fresh red polish on a white towel"></div>
   <div class="wrap n-ctl">
-    <fieldset class="n-pol"><legend>Polish: <b id="polN"></b></legend><div class="pols" id="pols"></div><p class="tl" id="tl">Hands</p><div class="tones" id="tones" role="radiogroup" aria-labelledby="tl"></div></fieldset>
+    <fieldset class="n-pol"><legend>Polish: <b id="polN"></b></legend><div class="pols" id="pols"></div></fieldset>
     <fieldset><legend>Shape</legend><div class="opts" data-o="shape"></div></fieldset>
     <fieldset><legend>Length</legend><div class="opts" data-o="len"></div></fieldset>
     <fieldset><legend>Finish</legend><div class="opts" data-o="fin"></div></fieldset>
@@ -632,10 +633,10 @@ var dSr=function(m){var h=Math.floor(m/60),r=m%60;return (h?h+(h>1?' hours ':' h
 /* ---------- looks ---------- */
 $('#lGrid').innerHTML=[LOOKS.slice(0,2),LOOKS.slice(2)].map(function(a,i){return '<div class="lcol l'+(i+1)+'">'+a.map(function(l){var s=svc(l.s),q='assets/look-'+l.f;return '<article class="lk-f"><img src="'+q+'.webp" srcset="'+q+'-s.webp 640w, '+q+'.webp '+l.w+'w" sizes="(max-width:759px) 74vw, 46vw" width="'+l.w+'" height="'+l.h+'" loading="lazy" alt="'+l.a+'"><div class="lk-c"><h3>'+l.n+'</h3><p>'+l.d+'. '+price(s).replace('f','F')+', '+dur(s.m)+'.</p><button type="button" class="lk" data-svc="'+s.id+'">Book it<span class="sr">: '+l.n+'</span></button></div></article>'}).join('')+(i?'':'<div class="pull"><p>Bring a photo. We’ll bring an opinion.</p><button type="button" class="btn" data-svc="cut">Book a cut <span class="ar" aria-hidden="true">→</span></button></div>')+'</div>'}).join('');
 
-/* ---------- nails: ten fingers, one pot of polish each ---------- */
+/* ---------- nails: a set of ten, one pot of polish each ---------- */
 var POL=[['Bitten cherry','#7E0F22'],['Overslept coral','#E2583E'],['Clay','#BD6F55'],['Oat milk','#E9D6C3'],['First date','#D3376A'],['Aubergine','#3A1030'],['Pool day','#1F7A86'],['Moss','#66763A'],['Butter','#F0CE6B'],['Ink','#16141C']],
  OPT={shape:['Almond','Oval','Square','Ballerina'],len:['Short','Medium','Long'],fin:['Gloss','French','Chrome','Aura']},nl={shape:0,len:1,fin:0,pol:0,c:[0,0,0,0,0,0,0,0,0,0]};
-var FN=['little finger','ring finger','middle finger','index finger','thumb'],FG=[[78,250,62,-13],[178,150,70,-6],[288,108,74,0],[398,158,72,6],[520,330,84,17]];
+var FN=['little finger','ring finger','middle finger','index finger','thumb'],FG=[[72,78],[190,88],[314,93],[438,90],[568,105]];
 function nailPath(w,L,s){var h=w/2,b=16,t=-L;/* base at y=0, tip at -L */
   var B='M'+(-h)+' '+(-b)+'C'+(-h)+' 6 '+(-h*.6)+' 14 0 14S'+h+' 6 '+h+' '+(-b);
   if(s===0)return B+'C'+(h+1)+' '+(t*.62)+' '+(h*.52)+' '+(t+2)+' 0 '+t+'C'+(-h*.52)+' '+(t+2)+' '+(-h-1)+' '+(t*.62)+' '+(-h)+' '+(-b)+'Z';
@@ -646,13 +647,14 @@ function shd(h,k){return rgb(hex(h).map(function(v){return k<0?v*(1+k):v+(255-v)
 function nailArt(i,w,L,s,c,id){var h=POL[c][1],p=nailPath(w,L,s),f=nl.fin,fill=h,o='';
   if(f===1)fill='#F0CDBD';if(f===2){o+='<linearGradient id="c'+id+'" x1="0" x2="1" y1=".1" y2=".25"><stop stop-color="'+shd(h,-.55)+'"/><stop offset=".2" stop-color="'+shd(h,.55)+'"/><stop offset=".34" stop-color="'+shd(h,-.25)+'"/><stop offset=".52" stop-color="'+shd(h,.82)+'"/><stop offset=".66" stop-color="'+shd(h,.1)+'"/><stop offset="1" stop-color="'+shd(h,-.6)+'"/></linearGradient>';fill='url(#c'+id+')'}
   if(f===3){o+='<radialGradient id="c'+id+'" cx=".5" cy=".52" r=".5" gradientTransform="translate(0 .1) scale(1 .85)"><stop stop-color="'+shd(h,-.05)+'"/><stop offset=".35" stop-color="'+h+'"/><stop offset="1" stop-color="'+shd(h,.8)+'"/></radialGradient>';fill='url(#c'+id+')'}
+  o+='<linearGradient id="d'+id+'" x1="0" x2="1"><stop stop-color="#1a0510" stop-opacity=".26"/><stop offset=".24" stop-color="#1a0510" stop-opacity="0"/><stop offset=".6" stop-color="#1a0510" stop-opacity="0"/><stop offset="1" stop-color="#1a0510" stop-opacity=".42"/></linearGradient><linearGradient id="w'+id+'" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>';
   return '<defs>'+o+'<clipPath id="k'+id+'"><path d="'+p+'"/></clipPath></defs><path d="'+p+'" fill="'+fill+'"/><g clip-path="url(#k'+id+')">'+
    (f===1?'<path d="M'+(-w)+' '+(-L-20)+'H'+w+'V'+(-L*.60)+'Q0 '+(-L*.88)+' '+(-w)+' '+(-L*.60)+'Z" fill="'+h+'"/>':'')+
-   '<path d="M'+(w*.5)+' 20V'+(-L-6)+'H'+(w*.18)+'Q'+(w*.36)+' '+(-L*.4)+' '+(w*.16)+' 20Z" fill="#1a0510" opacity=".2"/><path d="M'+(-w*.34)+' '+(-8)+'Q'+(-w*.38)+' '+(-L*.5)+' '+(-w*.16)+' '+(-L*.84)+'Q'+(-w*.24)+' '+(-L*.45)+' '+(-w*.2)+' '+(-6)+'Z" fill="#fff" opacity="'+(f===2?.85:.62)+'"/><ellipse cx="'+(w*.22)+'" cy="'+(-L*.16)+'" rx="'+w*.05+'" ry="'+L*.09+'" fill="#fff" opacity=".28"/></g>'}
+   '<path d="'+p+'" fill="url(#d'+id+')"/><path d="M'+(-w*.34)+' '+(-8)+'Q'+(-w*.38)+' '+(-L*.5)+' '+(-w*.16)+' '+(-L*.84)+'Q'+(-w*.24)+' '+(-L*.45)+' '+(-w*.2)+' '+(-6)+'Z" fill="url(#w'+id+')"/></g>'}
 function nailLen(w){return w*[1.02,1.42,1.98][nl.len]}
-$('#hands').innerHTML=[0,1].map(function(hd){return '<svg viewBox="0 0 640 520" role="group" aria-label="'+(hd?'Right':'Left')+' hand"><defs><linearGradient id="sk'+hd+'" x1="0" x2="1"><stop stop-color="var(--sk2)"/><stop offset=".26" stop-color="var(--sk0)"/><stop offset=".44" stop-color="var(--sk1)"/><stop offset=".72" stop-color="var(--sk0)"/><stop offset="1" stop-color="var(--sk2)"/></linearGradient><clipPath id="hc'+hd+'"><path d="M-300-300H940V520H-300Z"/></clipPath></defs><g clip-path="url(#hc'+hd+')">'+FG.map(function(g,i){var k=hd*5+i,x=hd?640-g[0]:g[0],a=hd?-g[3]:g[3],w=g[2];
-   return '<g class="fg" tabindex="0" role="button" data-k="'+k+'" transform="translate('+x+' '+g[1]+') rotate('+a+')"><g class="mv"><path d="M'+(-w/2)+' 640V'+(w*.42)+'C'+(-w/2)+' '+(-w*.2)+' '+(-w*.34)+' '+(-w*.42)+' 0 '+(-w*.42)+'S'+(w/2)+' '+(-w*.2)+' '+(w/2)+' '+(w*.42)+'V640Z" fill="url(#sk'+hd+')"/><path d="M'+(-w*.3)+' '+(w*1.62)+'q'+(w*.3)+' 9 '+(w*.6)+' 0M'+(-w*.24)+' '+(w*1.74)+'q'+(w*.24)+' 7 '+(w*.48)+' 0M'+(-w*.32)+' '+(w*3.3)+'q'+(w*.32)+' 11 '+(w*.64)+' 0M'+(-w*.28)+' '+(w*3.46)+'q'+(w*.28)+' 9 '+(w*.56)+' 0" stroke="var(--sk2)" stroke-width="2.4" fill="none" opacity=".8" stroke-linecap="round"/><ellipse cy="'+(w*.62)+'" rx="'+(w*.43)+'" ry="'+(w*.3)+'" fill="var(--sk2)" opacity=".45"/><g transform="translate(0 '+(w*.58)+')" class="nl" id="nl'+k+'"></g><rect class="fo" x="'+(-w*.62)+'" y="'+(-w*1.7)+'" width="'+w*1.24+'" height="'+w*2.7+'" rx="14" fill="none" stroke="var(--ink)" stroke-width="3"/></g></g>'}).join('')+'</g></svg>'}).join('');
-function paintNail(k,quiet){var i=k%5,w=FG[i][2]*.80,L=nailLen(w),c=nl.c[k],g=$('#nl'+k),el=g.parentNode.parentNode,old=quiet||RM?'':g.innerHTML;el.setAttribute('aria-label',(k<5?'Left ':'Right ')+FN[i]+', '+POL[c][0]+'. Change colour');
+$('#hands').innerHTML=[0,1].map(function(hd){return '<svg viewBox="0 0 640 262" role="group" aria-label="'+(hd?'Right':'Left')+' hand">'+FG.map(function(g,i){var k=hd*5+i,x=hd?640-g[0]:g[0],w=g[1];
+   return '<g class="fg" tabindex="0" role="button" data-k="'+k+'" transform="translate('+x+' 0)"><rect x="'+(-w*.6)+'" width="'+w*1.2+'" height="262" fill="none" pointer-events="all"/><g class="mv"><g class="nl" id="nl'+k+'"></g><rect class="fo" x="'+(-w*.62)+'" y="8" width="'+w*1.24+'" height="246" rx="14" fill="none" stroke="var(--ink)" stroke-width="3"/></g></g>'}).join('')+'</svg>'}).join('');
+function paintNail(k,quiet){var i=k%5,w=FG[i][1],L=nailLen(w),c=nl.c[k],g=$('#nl'+k),el=g.parentNode.parentNode,old=quiet||RM?'':g.innerHTML;g.setAttribute('transform','translate(0 '+(124+nailLen(92)/2)+')');/* one shared base line, set centred */el.setAttribute('aria-label',(k<5?'Left ':'Right ')+FN[i]+', '+POL[c][0]+'. Change colour');
   var nw=nailArt(i,w,L,nl.shape,c,k+'x'+(paintNail.n=(paintNail.n||0)+1));if(!old){g.innerHTML=nw;return}
   g.innerHTML='<g>'+old+'</g><g class="nw">'+nw+'</g>';var n=g.lastChild;/* the brush goes from cuticle to tip */
   if(n.animate){var a=n.animate([{clipPath:'inset(100% -20% 0% -20%)'},{clipPath:'inset(-10% -20% 0% -20%)'}],{duration:520,easing:'cubic-bezier(.4,0,.2,1)'});a.onfinish=function(){if(n.parentNode===g)g.innerHTML=nw}}else g.innerHTML=nw}
@@ -664,8 +666,6 @@ function nailSum(){var s=nailSvc();$('#nSum').textContent=nailTxt()+'. '+s.n+', 
 $('#pols').innerHTML=POL.map(function(p,i){return '<label title="'+p[0]+'"><input type="radio" name="pol" value="'+i+'" aria-label="'+p[0]+'"'+(i?'':' checked')+'><i style="--c:'+p[1]+'"></i></label>'}).join('');
 $('#pols').addEventListener('change',function(e){nl.pol=+e.target.value;for(var k=0;k<10;k++)nl.c[k]=nl.pol;paintAll()});
 $$('.opts').forEach(function(d){var k=d.dataset.o;d.innerHTML=OPT[k].map(function(t,i){return '<label><input type="radio" name="o-'+k+'" value="'+i+'"'+(i===nl[k]?' checked':'')+'><span>'+t+'</span></label>'}).join('');d.addEventListener('change',function(e){nl[k]=+e.target.value;paintAll()})});
-var TONES=[['Fair','#EBC3AD','#F8DCCB','#CB957C'],['Olive','#D09C76','#E6B793','#A66C4A'],['Brown','#A46A49','#BD815D','#744229'],['Deep','#643D2C','#7E5140','#3F2318']];function tone(i){['0','1','2'].forEach(function(k,j){$('#hands').style.setProperty('--sk'+k,TONES[i][j+1])})}
-$('#tones').innerHTML=TONES.map(function(t,i){return '<label title="'+t[0]+'"><input type="radio" name="tone" value="'+i+'" aria-label="'+t[0]+'"'+(i===1?' checked':'')+'><i style="--c:'+t[1]+'"></i></label>'}).join('');$('#tones').addEventListener('change',function(e){tone(+e.target.value)});tone(1);
 function oneNail(e){var g=e.target.closest('.fg');if(!g)return;var k=+g.dataset.k;nl.c[k]=nl.c[k]===nl.pol&&nl.c.some(function(c,i){return i!==k&&c===nl.pol})?(nl.pol+3)%10:(nl.c[k]+1)%10;paintNail(k);nailSum()}
 $('#hands').addEventListener('click',oneNail);$('#hands').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();oneNail(e)}});
 for(var nk=0;nk<10;nk++)paintNail(nk,true);nailSum();
